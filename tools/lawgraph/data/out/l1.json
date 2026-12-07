@@ -1,0 +1,6139 @@
+{
+ "edges": [
+  {
+   "confidence": "certain",
+   "end": 37,
+   "from": "jplaw:417AC0000000086/a199/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a199/p1/i1:s1:34",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 34,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 51,
+   "from": "jplaw:417AC0000000086/a199/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a199/p1/i2:s1:48",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 48,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 21,
+   "from": "jplaw:417AC0000000086/a199/p1/i4",
+   "id": "ref:jplaw:417AC0000000086/a199/p1/i4:s1:19",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前号＝号の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 19,
+   "status": "resolved",
+   "surface": "前号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 103,
+   "from": "jplaw:417AC0000000086/a199/p1",
+   "id": "ref:jplaw:417AC0000000086/a199/p1:s1:100",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 100,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:417AC0000000086/a199/p2",
+   "id": "ref:jplaw:417AC0000000086/a199/p2:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i1",
+    "jplaw:417AC0000000086/a199/p1/i2",
+    "jplaw:417AC0000000086/a199/p1/i3",
+    "jplaw:417AC0000000086/a199/p1/i4",
+    "jplaw:417AC0000000086/a199/p1/i5"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a199/p2",
+   "id": "ref:jplaw:417AC0000000086/a199/p2:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 6,
+   "from": "jplaw:417AC0000000086/a199/p3",
+   "id": "ref:jplaw:417AC0000000086/a199/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 46,
+   "from": "jplaw:417AC0000000086/a199/p3",
+   "id": "ref:jplaw:417AC0000000086/a199/p3:s1:44",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 44,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 19,
+   "from": "jplaw:417AC0000000086/a199/p4",
+   "id": "ref:jplaw:417AC0000000086/a199/p4:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a199/p5",
+   "id": "ref:jplaw:417AC0000000086/a199/p5:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a200/p1",
+   "id": "ref:jplaw:417AC0000000086/a200/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 10,
+   "from": "jplaw:417AC0000000086/a200/p1",
+   "id": "ref:jplaw:417AC0000000086/a200/p1:s1:7",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝列挙の中で直前の条を引き継ぐ",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 7,
+   "status": "resolved",
+   "surface": "第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a200/p2",
+   "id": "ref:jplaw:417AC0000000086/a200/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a200/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 45,
+   "from": "jplaw:417AC0000000086/a200/p2",
+   "id": "ref:jplaw:417AC0000000086/a200/p2:s1:43",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 43,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a200/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a200/p3",
+   "id": "ref:jplaw:417AC0000000086/a200/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a200/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 22,
+   "from": "jplaw:417AC0000000086/a200/p3",
+   "id": "ref:jplaw:417AC0000000086/a200/p3:s1:20",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 20,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 65,
+   "from": "jplaw:417AC0000000086/a200/p3",
+   "id": "ref:jplaw:417AC0000000086/a200/p3:s1:63",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 63,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a200/p3",
+   "id": "ref:jplaw:417AC0000000086/a200/p3:s1:8",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "前条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a200/p4",
+   "id": "ref:jplaw:417AC0000000086/a200/p4:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a200/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 77,
+   "from": "jplaw:417AC0000000086/a200/p4",
+   "id": "ref:jplaw:417AC0000000086/a200/p4:s1:72",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 72,
+   "status": "resolved",
+   "surface": "前条第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a201/p1",
+   "id": "ref:jplaw:417AC0000000086/a201/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百九十九条第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 33,
+   "from": "jplaw:417AC0000000086/a201/p1",
+   "id": "ref:jplaw:417AC0000000086/a201/p1:s1:28",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 28,
+   "status": "resolved",
+   "surface": "同条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 47,
+   "from": "jplaw:417AC0000000086/a201/p1",
+   "id": "ref:jplaw:417AC0000000086/a201/p1:s1:45",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 45,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a201/p1",
+   "id": "ref:jplaw:417AC0000000086/a201/p1:s2:10",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "exclusion",
+   "sentence": 2,
+   "start": 10,
+   "status": "resolved",
+   "surface": "前条",
+   "targets": [
+    "jplaw:417AC0000000086/a200"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a201/p2",
+   "id": "ref:jplaw:417AC0000000086/a201/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 26,
+   "from": "jplaw:417AC0000000086/a201/p2",
+   "id": "ref:jplaw:417AC0000000086/a201/p2:s1:17",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 17,
+   "status": "resolved",
+   "surface": "第百九十九条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 87,
+   "from": "jplaw:417AC0000000086/a201/p2",
+   "id": "ref:jplaw:417AC0000000086/a201/p2:s1:79",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 79,
+   "status": "resolved",
+   "surface": "同条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 118,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:116",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 116,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 159,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:156",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 156,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 33,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:24",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 24,
+   "status": "resolved",
+   "surface": "第百九十九条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 65,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:57",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 57,
+   "status": "resolved",
+   "surface": "同条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 71,
+   "from": "jplaw:417AC0000000086/a201/p3",
+   "id": "ref:jplaw:417AC0000000086/a201/p3:s1:69",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 69,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a201/p4",
+   "id": "ref:jplaw:417AC0000000086/a201/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a201/p5",
+   "id": "ref:jplaw:417AC0000000086/a201/p5:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 23,
+   "from": "jplaw:417AC0000000086/a201/p5",
+   "id": "ref:jplaw:417AC0000000086/a201/p5:s1:21",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 21,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a201/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 58,
+   "from": "jplaw:417AC0000000086/a201/p5",
+   "id": "ref:jplaw:417AC0000000086/a201/p5:s1:38",
+   "in_snapshot": [
+    false,
+    false,
+    false
+   ],
+   "kind": "external",
+   "method": "法令名・範囲（から〜まで）を展開",
+   "range_to": "第三項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 38,
+   "status": "resolved",
+   "surface": "金融商品取引法第四条第一項から第三項まで",
+   "targets": [
+    "jplaw:323AC0000000025/a4/p1",
+    "jplaw:323AC0000000025/a4/p2",
+    "jplaw:323AC0000000025/a4/p3"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a40/p1"
+   ],
+   "end": 100,
+   "from": "jplaw:417AC0000000086/a201/p5",
+   "id": "ref:jplaw:417AC0000000086/a201/p5:s1:92",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 92,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "alternatives": [
+    "jplaw:417AC0000000086/a203/p2"
+   ],
+   "confidence": "heuristic",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a202/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a202/p1/i1:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "次条＝条の並びで隣・隣が枝番の条なので、枝番を飛ばした条を別の候補に（人の確認）",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "次条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a202/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a202/p1/i2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前号＝号の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 15,
+   "from": "jplaw:417AC0000000086/a202/p1",
+   "id": "ref:jplaw:417AC0000000086/a202/p1:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第百九十九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a202/p2",
+   "id": "ref:jplaw:417AC0000000086/a202/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a202/p2",
+   "id": "ref:jplaw:417AC0000000086/a202/p2:s1:8",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "同項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a202/p3/i1",
+   "id": "ref:jplaw:417AC0000000086/a202/p3/i1:s1:8",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1",
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 55,
+   "from": "jplaw:417AC0000000086/a202/p3/i2",
+   "id": "ref:jplaw:417AC0000000086/a202/p3/i2:s1:53",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "次号＝号の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 53,
+   "status": "resolved",
+   "surface": "次号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p3/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a202/p3/i2",
+   "id": "ref:jplaw:417AC0000000086/a202/p3/i2:s1:8",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1",
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a202/p3/i4",
+   "id": "ref:jplaw:417AC0000000086/a202/p3/i4:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前三号＝範囲に展開",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前三号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p3/i1",
+    "jplaw:417AC0000000086/a202/p3/i2",
+    "jplaw:417AC0000000086/a202/p3/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a202/p3",
+   "id": "ref:jplaw:417AC0000000086/a202/p3:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1",
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 30,
+   "from": "jplaw:417AC0000000086/a202/p3",
+   "id": "ref:jplaw:417AC0000000086/a202/p3:s1:26",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 26,
+   "status": "resolved",
+   "surface": "同項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1",
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 42,
+   "from": "jplaw:417AC0000000086/a202/p3",
+   "id": "ref:jplaw:417AC0000000086/a202/p3:s1:38",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 38,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p3/i1",
+    "jplaw:417AC0000000086/a202/p3/i2",
+    "jplaw:417AC0000000086/a202/p3/i3",
+    "jplaw:417AC0000000086/a202/p3/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 59,
+   "from": "jplaw:417AC0000000086/a202/p3",
+   "id": "ref:jplaw:417AC0000000086/a202/p3:s1:55",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 55,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p3/i1",
+    "jplaw:417AC0000000086/a202/p3/i2",
+    "jplaw:417AC0000000086/a202/p3/i3",
+    "jplaw:417AC0000000086/a202/p3/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 6,
+   "from": "jplaw:417AC0000000086/a202/p4/i3",
+   "id": "ref:jplaw:417AC0000000086/a202/p4/i3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a202/p4",
+   "id": "ref:jplaw:417AC0000000086/a202/p4:s1:26",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 26,
+   "status": "resolved",
+   "surface": "同項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 48,
+   "from": "jplaw:417AC0000000086/a202/p4",
+   "id": "ref:jplaw:417AC0000000086/a202/p4:s1:43",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 43,
+   "status": "resolved",
+   "surface": "同項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a202/p4",
+   "id": "ref:jplaw:417AC0000000086/a202/p4:s1:6",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i1",
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a202/p5",
+   "id": "ref:jplaw:417AC0000000086/a202/p5:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号・範囲（から〜まで）を展開",
+   "range_to": "第四項",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百九十九条第二項から第四項まで",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2",
+    "jplaw:417AC0000000086/a199/p3",
+    "jplaw:417AC0000000086/a199/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 21,
+   "from": "jplaw:417AC0000000086/a202/p5",
+   "id": "ref:jplaw:417AC0000000086/a202/p5:s1:18",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前二条＝範囲に展開",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 18,
+   "status": "resolved",
+   "surface": "前二条",
+   "targets": [
+    "jplaw:417AC0000000086/a200",
+    "jplaw:417AC0000000086/a201"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 36,
+   "from": "jplaw:417AC0000000086/a202/p5",
+   "id": "ref:jplaw:417AC0000000086/a202/p5:s1:26",
+   "in_snapshot": [
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条・範囲（から〜まで）を展開",
+   "range_to": "第三項",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 26,
+   "status": "resolved",
+   "surface": "第一項から第三項まで",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1",
+    "jplaw:417AC0000000086/a202/p2",
+    "jplaw:417AC0000000086/a202/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 115,
+   "from": "jplaw:417AC0000000086/a202_2/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1/i1:s1:103",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 103,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 43,
+   "from": "jplaw:417AC0000000086/a202_2/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1/i1:s1:30",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 30,
+   "status": "resolved",
+   "surface": "第二百三十六条第三項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a236/p3/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a202_2/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1/i1:s1:8",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "第三百六十一条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a361/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 17,
+   "from": "jplaw:417AC0000000086/a202_2/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1/i2:s1:14",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 14,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a202_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1:s1:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "external",
+   "method": "法令名",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "金融商品取引法第二条第十六項",
+   "targets": [
+    "jplaw:323AC0000000025/a2/p16"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 141,
+   "from": "jplaw:417AC0000000086/a202_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1:s1:129",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 129,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 146,
+   "from": "jplaw:417AC0000000086/a202_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1:s1:143",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝列挙の中で直前の項を引き継ぐ",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 143,
+   "status": "resolved",
+   "surface": "第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 76,
+   "from": "jplaw:417AC0000000086/a202_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p1:s1:63",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 63,
+   "status": "resolved",
+   "surface": "第三百六十一条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a361/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:417AC0000000086/a202_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p2:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1/i1",
+    "jplaw:417AC0000000086/a202_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 29,
+   "from": "jplaw:417AC0000000086/a202_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p2:s1:20",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 20,
+   "status": "resolved",
+   "surface": "第百九十九条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 43,
+   "from": "jplaw:417AC0000000086/a202_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p2:s1:41",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 41,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a202_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p2:s2:10",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "exclusion",
+   "sentence": 2,
+   "start": 10,
+   "status": "resolved",
+   "surface": "第二百条",
+   "targets": [
+    "jplaw:417AC0000000086/a200"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a202_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p2:s2:16",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "exclusion",
+   "sentence": 2,
+   "start": 16,
+   "status": "resolved",
+   "surface": "前条",
+   "targets": [
+    "jplaw:417AC0000000086/a202"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 17,
+   "from": "jplaw:417AC0000000086/a202_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p3:s1:14",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 14,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a202_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a202_2/p3:s1:29",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 29,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a203/p1/i4",
+   "id": "ref:jplaw:417AC0000000086/a203/p1/i4:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前三号＝範囲に展開",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前三号",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p1/i1",
+    "jplaw:417AC0000000086/a203/p1/i2",
+    "jplaw:417AC0000000086/a203/p1/i3"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a41/p1"
+   ],
+   "end": 21,
+   "from": "jplaw:417AC0000000086/a203/p1/i4",
+   "id": "ref:jplaw:417AC0000000086/a203/p1/i4:s1:13",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 15,
+   "from": "jplaw:417AC0000000086/a203/p1",
+   "id": "ref:jplaw:417AC0000000086/a203/p1:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第百九十九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a203/p2",
+   "id": "ref:jplaw:417AC0000000086/a203/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百九十九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a203/p3",
+   "id": "ref:jplaw:417AC0000000086/a203/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a203/p3",
+   "id": "ref:jplaw:417AC0000000086/a203/p3:s1:12",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 12,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "authority": "政令",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a203/p3",
+   "id": "ref:jplaw:417AC0000000086/a203/p3:s1:25",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 25,
+   "status": "candidates",
+   "surface": "政令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 51,
+   "from": "jplaw:417AC0000000086/a203/p3",
+   "id": "ref:jplaw:417AC0000000086/a203/p3:s1:49",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 49,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 22,
+   "from": "jplaw:417AC0000000086/a203/p3",
+   "id": "ref:jplaw:417AC0000000086/a203/p3:s2:20",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 20,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a203/p4",
+   "id": "ref:jplaw:417AC0000000086/a203/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p1"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a42/p1"
+   ],
+   "end": 127,
+   "from": "jplaw:417AC0000000086/a203/p4",
+   "id": "ref:jplaw:417AC0000000086/a203/p4:s1:119",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 119,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 17,
+   "from": "jplaw:417AC0000000086/a203/p4",
+   "id": "ref:jplaw:417AC0000000086/a203/p4:s1:13",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "同項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p1/i1",
+    "jplaw:417AC0000000086/a203/p1/i2",
+    "jplaw:417AC0000000086/a203/p1/i3",
+    "jplaw:417AC0000000086/a203/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 41,
+   "from": "jplaw:417AC0000000086/a203/p4",
+   "id": "ref:jplaw:417AC0000000086/a203/p4:s1:28",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "external",
+   "method": "法令名",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 28,
+   "status": "resolved",
+   "surface": "金融商品取引法第二条第十項",
+   "targets": [
+    "jplaw:323AC0000000025/a2/p10"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 54,
+   "from": "jplaw:417AC0000000086/a203/p4",
+   "id": "ref:jplaw:417AC0000000086/a203/p4:s1:51",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 51,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 54,
+   "from": "jplaw:417AC0000000086/a203/p5",
+   "id": "ref:jplaw:417AC0000000086/a203/p5:s1:51",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 51,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a203/p5",
+   "id": "ref:jplaw:417AC0000000086/a203/p5:s1:6",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p1/i1",
+    "jplaw:417AC0000000086/a203/p1/i2",
+    "jplaw:417AC0000000086/a203/p1/i3",
+    "jplaw:417AC0000000086/a203/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 68,
+   "from": "jplaw:417AC0000000086/a203/p5",
+   "id": "ref:jplaw:417AC0000000086/a203/p5:s1:65",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "款",
+   "sentence": 1,
+   "start": 65,
+   "status": "resolved",
+   "surface": "この款",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8/subsec2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 28,
+   "from": "jplaw:417AC0000000086/a203/p6",
+   "id": "ref:jplaw:417AC0000000086/a203/p6:s1:22",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 22,
+   "status": "resolved",
+   "surface": "第二項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a203/p7",
+   "id": "ref:jplaw:417AC0000000086/a203/p7:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p6"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 42,
+   "from": "jplaw:417AC0000000086/a204/p1",
+   "id": "ref:jplaw:417AC0000000086/a204/p1:s2:34",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 34,
+   "status": "resolved",
+   "surface": "前条第二項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 21,
+   "from": "jplaw:417AC0000000086/a204/p2",
+   "id": "ref:jplaw:417AC0000000086/a204/p2:s1:19",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 19,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a204/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 24,
+   "from": "jplaw:417AC0000000086/a204/p3",
+   "id": "ref:jplaw:417AC0000000086/a204/p3:s1:22",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 22,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a204/p3",
+   "id": "ref:jplaw:417AC0000000086/a204/p3:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a204/p4",
+   "id": "ref:jplaw:417AC0000000086/a204/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百二条",
+   "targets": [
+    "jplaw:417AC0000000086/a202"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 48,
+   "from": "jplaw:417AC0000000086/a204/p4",
+   "id": "ref:jplaw:417AC0000000086/a204/p4:s1:40",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 40,
+   "status": "resolved",
+   "surface": "同条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a202/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 59,
+   "from": "jplaw:417AC0000000086/a204/p4",
+   "id": "ref:jplaw:417AC0000000086/a204/p4:s1:54",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 54,
+   "status": "resolved",
+   "surface": "前条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a205/p1",
+   "id": "ref:jplaw:417AC0000000086/a205/p1:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前二条＝範囲に展開",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前二条",
+   "targets": [
+    "jplaw:417AC0000000086/a203",
+    "jplaw:417AC0000000086/a204"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a205/p2",
+   "id": "ref:jplaw:417AC0000000086/a205/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 72,
+   "from": "jplaw:417AC0000000086/a205/p2",
+   "id": "ref:jplaw:417AC0000000086/a205/p2:s1:70",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 70,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a205/p3",
+   "id": "ref:jplaw:417AC0000000086/a205/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百二条の二第一項後段",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1#second"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 117,
+   "from": "jplaw:417AC0000000086/a205/p3",
+   "id": "ref:jplaw:417AC0000000086/a205/p3:s1:109",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 109,
+   "status": "resolved",
+   "surface": "第二百三条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a203/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 129,
+   "from": "jplaw:417AC0000000086/a205/p3",
+   "id": "ref:jplaw:417AC0000000086/a205/p3:s1:126",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 126,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 22,
+   "from": "jplaw:417AC0000000086/a205/p3",
+   "id": "ref:jplaw:417AC0000000086/a205/p3:s1:18",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 18,
+   "status": "resolved",
+   "surface": "同項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1/i1",
+    "jplaw:417AC0000000086/a202_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 70,
+   "from": "jplaw:417AC0000000086/a205/p3",
+   "id": "ref:jplaw:417AC0000000086/a205/p3:s1:57",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 57,
+   "status": "resolved",
+   "surface": "第三百六十一条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a361/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 122,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:117",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 117,
+   "status": "resolved",
+   "surface": "同条第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "前条第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a204/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 146,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:141",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 141,
+   "status": "resolved",
+   "surface": "同条第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:21",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 21,
+   "status": "resolved",
+   "surface": "第二百六条の二第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:32",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝列挙の中で直前の条を引き継ぐ",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 32,
+   "status": "resolved",
+   "surface": "第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:37",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝列挙の中で直前の条を引き継ぐ",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 37,
+   "status": "resolved",
+   "surface": "第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 57,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:52",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 52,
+   "status": "resolved",
+   "surface": "前条第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a204/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 69,
+   "from": "jplaw:417AC0000000086/a205/p4",
+   "id": "ref:jplaw:417AC0000000086/a205/p4:s1:59",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 59,
+   "status": "resolved",
+   "surface": "第二百六条の二第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 17,
+   "from": "jplaw:417AC0000000086/a205/p5",
+   "id": "ref:jplaw:417AC0000000086/a205/p5:s1:14",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "modified_application",
+   "sentence": 1,
+   "start": 14,
+   "status": "resolved",
+   "surface": "第三項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a205/p5",
+   "id": "ref:jplaw:417AC0000000086/a205/p5:s1:29",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "yomikae_locus",
+   "sentence": 1,
+   "start": 29,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a206/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a206/p1/i2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:417AC0000000086/a206/p1",
+   "id": "ref:jplaw:417AC0000000086/a206/p1:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a206/p1/i1",
+    "jplaw:417AC0000000086/a206/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 15,
+   "from": "jplaw:417AC0000000086/a206/p1",
+   "id": "ref:jplaw:417AC0000000086/a206/p1:s1:11",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 11,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a206/p1/i1",
+    "jplaw:417AC0000000086/a206/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 123,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:120",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "項",
+   "sentence": 1,
+   "start": 120,
+   "status": "resolved",
+   "surface": "この項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 128,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:125",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 125,
+   "status": "resolved",
+   "surface": "第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 171,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:168",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 168,
+   "status": "resolved",
+   "surface": "第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1/i1"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a42_2/p1"
+   ],
+   "end": 188,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:180",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 180,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 22,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:19",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 19,
+   "status": "resolved",
+   "surface": "第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:28",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 28,
+   "status": "resolved",
+   "surface": "第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 68,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:56",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 56,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 74,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s1:72",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 72,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a206_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p1:s2:30",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 2,
+   "start": 30,
+   "status": "resolved",
+   "surface": "第二百二条",
+   "targets": [
+    "jplaw:417AC0000000086/a202"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a206_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 114,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:111",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 111,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 20,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:18",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 18,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 29,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:27",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 27,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 64,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:44",
+   "in_snapshot": [
+    false,
+    false,
+    false
+   ],
+   "kind": "external",
+   "method": "法令名・範囲（から〜まで）を展開",
+   "range_to": "第三項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 44,
+   "status": "resolved",
+   "surface": "金融商品取引法第四条第一項から第三項まで",
+   "targets": [
+    "jplaw:323AC0000000025/a4/p1",
+    "jplaw:323AC0000000025/a4/p2",
+    "jplaw:323AC0000000025/a4/p3"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a42_3/p1"
+   ],
+   "end": 106,
+   "from": "jplaw:417AC0000000086/a206_2/p3",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p3:s1:98",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 98,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 105,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:102",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 102,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 113,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:111",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 111,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p3"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a42_4/p1"
+   ],
+   "end": 130,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:122",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 122,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 161,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:158",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "項",
+   "sentence": 1,
+   "start": 158,
+   "status": "resolved",
+   "surface": "この項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 213,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:210",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 210,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 279,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:271",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 271,
+   "status": "resolved",
+   "surface": "第二百五条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:4",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "項",
+   "sentence": 1,
+   "start": 4,
+   "status": "resolved",
+   "surface": "この項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 92,
+   "from": "jplaw:417AC0000000086/a206_2/p4",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p4:s1:89",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 89,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a206_2/p5",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p5:s1:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第三百九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a309/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 20,
+   "from": "jplaw:417AC0000000086/a206_2/p5",
+   "id": "ref:jplaw:417AC0000000086/a206_2/p5:s1:18",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 18,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 52,
+   "from": "jplaw:417AC0000000086/a207/p10/i4",
+   "id": "ref:jplaw:417AC0000000086/a207/p10/i4:s1:49",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 49,
+   "status": "resolved",
+   "surface": "第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p10/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 57,
+   "from": "jplaw:417AC0000000086/a207/p10/i4",
+   "id": "ref:jplaw:417AC0000000086/a207/p10/i4:s1:54",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝列挙の中で直前の項を引き継ぐ",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 54,
+   "status": "resolved",
+   "surface": "第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p10/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a207/p10",
+   "id": "ref:jplaw:417AC0000000086/a207/p10:s1:8",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "前項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p9/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 48,
+   "from": "jplaw:417AC0000000086/a207/p1",
+   "id": "ref:jplaw:417AC0000000086/a207/p1:s1:46",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 46,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 57,
+   "from": "jplaw:417AC0000000086/a207/p1",
+   "id": "ref:jplaw:417AC0000000086/a207/p1:s1:54",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "節",
+   "sentence": 1,
+   "start": 54,
+   "status": "resolved",
+   "surface": "この節",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a207/p1",
+   "id": "ref:jplaw:417AC0000000086/a207/p1:s1:6",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 6,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a207/p2",
+   "id": "ref:jplaw:417AC0000000086/a207/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:417AC0000000086/a207/p3",
+   "id": "ref:jplaw:417AC0000000086/a207/p3:s1:5",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a207/p4",
+   "id": "ref:jplaw:417AC0000000086/a207/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 54,
+   "from": "jplaw:417AC0000000086/a207/p4",
+   "id": "ref:jplaw:417AC0000000086/a207/p4:s1:46",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 46,
+   "status": "candidates",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:417AC0000000086/a207/p5",
+   "id": "ref:jplaw:417AC0000000086/a207/p5:s1:5",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 54,
+   "from": "jplaw:417AC0000000086/a207/p5",
+   "id": "ref:jplaw:417AC0000000086/a207/p5:s1:51",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 51,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 66,
+   "from": "jplaw:417AC0000000086/a207/p5",
+   "id": "ref:jplaw:417AC0000000086/a207/p5:s1:64",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 64,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a207/p6",
+   "id": "ref:jplaw:417AC0000000086/a207/p6:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 32,
+   "from": "jplaw:417AC0000000086/a207/p6",
+   "id": "ref:jplaw:417AC0000000086/a207/p6:s1:30",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 30,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 47,
+   "from": "jplaw:417AC0000000086/a207/p6",
+   "id": "ref:jplaw:417AC0000000086/a207/p6:s1:45",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 45,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 70,
+   "from": "jplaw:417AC0000000086/a207/p6",
+   "id": "ref:jplaw:417AC0000000086/a207/p6:s1:62",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 62,
+   "status": "candidates",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a207/p6",
+   "id": "ref:jplaw:417AC0000000086/a207/p6:s1:9",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 9,
+   "status": "resolved",
+   "surface": "第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 49,
+   "from": "jplaw:417AC0000000086/a207/p7",
+   "id": "ref:jplaw:417AC0000000086/a207/p7:s1:37",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 37,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a207/p7",
+   "id": "ref:jplaw:417AC0000000086/a207/p7:s1:5",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "第四項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 56,
+   "from": "jplaw:417AC0000000086/a207/p7",
+   "id": "ref:jplaw:417AC0000000086/a207/p7:s1:53",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 53,
+   "status": "resolved",
+   "surface": "第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 116,
+   "from": "jplaw:417AC0000000086/a207/p8",
+   "id": "ref:jplaw:417AC0000000086/a207/p8:s1:108",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 108,
+   "status": "resolved",
+   "surface": "第二百五条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 30,
+   "from": "jplaw:417AC0000000086/a207/p8",
+   "id": "ref:jplaw:417AC0000000086/a207/p8:s1:27",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "条",
+   "sentence": 1,
+   "start": 27,
+   "status": "resolved",
+   "surface": "この条",
+   "targets": [
+    "jplaw:417AC0000000086/a207"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 42,
+   "from": "jplaw:417AC0000000086/a207/p8",
+   "id": "ref:jplaw:417AC0000000086/a207/p8:s1:40",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 40,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p7"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 27,
+   "from": "jplaw:417AC0000000086/a207/p9/i2",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i2:s1:15",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 15,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 42,
+   "from": "jplaw:417AC0000000086/a207/p9/i3",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i3:s1:30",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 30,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a43/p1"
+   ],
+   "end": 68,
+   "from": "jplaw:417AC0000000086/a207/p9/i3",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i3:s1:60",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 60,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 138,
+   "from": "jplaw:417AC0000000086/a207/p9/i4",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i4:s1:135",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "号",
+   "sentence": 1,
+   "start": 135,
+   "status": "resolved",
+   "surface": "この号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p9/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 27,
+   "from": "jplaw:417AC0000000086/a207/p9/i4",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i4:s1:15",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 15,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 69,
+   "from": "jplaw:417AC0000000086/a207/p9/i5",
+   "id": "ref:jplaw:417AC0000000086/a207/p9/i5:s1:57",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 57,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a207/p9",
+   "id": "ref:jplaw:417AC0000000086/a207/p9:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前各項＝範囲に展開",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前各項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p1",
+    "jplaw:417AC0000000086/a207/p2",
+    "jplaw:417AC0000000086/a207/p3",
+    "jplaw:417AC0000000086/a207/p4",
+    "jplaw:417AC0000000086/a207/p5",
+    "jplaw:417AC0000000086/a207/p6",
+    "jplaw:417AC0000000086/a207/p7",
+    "jplaw:417AC0000000086/a207/p8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 25,
+   "from": "jplaw:417AC0000000086/a207/p9",
+   "id": "ref:jplaw:417AC0000000086/a207/p9:s1:21",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 21,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p9/i1",
+    "jplaw:417AC0000000086/a207/p9/i2",
+    "jplaw:417AC0000000086/a207/p9/i3",
+    "jplaw:417AC0000000086/a207/p9/i4",
+    "jplaw:417AC0000000086/a207/p9/i5"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a207/p9",
+   "id": "ref:jplaw:417AC0000000086/a207/p9:s1:8",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p9/i1",
+    "jplaw:417AC0000000086/a207/p9/i2",
+    "jplaw:417AC0000000086/a207/p9/i3",
+    "jplaw:417AC0000000086/a207/p9/i4",
+    "jplaw:417AC0000000086/a207/p9/i5"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a208/p1",
+   "id": "ref:jplaw:417AC0000000086/a208/p1:s1:28",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 28,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 47,
+   "from": "jplaw:417AC0000000086/a208/p1",
+   "id": "ref:jplaw:417AC0000000086/a208/p1:s1:45",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 45,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a208/p2",
+   "id": "ref:jplaw:417AC0000000086/a208/p2:s1:28",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 28,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 47,
+   "from": "jplaw:417AC0000000086/a208/p2",
+   "id": "ref:jplaw:417AC0000000086/a208/p2:s1:45",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 45,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a208/p3",
+   "id": "ref:jplaw:417AC0000000086/a208/p3:s1:10",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a208/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 26,
+   "from": "jplaw:417AC0000000086/a208/p3",
+   "id": "ref:jplaw:417AC0000000086/a208/p3:s1:24",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 24,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a208/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a208/p3",
+   "id": "ref:jplaw:417AC0000000086/a208/p3:s1:37",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "款",
+   "sentence": 1,
+   "start": 37,
+   "status": "resolved",
+   "surface": "この款",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch2/sec8/subsec4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a209/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a209/p1/i1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:417AC0000000086/a209/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a209/p1/i2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a209/p1",
+   "id": "ref:jplaw:417AC0000000086/a209/p1:s1:10",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p1/i1",
+    "jplaw:417AC0000000086/a209/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 27,
+   "from": "jplaw:417AC0000000086/a209/p1",
+   "id": "ref:jplaw:417AC0000000086/a209/p1:s1:23",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 23,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p1/i1",
+    "jplaw:417AC0000000086/a209/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 23,
+   "from": "jplaw:417AC0000000086/a209/p2",
+   "id": "ref:jplaw:417AC0000000086/a209/p2:s1:10",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "第二百十三条の二第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 36,
+   "from": "jplaw:417AC0000000086/a209/p2",
+   "id": "ref:jplaw:417AC0000000086/a209/p2:s1:32",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 32,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 61,
+   "from": "jplaw:417AC0000000086/a209/p2",
+   "id": "ref:jplaw:417AC0000000086/a209/p2:s1:50",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 50,
+   "status": "resolved",
+   "surface": "第二百十三条の三第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a213_3/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a209/p3",
+   "id": "ref:jplaw:417AC0000000086/a209/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a209/p4",
+   "id": "ref:jplaw:417AC0000000086/a209/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 25,
+   "from": "jplaw:417AC0000000086/a209/p4",
+   "id": "ref:jplaw:417AC0000000086/a209/p4:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "第二百二条の二第一項後段",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1#second"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a209/p4",
+   "id": "ref:jplaw:417AC0000000086/a209/p4:s1:31",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 31,
+   "status": "resolved",
+   "surface": "同項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a202_2/p1/i1",
+    "jplaw:417AC0000000086/a202_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 53,
+   "from": "jplaw:417AC0000000086/a210/p1",
+   "id": "ref:jplaw:417AC0000000086/a210/p1:s1:44",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 44,
+   "status": "resolved",
+   "surface": "第百九十九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a211/p1",
+   "id": "ref:jplaw:417AC0000000086/a211/p1:s1:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "external",
+   "method": "法令名",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "民法第九十三条第一項ただし書",
+   "targets": [
+    "jplaw:129AC0000000089/a93/p1#proviso"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 24,
+   "from": "jplaw:417AC0000000086/a211/p1",
+   "id": "ref:jplaw:417AC0000000086/a211/p1:s1:16",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "external",
+   "method": "列挙の中で直前の法令を引き継ぐ",
+   "relation": "exclusion",
+   "sentence": 1,
+   "start": 16,
+   "status": "resolved",
+   "surface": "第九十四条第一項",
+   "targets": [
+    "jplaw:129AC0000000089/a94/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 57,
+   "from": "jplaw:417AC0000000086/a211/p1",
+   "id": "ref:jplaw:417AC0000000086/a211/p1:s1:49",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 49,
+   "status": "resolved",
+   "surface": "第二百五条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a211/p2",
+   "id": "ref:jplaw:417AC0000000086/a211/p2:s1:10",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "第二百九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a212/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a212/p1/i2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a209/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 69,
+   "from": "jplaw:417AC0000000086/a212/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a212/p1/i2:s1:57",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 57,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a212/p1",
+   "id": "ref:jplaw:417AC0000000086/a212/p1:s1:10",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i1",
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a212/p1",
+   "id": "ref:jplaw:417AC0000000086/a212/p1:s1:31",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 31,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i1",
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a212/p2",
+   "id": "ref:jplaw:417AC0000000086/a212/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 126,
+   "from": "jplaw:417AC0000000086/a212/p2",
+   "id": "ref:jplaw:417AC0000000086/a212/p2:s1:118",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 118,
+   "status": "resolved",
+   "surface": "第二百五条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a205/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 71,
+   "from": "jplaw:417AC0000000086/a212/p2",
+   "id": "ref:jplaw:417AC0000000086/a212/p2:s1:59",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 59,
+   "status": "resolved",
+   "surface": "第百九十九条第一項第三号",
+   "targets": [
+    "jplaw:417AC0000000086/a199/p1/i3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 56,
+   "from": "jplaw:417AC0000000086/a213/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a213/p1/i1:s1:53",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "号",
+   "sentence": 1,
+   "start": 53,
+   "status": "resolved",
+   "surface": "この号",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p1/i1"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a44/p1"
+   ],
+   "end": 104,
+   "from": "jplaw:417AC0000000086/a213/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a213/p1/i1:s1:96",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 96,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a45/p1"
+   ],
+   "end": 59,
+   "from": "jplaw:417AC0000000086/a213/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a213/p1/i2:s1:51",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 51,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a46/p1"
+   ],
+   "end": 85,
+   "from": "jplaw:417AC0000000086/a213/p1/i3",
+   "id": "ref:jplaw:417AC0000000086/a213/p1/i3:s1:77",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 77,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a213/p1",
+   "id": "ref:jplaw:417AC0000000086/a213/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 29,
+   "from": "jplaw:417AC0000000086/a213/p1",
+   "id": "ref:jplaw:417AC0000000086/a213/p1:s1:26",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "条",
+   "sentence": 1,
+   "start": 26,
+   "status": "resolved",
+   "surface": "この条",
+   "targets": [
+    "jplaw:417AC0000000086/a213"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 56,
+   "from": "jplaw:417AC0000000086/a213/p1",
+   "id": "ref:jplaw:417AC0000000086/a213/p1:s1:54",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同号＝直前の参照の号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 54,
+   "status": "resolved",
+   "surface": "同号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 21,
+   "from": "jplaw:417AC0000000086/a213/p2/i1",
+   "id": "ref:jplaw:417AC0000000086/a213/p2/i1:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "第二百七条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a213/p2",
+   "id": "ref:jplaw:417AC0000000086/a213/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "notwithstanding",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a213/p2",
+   "id": "ref:jplaw:417AC0000000086/a213/p2:s1:38",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 38,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a213/p3",
+   "id": "ref:jplaw:417AC0000000086/a213/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 24,
+   "from": "jplaw:417AC0000000086/a213/p3",
+   "id": "ref:jplaw:417AC0000000086/a213/p3:s1:13",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 13,
+   "status": "resolved",
+   "surface": "第二百七条第九項第四号",
+   "targets": [
+    "jplaw:417AC0000000086/a207/p9/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 41,
+   "from": "jplaw:417AC0000000086/a213/p3",
+   "id": "ref:jplaw:417AC0000000086/a213/p3:s1:38",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "条",
+   "sentence": 1,
+   "start": 38,
+   "status": "resolved",
+   "surface": "この条",
+   "targets": [
+    "jplaw:417AC0000000086/a213"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 72,
+   "from": "jplaw:417AC0000000086/a213/p3",
+   "id": "ref:jplaw:417AC0000000086/a213/p3:s1:64",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 64,
+   "status": "resolved",
+   "surface": "前条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a213/p4/i1",
+   "id": "ref:jplaw:417AC0000000086/a213/p4/i1:s2:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:417AC0000000086/a213/p4/i2",
+   "id": "ref:jplaw:417AC0000000086/a213/p4/i2:s2:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項本文",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p3#main"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 34,
+   "from": "jplaw:417AC0000000086/a213/p4",
+   "id": "ref:jplaw:417AC0000000086/a213/p4:s1:26",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 26,
+   "status": "resolved",
+   "surface": "前条第一項第二号",
+   "targets": [
+    "jplaw:417AC0000000086/a212/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 59,
+   "from": "jplaw:417AC0000000086/a213/p4",
+   "id": "ref:jplaw:417AC0000000086/a213/p4:s1:55",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 55,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p4/i1",
+    "jplaw:417AC0000000086/a213/p4/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 81,
+   "from": "jplaw:417AC0000000086/a213/p4",
+   "id": "ref:jplaw:417AC0000000086/a213/p4:s1:77",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 77,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213/p4/i1",
+    "jplaw:417AC0000000086/a213/p4/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a213_2/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a213_2/p1/i1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百八条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a208/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:417AC0000000086/a213_2/p1/i2",
+   "id": "ref:jplaw:417AC0000000086/a213_2/p1/i2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百八条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a208/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a213_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a213_2/p1:s1:10",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 10,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a213_2/p1",
+   "id": "ref:jplaw:417AC0000000086/a213_2/p1:s1:31",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 31,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:417AC0000000086/a213_2/p2",
+   "id": "ref:jplaw:417AC0000000086/a213_2/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:417AC0000000086/a213_3/p1",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p1:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前条第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "authority": "法務省令",
+   "confidence": "heuristic",
+   "delegate_to": [
+    "jplaw:418M60000010012/a46_2/p1"
+   ],
+   "end": 81,
+   "from": "jplaw:417AC0000000086/a213_3/p1",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p1:s1:73",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 73,
+   "status": "resolved",
+   "surface": "法務省令で定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 96,
+   "from": "jplaw:417AC0000000086/a213_3/p1",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p1:s1:92",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 92,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 40,
+   "from": "jplaw:417AC0000000086/a213_3/p2",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p2:s1:38",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 38,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a213_3/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 49,
+   "from": "jplaw:417AC0000000086/a213_3/p2",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p2:s1:47",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 47,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a213_3/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a213_3/p2",
+   "id": "ref:jplaw:417AC0000000086/a213_3/p2:s1:9",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 9,
+   "status": "resolved",
+   "surface": "前条第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a213_2/p1/i1",
+    "jplaw:417AC0000000086/a213_2/p1/i2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:417AC0000000086/a220/p1",
+   "id": "ref:jplaw:417AC0000000086/a220/p1:s1:0",
+   "in_snapshot": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前条第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a219/p1/i1",
+    "jplaw:417AC0000000086/a219/p1/i2",
+    "jplaw:417AC0000000086/a219/p1/i3",
+    "jplaw:417AC0000000086/a219/p1/i4",
+    "jplaw:417AC0000000086/a219/p1/i4_2",
+    "jplaw:417AC0000000086/a219/p1/i5",
+    "jplaw:417AC0000000086/a219/p1/i6",
+    "jplaw:417AC0000000086/a219/p1/i7",
+    "jplaw:417AC0000000086/a219/p1/i8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 29,
+   "from": "jplaw:417AC0000000086/a220/p2",
+   "id": "ref:jplaw:417AC0000000086/a220/p2:s1:27",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 27,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 60,
+   "from": "jplaw:417AC0000000086/a220/p2",
+   "id": "ref:jplaw:417AC0000000086/a220/p2:s1:53",
+   "in_snapshot": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 53,
+   "status": "resolved",
+   "surface": "前条第二項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a219/p2/i1",
+    "jplaw:417AC0000000086/a219/p2/i2",
+    "jplaw:417AC0000000086/a219/p2/i3",
+    "jplaw:417AC0000000086/a219/p2/i4",
+    "jplaw:417AC0000000086/a219/p2/i5",
+    "jplaw:417AC0000000086/a219/p2/i6"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 69,
+   "from": "jplaw:417AC0000000086/a220/p2",
+   "id": "ref:jplaw:417AC0000000086/a220/p2:s1:67",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 67,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a220/p2",
+   "id": "ref:jplaw:417AC0000000086/a220/p2:s1:7",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 7,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 85,
+   "from": "jplaw:417AC0000000086/a220/p2",
+   "id": "ref:jplaw:417AC0000000086/a220/p2:s1:80",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 80,
+   "status": "resolved",
+   "surface": "同条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a219/p2"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:417AC0000000086/a220/p3",
+   "id": "ref:jplaw:417AC0000000086/a220/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 18,
+   "from": "jplaw:417AC0000000086/a220/p3",
+   "id": "ref:jplaw:417AC0000000086/a220/p3:s1:16",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同項＝直前の参照の項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 16,
+   "status": "resolved",
+   "surface": "同項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a293/p1/i1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1/i1:s1:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百七十九条の三第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a179_3/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a293/p1/i4",
+   "id": "ref:jplaw:417AC0000000086/a293/p1/i4:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百五十八条第五号イ",
+   "targets": [
+    "jplaw:417AC0000000086/a758/p1/i5"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a293/p1/i5",
+   "id": "ref:jplaw:417AC0000000086/a293/p1/i5:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百六十三条第一項第十号イ",
+   "targets": [
+    "jplaw:417AC0000000086/a763/p1/i10"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a293/p1/i6",
+   "id": "ref:jplaw:417AC0000000086/a293/p1/i6:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百六十八条第一項第四号イ",
+   "targets": [
+    "jplaw:417AC0000000086/a768/p1/i4"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a293/p1/i7",
+   "id": "ref:jplaw:417AC0000000086/a293/p1/i7:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百七十三条第一項第九号イ",
+   "targets": [
+    "jplaw:417AC0000000086/a773/p1/i9"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 111,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:108",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "款",
+   "sentence": 1,
+   "start": 108,
+   "status": "resolved",
+   "surface": "この款",
+   "targets": [
+    "jplaw:417AC0000000086/part2/ch3/sec8/subsec3"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 154,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:151",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 151,
+   "status": "resolved",
+   "surface": "第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 185,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:171",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 171,
+   "status": "resolved",
+   "surface": "第百七十九条の二第一項第五号",
+   "targets": [
+    "jplaw:417AC0000000086/a179_2/p1/i5"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 199,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:196",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "条",
+   "sentence": 1,
+   "start": 196,
+   "status": "resolved",
+   "surface": "この条",
+   "targets": [
+    "jplaw:417AC0000000086/a293"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 29,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:25",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 25,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1",
+    "jplaw:417AC0000000086/a293/p1/i1_2",
+    "jplaw:417AC0000000086/a293/p1/i2",
+    "jplaw:417AC0000000086/a293/p1/i3",
+    "jplaw:417AC0000000086/a293/p1/i4",
+    "jplaw:417AC0000000086/a293/p1/i5",
+    "jplaw:417AC0000000086/a293/p1/i6",
+    "jplaw:417AC0000000086/a293/p1/i7"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a293/p1",
+   "id": "ref:jplaw:417AC0000000086/a293/p1:s1:5",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1",
+    "jplaw:417AC0000000086/a293/p1/i1_2",
+    "jplaw:417AC0000000086/a293/p1/i2",
+    "jplaw:417AC0000000086/a293/p1/i3",
+    "jplaw:417AC0000000086/a293/p1/i4",
+    "jplaw:417AC0000000086/a293/p1/i5",
+    "jplaw:417AC0000000086/a293/p1/i6",
+    "jplaw:417AC0000000086/a293/p1/i7"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 11,
+   "from": "jplaw:417AC0000000086/a293/p2/i1",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i1:s1:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第百七十九条の三第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a179_3/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a293/p2/i3",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i3:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百四十四条第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a744/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 10,
+   "from": "jplaw:417AC0000000086/a293/p2/i4",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i4:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百四十九条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a749/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 35,
+   "from": "jplaw:417AC0000000086/a293/p2/i4",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i4:s2:25",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 25,
+   "status": "resolved",
+   "surface": "第七百五十三条第一項",
+   "targets": [
+    "jplaw:417AC0000000086/a753/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 10,
+   "from": "jplaw:417AC0000000086/a293/p2/i5",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i5:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百五十八条第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a758/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a293/p2/i6",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i6:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百六十三条第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a763/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a293/p2/i7",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i7:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百六十八条第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a768/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 13,
+   "from": "jplaw:417AC0000000086/a293/p2/i8",
+   "id": "ref:jplaw:417AC0000000086/a293/p2/i8:s2:0",
+   "in_snapshot": [
+    false
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "mention",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第七百七十三条第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a773/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 108,
+   "from": "jplaw:417AC0000000086/a293/p2",
+   "id": "ref:jplaw:417AC0000000086/a293/p2:s1:105",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "号だけ＝いまの項",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 105,
+   "status": "resolved",
+   "surface": "第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p2/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:417AC0000000086/a293/p2",
+   "id": "ref:jplaw:417AC0000000086/a293/p2:s1:5",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "次の各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p2/i1",
+    "jplaw:417AC0000000086/a293/p2/i2",
+    "jplaw:417AC0000000086/a293/p2/i3",
+    "jplaw:417AC0000000086/a293/p2/i4",
+    "jplaw:417AC0000000086/a293/p2/i5",
+    "jplaw:417AC0000000086/a293/p2/i6",
+    "jplaw:417AC0000000086/a293/p2/i7",
+    "jplaw:417AC0000000086/a293/p2/i8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 73,
+   "from": "jplaw:417AC0000000086/a293/p2",
+   "id": "ref:jplaw:417AC0000000086/a293/p2:s1:69",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "当該各号＝同じ文で直前に引いた各号",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 69,
+   "status": "resolved",
+   "surface": "当該各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p2/i1",
+    "jplaw:417AC0000000086/a293/p2/i2",
+    "jplaw:417AC0000000086/a293/p2/i3",
+    "jplaw:417AC0000000086/a293/p2/i4",
+    "jplaw:417AC0000000086/a293/p2/i5",
+    "jplaw:417AC0000000086/a293/p2/i6",
+    "jplaw:417AC0000000086/a293/p2/i7",
+    "jplaw:417AC0000000086/a293/p2/i8"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 5,
+   "from": "jplaw:417AC0000000086/a293/p3",
+   "id": "ref:jplaw:417AC0000000086/a293/p3:s1:0",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1",
+    "jplaw:417AC0000000086/a293/p1/i1_2",
+    "jplaw:417AC0000000086/a293/p1/i2",
+    "jplaw:417AC0000000086/a293/p1/i3",
+    "jplaw:417AC0000000086/a293/p1/i4",
+    "jplaw:417AC0000000086/a293/p1/i5",
+    "jplaw:417AC0000000086/a293/p1/i6",
+    "jplaw:417AC0000000086/a293/p1/i7"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 6,
+   "from": "jplaw:417AC0000000086/a293/p4",
+   "id": "ref:jplaw:417AC0000000086/a293/p4:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "by_operation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第一項第一号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 6,
+   "from": "jplaw:417AC0000000086/a293/p5",
+   "id": "ref:jplaw:417AC0000000086/a293/p5:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "junyo",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "第二百二十条",
+   "targets": [
+    "jplaw:417AC0000000086/a220"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 16,
+   "from": "jplaw:417AC0000000086/a293/p5",
+   "id": "ref:jplaw:417AC0000000086/a293/p5:s1:11",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "項だけ＝いまの条",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 11,
+   "status": "resolved",
+   "surface": "第一項各号",
+   "targets": [
+    "jplaw:417AC0000000086/a293/p1/i1",
+    "jplaw:417AC0000000086/a293/p1/i1_2",
+    "jplaw:417AC0000000086/a293/p1/i2",
+    "jplaw:417AC0000000086/a293/p1/i3",
+    "jplaw:417AC0000000086/a293/p1/i4",
+    "jplaw:417AC0000000086/a293/p1/i5",
+    "jplaw:417AC0000000086/a293/p1/i6",
+    "jplaw:417AC0000000086/a293/p1/i7"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 14,
+   "from": "jplaw:417AC0000000086/a293/p5",
+   "id": "ref:jplaw:417AC0000000086/a293/p5:s2:9",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "同条＝直前に「条」で引いた条",
+   "relation": "yomikae_locus",
+   "sentence": 2,
+   "start": 9,
+   "status": "resolved",
+   "surface": "同条第二項",
+   "targets": [
+    "jplaw:417AC0000000086/a220/p2"
+   ]
+  }
+ ],
+ "expansions": [
+  {
+   "edge": "ref:jplaw:417AC0000000086/a201/p1:s1:28",
+   "id": "expand:ref:jplaw:417AC0000000086/a201/p1:s1:28->jplaw:417AC0000000086/a199/p2",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a199/p2",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a199/p2",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a201/p1:s1:0"
+      }
+     ],
+     "text_as_read": "前項各号に掲げる事項（以下この節において「募集事項」という。）の決定は、取締役会の決議によらなければならない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a202_2/p2:s1:20",
+   "id": "expand:ref:jplaw:417AC0000000086/a202_2/p2:s1:20->jplaw:417AC0000000086/a199/p2",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a199/p2",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a199/p2",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p2:s1:0"
+      }
+     ],
+     "text_as_read": "前項各号（第二号及び第四号を除く。）及び第二百二条の二第一項各号に掲げる事項（以下この節において「募集事項」という。）の決定は、株主総会の決議によらなければならない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a202_2/p3:s1:14",
+   "id": "expand:ref:jplaw:417AC0000000086/a202_2/p3:s1:14->jplaw:417AC0000000086/a202_2/p1",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a202_2/p1",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a202_2/p1",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:0"
+      },
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:1"
+      }
+     ],
+     "text_as_read": "金融商品取引法第二条第十六項に規定する金融商品取引所に上場されている株式を発行している株式会社は、報酬委員会による第四百九条第三項第三号に定める事項についての決定に従いその発行する株式又はその処分する自己株式を引き受ける者の募集をするときは、第百九十九条第一項第二号及び第四号に掲げる事項を定めることを要しない。この場合において、当該株式会社は、募集株式について次に掲げる事項を定めなければならない。"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a202_2/p1/i1",
+     "substitutions": [
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:0"
+      },
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:1"
+      }
+     ],
+     "text_as_read": "執行役又は取締役の報酬等（第三百六十一条第一項に規定する報酬等をいう。第二百三十六条第三項第一号において同じ。）として当該募集に係る株式の発行又は自己株式の処分をするものであり、募集株式と引換えにする金銭の払込み又は第百九十九条第一項第三号の財産の給付を要しない旨"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a202_2/p1/i2",
+     "substitutions": [
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:0"
+      },
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:1"
+      }
+     ],
+     "text_as_read": "募集株式を割り当てる日（以下この節において「割当日」という。）"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a205/p4:s1:13",
+   "id": "expand:ref:jplaw:417AC0000000086/a205/p4:s1:13->jplaw:417AC0000000086/a204/p3",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a204/p3",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a204/p3",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:0"
+      }
+     ],
+     "text_as_read": "株式会社は、割当日の前日までに、申込者に対し、当該申込者に割り当てる募集株式の数を通知しなければならない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a205/p4:s1:21",
+   "id": "expand:ref:jplaw:417AC0000000086/a205/p4:s1:21->jplaw:417AC0000000086/a206_2/p1",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a206_2/p1",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a206_2/p1",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:0"
+      }
+     ],
+     "text_as_read": "公開会社は、募集株式の引受人について、第一号に掲げる数の第二号に掲げる数に対する割合が二分の一を超える場合には、割当日の二週間前までに、株主に対し、当該引受人（以下この項及び第四項において「特定引受人」という。）の氏名又は名称及び住所、当該特定引受人についての第一号に掲げる数その他の法務省令で定める事項を通知しなければならない。ただし、当該特定引受人が当該公開会社の親会社等である場合又は第二百二条の規定により株主に株式の割当てを受ける権利を与えた場合は、この限りでない。"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a206_2/p1/i1",
+     "substitutions": [
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:0"
+      }
+     ],
+     "text_as_read": "当該引受人（その子会社等を含む。）がその引き受けた募集株式の株主となった場合に有することとなる議決権の数"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a206_2/p1/i2",
+     "substitutions": [
+      {
+       "count": 0,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:0"
+      }
+     ],
+     "text_as_read": "当該募集株式の引受人の全員がその引き受けた募集株式の株主となった場合における総株主の議決権の数"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a205/p4:s1:32",
+   "id": "expand:ref:jplaw:417AC0000000086/a205/p4:s1:32->jplaw:417AC0000000086/a206_2/p3",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a206_2/p3",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a206_2/p3",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:1"
+      }
+     ],
+     "text_as_read": "第一項の規定にかかわらず、株式会社が同項の事項について割当日の二週間前までに金融商品取引法第四条第一項から第三項までの届出をしている場合その他の株主の保護に欠けるおそれがないものとして法務省令で定める場合には、第一項の規定による通知は、することを要しない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a205/p4:s1:37",
+   "id": "expand:ref:jplaw:417AC0000000086/a205/p4:s1:37->jplaw:417AC0000000086/a206_2/p4",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a206_2/p4",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a206_2/p4",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p4:s1:2"
+      }
+     ],
+     "text_as_read": "総株主（この項の株主総会において議決権を行使することができない株主を除く。）の議決権の十分の一（これを下回る割合を定款で定めた場合にあっては、その割合）以上の議決権を有する株主が第一項の規定による通知又は第二項の公告の日（前項の場合にあっては、法務省令で定める日）から二週間以内に特定引受人（その子会社等を含む。以下この項において同じ。）による募集株式の引受けに反対する旨を公開会社に対し通知したときは、当該公開会社は、割当日の前日までに、株主総会の決議によって、当該特定引受人に対する募集株式の割当て又は当該特定引受人との間の第二百五条第一項の契約の承認を受けなければならない。ただし、当該公開会社の財産の状況が著しく悪化している場合において、当該公開会社の事業の継続のため緊急の必要があるときは、この限りでない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a205/p5:s1:14",
+   "id": "expand:ref:jplaw:417AC0000000086/a205/p5:s1:14->jplaw:417AC0000000086/a205/p3",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "modified_application",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a205/p3",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a205/p3",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p5:s1:0"
+      },
+      {
+       "count": 2,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a205/p5:s1:1"
+      }
+     ],
+     "text_as_read": "第二百二条の二第一項後段の規定による同項各号に掲げる事項についての定めがある場合には、報酬委員会による第四百九条第三項第三号に定める事項についての決定に係る執行役又は取締役（執行役又は取締役であった者を含む。）以外の者は、第二百三条第二項の申込みをし、又は第一項の契約を締結することができない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:417AC0000000086/a293/p5:s1:0",
+   "id": "expand:ref:jplaw:417AC0000000086/a293/p5:s1:0->jplaw:417AC0000000086/a220",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "junyo",
+   "status": "expanded",
+   "target": "jplaw:417AC0000000086/a220",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:417AC0000000086/a220/p1",
+     "substitutions": [],
+     "text_as_read": "前条第一項各号に掲げる行為をした場合において、株券を提出することができない者があるときは、株券発行会社は、その者の請求により、利害関係人に対し異議があれば一定の期間内にこれを述べることができる旨を公告することができる。ただし、当該期間は、三箇月を下ることができない。"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a220/p2",
+     "substitutions": [
+      {
+       "count": 1,
+       "yomikae": "yomikae:jplaw:417AC0000000086/a293/p5:s2:0"
+      }
+     ],
+     "text_as_read": "株券発行会社が前項の規定による公告をした場合において、同項の期間内に利害関係人が異議を述べなかったときは、第二百九十三条第二項各号に定める者は、前項の請求をした者に対し、同条第二項の金銭等を交付することができる。"
+    },
+    {
+     "node": "jplaw:417AC0000000086/a220/p3",
+     "substitutions": [],
+     "text_as_read": "第一項の規定による公告の費用は、同項の請求をした者の負担とする。"
+    }
+   ]
+  }
+ ],
+ "reverse_delegation_index": [
+  {
+   "art": "40",
+   "caption": "（募集事項の通知を要しない場合）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a201/p5"
+  },
+  {
+   "art": "41",
+   "caption": "（申込みをしようとする者に対して通知すべき事項）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a203/p1/i1"
+  },
+  {
+   "art": "41",
+   "caption": "（申込みをしようとする者に対して通知すべき事項）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a203/p1/i4"
+  },
+  {
+   "art": "42",
+   "caption": "（申込みをしようとする者に対する通知を要しない場合）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a203/p4"
+  },
+  {
+   "art": "42_2",
+   "caption": "（株主に対して通知すべき事項）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a206_2/p1"
+  },
+  {
+   "art": "42_3",
+   "caption": "（株主に対する通知を要しない場合）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a206_2/p3"
+  },
+  {
+   "art": "42_4",
+   "caption": "（株主に対する通知を要しない場合における反対通知の期間の初日）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a206_2/p4"
+  },
+  {
+   "art": "43",
+   "caption": "（検査役の調査を要しない市場価格のある有価証券）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a207/p9/i3"
+  },
+  {
+   "art": "44",
+   "caption": "（出資された財産等の価額が不足する場合に責任をとるべき取締役等）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a207/p1"
+  },
+  {
+   "art": "44",
+   "caption": "（出資された財産等の価額が不足する場合に責任をとるべき取締役等）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a213/p1/i1"
+  },
+  {
+   "art": "45",
+   "caption": "",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a213/p1/i2"
+  },
+  {
+   "art": "46",
+   "caption": "",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a213/p1/i3"
+  },
+  {
+   "art": "46_2",
+   "caption": "（出資の履行の仮装に関して責任をとるべき取締役等）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a208/p3"
+  },
+  {
+   "art": "46_2",
+   "caption": "（出資の履行の仮装に関して責任をとるべき取締役等）",
+   "ord": "418M60000010012",
+   "ord_title": "会社法施行規則",
+   "para": "1",
+   "says_delegated": true,
+   "target": "jplaw:417AC0000000086/a213_3/p1"
+  },
+  {
+   "art": "13",
+   "caption": "（通則）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "2",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "14",
+   "caption": "（募集株式を引き受ける者の募集を行う場合）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a207/p1"
+  },
+  {
+   "art": "14",
+   "caption": "（募集株式を引き受ける者の募集を行う場合）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a208/p1"
+  },
+  {
+   "art": "14",
+   "caption": "（募集株式を引き受ける者の募集を行う場合）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a208/p2"
+  },
+  {
+   "art": "42_2",
+   "caption": "（取締役等が株式会社に対し割当日後にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_2",
+   "caption": "（取締役等が株式会社に対し割当日後にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1/i2"
+  },
+  {
+   "art": "42_2",
+   "caption": "（取締役等が株式会社に対し割当日後にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "4",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_2",
+   "caption": "（取締役等が株式会社に対し割当日後にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "5",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_2",
+   "caption": "（取締役等が株式会社に対し割当日後にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "6",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_3",
+   "caption": "（取締役等が株式会社に対し割当日前にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "1",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_3",
+   "caption": "（取締役等が株式会社に対し割当日前にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "4",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  },
+  {
+   "art": "42_3",
+   "caption": "（取締役等が株式会社に対し割当日前にその職務の執行として募集株式を対価とする役務を提供する場合における株主資本の変動額）",
+   "ord": "418M60000010013",
+   "ord_title": "会社計算規則",
+   "para": "5",
+   "says_delegated": false,
+   "target": "jplaw:417AC0000000086/a202_2/p1"
+  }
+ ],
+ "revision": {
+  "amendment_law_id": "508AC0000000064",
+  "amendment_law_num": "令和八年法律第六十四号",
+  "enforced": "2026-08-12",
+  "revision_id": "417AC0000000086_20260812_508AC0000000064"
+ },
+ "schema": "lawgraph/l1@0.1",
+ "yomikae": [
+  {
+   "from_text": "株主総会",
+   "id": "yomikae:jplaw:417AC0000000086/a201/p1:s1:0",
+   "in": "jplaw:417AC0000000086/a201/p1",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a199/p2"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a201/p1:s1:45"
+   ],
+   "sentence": 1,
+   "to_text": "取締役会"
+  },
+  {
+   "from_text": "前項各号",
+   "id": "yomikae:jplaw:417AC0000000086/a202_2/p2:s1:0",
+   "in": "jplaw:417AC0000000086/a202_2/p2",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a199/p2"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a202_2/p2:s1:41"
+   ],
+   "sentence": 1,
+   "to_text": "前項各号（第二号及び第四号を除く。）及び第二百二条の二第一項各号"
+  },
+  {
+   "from_text": "定款又は株主総会の決議による第三百六十一条第一項第三号に掲げる事項についての定め",
+   "id": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:0",
+   "in": "jplaw:417AC0000000086/a202_2/p3",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a202_2/p1"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a202_2/p3:s1:29"
+   ],
+   "sentence": 1,
+   "to_text": "報酬委員会による第四百九条第三項第三号に定める事項についての決定"
+  },
+  {
+   "from_text": "取締役",
+   "id": "yomikae:jplaw:417AC0000000086/a202_2/p3:s1:1",
+   "in": "jplaw:417AC0000000086/a202_2/p3",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a202_2/p1"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a202_2/p3:s1:29"
+   ],
+   "sentence": 1,
+   "to_text": "執行役又は取締役"
+  },
+  {
+   "from_text": "第百九十九条第一項第四号の期日（同号の期間を定めた場合にあっては、その期間の初日）",
+   "id": "yomikae:jplaw:417AC0000000086/a205/p4:s1:0",
+   "in": "jplaw:417AC0000000086/a205/p4",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a204/p3",
+    "jplaw:417AC0000000086/a206_2/p1"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a205/p4:s1:52",
+    "ref:jplaw:417AC0000000086/a205/p4:s1:59"
+   ],
+   "sentence": 1,
+   "to_text": "割当日"
+  },
+  {
+   "from_text": "同項に規定する期日",
+   "id": "yomikae:jplaw:417AC0000000086/a205/p4:s1:1",
+   "in": "jplaw:417AC0000000086/a205/p4",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a206_2/p3"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a205/p4:s1:117"
+   ],
+   "sentence": 1,
+   "to_text": "割当日"
+  },
+  {
+   "from_text": "第一項に規定する期日",
+   "id": "yomikae:jplaw:417AC0000000086/a205/p4:s1:2",
+   "in": "jplaw:417AC0000000086/a205/p4",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a206_2/p4"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a205/p4:s1:141"
+   ],
+   "sentence": 1,
+   "to_text": "割当日"
+  },
+  {
+   "from_text": "定款又は株主総会の決議による第三百六十一条第一項第三号に掲げる事項についての定め",
+   "id": "yomikae:jplaw:417AC0000000086/a205/p5:s1:0",
+   "in": "jplaw:417AC0000000086/a205/p5",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a205/p3"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a205/p5:s1:29"
+   ],
+   "sentence": 1,
+   "to_text": "報酬委員会による第四百九条第三項第三号に定める事項についての決定"
+  },
+  {
+   "from_text": "取締役",
+   "id": "yomikae:jplaw:417AC0000000086/a205/p5:s1:1",
+   "in": "jplaw:417AC0000000086/a205/p5",
+   "kind": "modified_application",
+   "locus": [
+    "jplaw:417AC0000000086/a205/p3"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a205/p5:s1:29"
+   ],
+   "sentence": 1,
+   "to_text": "執行役又は取締役"
+  },
+  {
+   "from_text": "前条第二項各号",
+   "id": "yomikae:jplaw:417AC0000000086/a293/p5:s2:0",
+   "in": "jplaw:417AC0000000086/a293/p5",
+   "kind": "junyo",
+   "locus": [
+    "jplaw:417AC0000000086/a220/p2"
+   ],
+   "locus_refs": [
+    "ref:jplaw:417AC0000000086/a293/p5:s2:9"
+   ],
+   "sentence": 2,
+   "to_text": "第二百九十三条第二項各号"
+  }
+ ]
+}

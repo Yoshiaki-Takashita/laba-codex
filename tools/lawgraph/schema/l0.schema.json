@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lawgraph/l0@0.1",
+ "title": "L0：条文の本文と構造",
+ "type": "object",
+ "required": ["schema", "law", "revision", "nodes"],
+ "properties": {
+  "schema": {"const": "lawgraph/l0@0.1"},
+  "law": {"type": "string", "pattern": "^jplaw:[0-9A-Z]{15}$"},
+  "revision": {"$ref": "#/$defs/revision"},
+  "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}}
+ },
+ "$defs": {
+  "revision": {
+   "type": "object",
+   "required": ["revision_id", "enforced", "amendment_law_id", "amendment_law_num"],
+   "properties": {
+    "revision_id": {"type": "string", "pattern": "^[0-9A-Z]{15}_[0-9]{8}_[0-9A-Z]{15}$"},
+    "enforced": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "amendment_law_id": {"type": "string"},
+    "amendment_law_num": {"type": "string"}
+   },
+   "additionalProperties": false
+  },
+  "sentence": {
+   "type": "object",
+   "required": ["n", "function", "column", "text", "parens"],
+   "properties": {
+    "n": {"type": "integer"},
+    "function": {"enum": ["main", "proviso", null]},
+    "column": {"type": ["integer", "null"]},
+    "text": {"type": "string"},
+    "parens": {"type": "array", "items": {"type": "object", "required": ["start", "end", "depth"], "properties": {"start": {"type": "integer"}, "end": {"type": "integer"}, "depth": {"type": "integer"}}, "additionalProperties": false}}
+   },
+   "additionalProperties": false
+  },
+  "node": {
+   "type": "object",
+   "required": ["id", "expr_id", "type", "parent"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^jplaw:[0-9A-Z]{15}(/(part|ch|sec|subsec|div)[0-9_]+)*(/a[0-9_]+(/p[0-9]+(/i[0-9_]+)?)?)?$"},
+    "expr_id": {"type": "string", "pattern": "@[0-9]{8}$"},
+    "type": {"enum": ["law", "part", "chapter", "section", "subsection", "division", "article", "paragraph", "item"]},
+    "parent": {"type": ["string", "null"]},
+    "num": {"type": "string"},
+    "label": {"type": ["string", "null"]},
+    "caption": {"type": ["string", "null"]},
+    "role": {"enum": ["main", "extra"]},
+    "law_num": {"type": "string"},
+    "revision": {"$ref": "#/$defs/revision"},
+    "source": {"type": "object"},
+    "text": {"type": "string"},
+    "sentences": {"type": "array", "items": {"$ref": "#/$defs/sentence"}}
+   },
+   "additionalProperties": false
+  }
+ }
+}

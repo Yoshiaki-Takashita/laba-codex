@@ -1,0 +1,230 @@
+{
+ "schema": "lawgraph/annot@0.1",
+ "title": "会社法 募集株式の発行等（199〜213 条の 3）の L2〜L6 の手作業の見本（3 か所だけ）",
+ "basis_revision": "417AC0000000086_20260812_508AC0000000064",
+ "made_by": "Claude（試作の担当）。人の確認はまだ（review.status = unreviewed）",
+ "policy": "条文の文言（C3）・裁判所の裁判要旨（C2）・自分の推論（C1）を分ける。判例は裁判所ウェブサイトの事件番号・書誌・URL と、要旨の骨子を自分の言葉で短く書くだけ。教科書・注釈書・論文の文は写さない。出典の無いものは claims に入れず queue に置く（LABA は queue を読まない）。",
+ "confidence_levels": {
+  "C3": "条文の文言そのもの（span_text が L0 の本文にあることを機械で確かめる）",
+  "C2": "公的な一次資料（裁判所の裁判要旨・判示事項・参照法条）に基づく。要旨は裁判所の編集で、判決理由そのものではない",
+  "C1": "条文・判例からの自分の推論。人の確認が要る",
+  "C0": "不明・未確認（claims には置かない）"
+ },
+ "sources": {
+  "S-egov-kaisha": {"type": "statute", "ref": "jplaw:417AC0000000086", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "e-Gov 法令 API v2（tools/lawgraph/fetch_egov.py のスナップショット）", "checked": "2026-12-07"},
+  "S-egov-847-1": {"type": "statute", "ref": "jplaw:417AC0000000086/a847/p1", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "Laba law_get_article（e-Gov 法令 API v2）", "checked": "2026-12-07"},
+  "S-egov-247": {"type": "statute", "ref": "jplaw:417AC0000000086/a247/p1", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "Laba law_get_article（e-Gov 法令 API v2）", "checked": "2026-12-07"},
+  "S-egov-285-1": {"type": "statute", "ref": "jplaw:417AC0000000086/a285/p1", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "Laba law_get_article（e-Gov 法令 API v2）", "checked": "2026-12-07"},
+  "S-egov-309-2-5": {"type": "statute", "ref": "jplaw:417AC0000000086/a309/p2/i5", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "Laba law_get_article（e-Gov 法令 API v2）", "checked": "2026-12-07"},
+  "S-egov-828-1-2": {"type": "statute", "ref": "jplaw:417AC0000000086/a828/p1/i2", "url": "https://laws.e-gov.go.jp/law/417AC0000000086", "via": "Laba law_get_article（e-Gov 法令 API v2）", "checked": "2026-12-07"},
+  "S-egov-minpo-93-94": {"type": "statute", "ref": "jplaw:129AC0000000089", "url": "https://laws.e-gov.go.jp/law/129AC0000000089", "via": "Laba law_get_article（93 条 1 項〔心裡留保〕・94 条 1 項〔虚偽表示〕の見出しと本文）", "checked": "2026-12-07"},
+  "S-case-84873": {"type": "case", "court": "最高裁判所第一小法廷", "decision": "判決", "date": "2015-02-19", "case_number": "平成25(受)1080", "case_name": "損害賠償請求事件", "reporter": "民集69巻1号51頁", "url": "https://www.courts.go.jp/hanrei/84873/detail2/index.html", "court_listed_statutes": "商法（平成17年法律第87号による改正前のもの）280条ノ2第2項，会社法199条3項", "verified_via": "Laba case_verify_citation（日付・裁判所・種別・民集の巻号頁がすべて一致）＋ case_get", "checked": "2026-12-07"},
+  "S-case-55847": {"type": "case", "court": "最高裁判所第一小法廷", "decision": "判決", "date": "1993-12-16", "case_number": "平成1(オ)666", "case_name": "新株発行差止", "reporter": "民集47巻10号5523頁", "url": "https://www.courts.go.jp/hanrei/55847/detail2/index.html", "court_listed_statutes": "商法280条ノ10，商法280条ノ15，民訴法235条", "verified_via": "Laba case_verify_citation（最初に記憶で書いた『5423頁』は no_match。同じ日の候補から 5523 頁の本件を case_get で確かめた）", "checked": "2026-12-07"},
+  "S-case-62665": {"type": "case", "court": "最高裁判所第一小法廷", "decision": "判決", "date": "1994-07-14", "case_number": "平成2(オ)391", "case_name": "取締役会決議無効確認、新株発行無効等", "reporter": "集民172号771頁", "url": "https://www.courts.go.jp/hanrei/62665/detail2/index.html", "court_listed_statutes": "商法280条ノ15", "verified_via": "Laba case_search_by_date の候補 → case_get（判時の巻号頁は裁判所の書誌では確かめられないので持たない）", "checked": "2026-12-07"},
+  "S-case-35027": {"type": "case", "court": "最高裁判所第二小法廷", "decision": "決定", "date": "2007-08-07", "case_number": "平成19(許)30", "case_name": "株主総会決議禁止等仮処分命令申立て却下決定に対する抗告棄却決定に対する許可抗告事件", "reporter": "民集61巻5号2215頁", "url": "https://www.courts.go.jp/hanrei/35027/detail2/index.html", "court_listed_statutes": "会社法109条1項・247条1号・247条2号", "verified_via": "Laba case_verify_citation（全項目一致）＋ case_get", "checked": "2026-12-07"}
+ },
+ "claims": [
+  {
+   "id": "L2:a212-p1-i1",
+   "layer": "L2",
+   "about": ["jplaw:417AC0000000086/a212/p1/i1"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "募集株式の引受人であること", "anchor": "jplaw:417AC0000000086/a212/p1", "span_text": "募集株式の引受人は"},
+     {"id": "R2", "label": "取締役（指名委員会等設置会社では取締役又は執行役）と通じたこと", "anchor": "jplaw:417AC0000000086/a212/p1/i1", "span_text": "取締役（指名委員会等設置会社にあっては、取締役又は執行役）と通じて"},
+     {"id": "R3", "label": "払込金額が著しく不公正であること", "anchor": "jplaw:417AC0000000086/a212/p1/i1", "span_text": "著しく不公正な払込金額"},
+     {"id": "R4", "label": "その払込金額で募集株式を引き受けたこと", "anchor": "jplaw:417AC0000000086/a212/p1/i1", "span_text": "募集株式を引き受けた場合"}
+    ],
+    "effect": {"label": "株式会社に対し、払込金額と公正な価額との差額に相当する金額を支払う義務", "anchor": "jplaw:417AC0000000086/a212/p1/i1", "span_text": "当該払込金額と当該募集株式の公正な価額との差額に相当する金額", "type": "金銭の支払義務（相手方は株式会社）"},
+    "pleading": {
+     "claim": "株式会社の、通謀引受人に対する差額の支払の請求",
+     "who_may_sue": [{"text": "株式会社", "confidence": "C3", "sources": ["S-egov-kaisha"]}, {"text": "株主（847 条 1 項の責任追及等の訴えに「第二百十二条第一項…の規定による支払を求める訴え」が入る）", "confidence": "C3", "sources": ["S-egov-847-1"]}],
+     "cause_of_action": ["R1", "R2", "R3", "R4", "公正な価額と払込金額の差額（額）"],
+     "defense_slots": [],
+     "defense_note": "212 条の文言には免責・免除の定めが無い（L0 の本文で確認）。そのほかの抗弁（例：時効など一般の抗弁）が当てはまるかは不明",
+     "burden": {"text": "R1〜R4 と差額は請求する側が主張立証する", "confidence": "C1", "basis": "法律要件分類説の一般の考え方からの推論。個別の文献・判例では未確認"}
+    }
+   },
+   "sources": ["S-egov-kaisha", "S-egov-847-1"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L2:a210",
+   "layer": "L2",
+   "about": ["jplaw:417AC0000000086/a210/p1"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "株主であること", "anchor": "jplaw:417AC0000000086/a210/p1", "span_text": "株主は、株式会社に対し"},
+     {"id": "R2", "label": "199 条 1 項の募集に係る株式の発行又は自己株式の処分であること", "anchor": "jplaw:417AC0000000086/a210/p1", "span_text": "第百九十九条第一項の募集に係る株式の発行又は自己株式の処分"},
+     {"id": "R3a", "label": "法令又は定款に違反すること（1 号）", "anchor": "jplaw:417AC0000000086/a210/p1/i1", "span_text": "法令又は定款に違反する場合", "alternative_of": "R3b"},
+     {"id": "R3b", "label": "著しく不公正な方法により行われること（2 号）", "anchor": "jplaw:417AC0000000086/a210/p1/i2", "span_text": "著しく不公正な方法により行われる場合", "alternative_of": "R3a"},
+     {"id": "R4", "label": "株主が不利益を受けるおそれがあること", "anchor": "jplaw:417AC0000000086/a210/p1", "span_text": "株主が不利益を受けるおそれがあるとき"}
+    ],
+    "effect": {"label": "発行又は処分をやめることの請求（差止請求権）", "anchor": "jplaw:417AC0000000086/a210/p1", "span_text": "やめることを請求することができる", "type": "請求権（相手方は株式会社）"},
+    "pleading": {
+     "claim": "株主の、募集株式の発行等の差止めの請求",
+     "cause_of_action": ["R1", "R2", "R3a 又は R3b", "R4"],
+     "defense_slots": [],
+     "defense_note": "条文に抗弁の定めは無い。手続（仮処分など）の層はこの試作に無いので、手続上の扱いは不明",
+     "burden": {"text": "R1〜R4 は請求する株主が主張立証する", "confidence": "C1", "basis": "法律要件分類説の一般の考え方からの推論。未確認"}
+    }
+   },
+   "sources": ["S-egov-kaisha"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L2:a199-p3",
+   "layer": "L2",
+   "about": ["jplaw:417AC0000000086/a199/p3"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "199 条 1 項 2 号の払込金額が、引き受ける者に特に有利な金額であること", "anchor": "jplaw:417AC0000000086/a199/p3", "span_text": "第一項第二号の払込金額が募集株式を引き受ける者に特に有利な金額である場合"}
+    ],
+    "effect": {"label": "取締役は、199 条 2 項の株主総会で、その払込金額で募集をする必要がある理由を説明しなければならない", "anchor": "jplaw:417AC0000000086/a199/p3", "span_text": "当該払込金額でその者の募集をすることを必要とする理由を説明しなければならない", "type": "取締役の説明義務"},
+    "linked_rules": [
+     {"text": "199 条 2 項の株主総会の決議は特別決議（309 条 2 項 5 号）", "confidence": "C3", "sources": ["S-egov-309-2-5"]},
+     {"text": "公開会社でも、199 条 3 項に当たる場合は 201 条 1 項の読み替え（株主総会→取締役会）が働かない（201 条 1 項「第百九十九条第三項に規定する場合を除き」）", "confidence": "C3", "sources": ["S-egov-kaisha"]}
+    ]
+   },
+   "sources": ["S-egov-kaisha", "S-egov-309-2-5"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L3:term-pair-fusei",
+   "layer": "L3",
+   "about": ["jplaw:417AC0000000086/a210/p1/i2", "jplaw:417AC0000000086/a212/p1/i1"],
+   "kind": "term_distinction",
+   "body": {
+    "terms": [
+     {"term": "著しく不公正な方法", "anchor": "jplaw:417AC0000000086/a210/p1/i2", "span_text": "著しく不公正な方法"},
+     {"term": "著しく不公正な払込金額", "anchor": "jplaw:417AC0000000086/a212/p1/i1", "span_text": "著しく不公正な払込金額"}
+    ],
+    "distinction": "前者は発行の仕方（差止めの要件・事前）、後者は値段（引受人の差額の支払義務の要件・事後）を問う語として条文上別に置かれている",
+    "distinction_confidence": "C1"
+   },
+   "sources": ["S-egov-kaisha"],
+   "confidence": "C1",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L3:link-minpo-211",
+   "layer": "L3",
+   "about": ["jplaw:417AC0000000086/a211/p1", "jplaw:129AC0000000089/a93/p1#proviso", "jplaw:129AC0000000089/a94/p1"],
+   "kind": "cross_law_concept",
+   "body": {
+    "text": "募集株式の引受けの申込み・割当て・205 条 1 項の契約に係る意思表示には、民法の心裡留保の但書（93 条 1 項ただし書）と虚偽表示（94 条 1 項）が適用されない（211 条 1 項）。民法の意思表示の概念が会社法の引受けにつながる箇所",
+    "anchor": "jplaw:417AC0000000086/a211/p1",
+    "span_text": "民法第九十三条第一項ただし書及び第九十四条第一項の規定は"
+   },
+   "sources": ["S-egov-kaisha", "S-egov-minpo-93-94"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:a199-p3-tokuni-yuri",
+   "layer": "L4",
+   "about": ["jplaw:417AC0000000086/a199/p3"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "非上場会社の募集株式の払込金額が「特に有利な金額」に当たるか",
+    "norm_own_words": "非上場会社が株主以外に新株を発行するとき、客観的な資料に基づく一応合理的な算定方法で発行価額を決めていたなら、特別の事情がない限り「特に有利」には当たらない（裁判要旨の骨子）",
+    "applies_to_requirement": "L2:a199-p3#R1",
+    "scope_note": "旧商法 280 条ノ2第 2 項の下の判断。裁判所の書誌の参照法条に会社法 199 条 3 項が挙がっている。上場会社の場合の基準は、この判例の要旨からは決まらない（不明）",
+    "case": "S-case-84873"
+   },
+   "sources": ["S-case-84873"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:a210-shobun-ihan",
+   "layer": "L4",
+   "about": ["jplaw:417AC0000000086/a210/p1", "jplaw:417AC0000000086/a828/p1/i2"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "差止めの仮処分に違反してされた新株発行の効力",
+    "norm_own_words": "新株発行の差止めの仮処分命令に違反して発行したことは、新株発行無効の訴えの無効原因になる（裁判要旨の骨子）",
+    "scope_note": "旧商法 280 条ノ10・280 条ノ15 の下の判断。現在の会社法 210 条・828 条 1 項 2 号への対応づけは推論（C1）。補足意見・反対意見がある",
+    "case": "S-case-55847"
+   },
+   "sources": ["S-case-55847", "S-egov-828-1-2"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:a210-i2-yuko",
+   "layer": "L4",
+   "about": ["jplaw:417AC0000000086/a210/p1/i2", "jplaw:417AC0000000086/a828/p1/i2"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "著しく不公正な方法でされた新株発行は、発行の後に無効になるか",
+    "norm_own_words": "代表権のある取締役が発行した新株は、著しく不公正な方法によるもので、取締役自身が引き受けて持ち、会社が小規模・閉鎖的であるといった事情があっても、有効とされた（裁判要旨の骨子）",
+    "structure_note": "210 条 2 号は事前の差止めの要件。この判例によれば、発行の後は同じ事情だけでは無効にならない（事前と事後の分担）。この読みは推論（C1）",
+    "case": "S-case-62665"
+   },
+   "sources": ["S-case-62665"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L5:a212-a285-parallel",
+   "layer": "L5",
+   "about": ["jplaw:417AC0000000086/a212/p1/i1", "jplaw:417AC0000000086/a285/p1/i2"],
+   "kind": "parallel_provision",
+   "body": {
+    "similarity": ["取締役と通じて", "著しく不公正な払込金額", "公正な価額との差額に相当する金額"],
+    "similarity_confidence": "C3（両方の条文に同じ文言がある：212 条は L0、285 条は Laba law_get_article で確かめた）",
+    "difference": "対象が募集株式か新株予約権か。285 条 1 項 1 号は無償発行の「著しく不公正な条件」の型を別に置いている",
+    "use": "一方の解釈（例：公正な価額の決め方）を他方に及ぼすかを考える足場。及ぼせるかどうか自体は不明（判例・文献で未確認）",
+    "limit": "不明"
+   },
+   "sources": ["S-egov-kaisha", "S-egov-285-1"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L5:a210-a247-parallel",
+   "layer": "L5",
+   "about": ["jplaw:417AC0000000086/a210/p1", "jplaw:417AC0000000086/a247/p1"],
+   "kind": "parallel_provision",
+   "body": {
+    "similarity": ["法令又は定款に違反する場合", "著しく不公正な方法により行われる場合", "株主が不利益を受けるおそれがあるとき"],
+    "similarity_confidence": "C3（両方の条文に同じ文言）",
+    "case_link": "S-case-35027",
+    "case_note": "この決定の要旨は、新株予約権の無償割当てについて 247 条 1 号・2 号に当たるかを判断している。247 条を無償割当てに直接当てたのか類推したのかは、要旨からは決まらない（不明）",
+    "use": "210 条の「著しく不公正な方法」を考えるとき、247 条の判断が参考になりうるという位置づけ（C1）"
+   },
+   "sources": ["S-egov-kaisha", "S-egov-247", "S-case-35027"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L6:cases-to-requirements",
+   "layer": "L6",
+   "about": ["jplaw:417AC0000000086/a199/p3", "jplaw:417AC0000000086/a210/p1"],
+   "kind": "case_links",
+   "body": {
+    "links": [
+     {"case": "S-case-84873", "requirement": "L2:a199-p3#R1", "role": "要件 R1 の当てはめの基準"},
+     {"case": "S-case-62665", "requirement": "L2:a210#R3b", "role": "R3b に当たる事情があっても発行後は有効とされた例（事後の効力）"},
+     {"case": "S-case-55847", "requirement": "L2:a210#R1", "role": "差止めの仮処分に違反した発行の効力（差止めの実効性）"}
+    ]
+   },
+   "sources": ["S-case-84873", "S-case-62665", "S-case-55847"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  }
+ ],
+ "queue": [
+  {"id": "Q:a210-i2-shuyo-mokuteki", "layer": "L4", "about": ["jplaw:417AC0000000086/a210/p1/i2"], "status": "needs_source", "what": "「著しく不公正な方法」の判断枠組み（いわゆる主要目的ルール）。下級審の決定が基礎と思われるが、Laba の照合は最高裁だけが対象なので、事件・書誌を確かめていない。確かめるまで入れない"},
+  {"id": "Q:a212-nature", "layer": "L4", "about": ["jplaw:417AC0000000086/a212/p1/i1"], "status": "needs_source", "what": "212 条 1 項の責任の性質（追加の出資とみるか、損害賠償とみるか）の学説の対立。説の名前・提唱者・文献の書誌を確かめていないので、骨子も書かない"},
+  {"id": "Q:fair-value", "layer": "L3", "about": ["jplaw:417AC0000000086/a212/p1/i1", "jplaw:417AC0000000086/a201/p2"], "status": "needs_source", "what": "「公正な価額」は節の中で定義されていない（defs.json に無い）。意味は判例・文献で確かめる"},
+  {"id": "Q:a212-case", "layer": "L6", "about": ["jplaw:417AC0000000086/a212/p1/i1"], "status": "needs_source", "what": "212 条 1 項 1 号を当てはめた最高裁判例は、この試作では見つけていない（不明）"}
+ ]
+}

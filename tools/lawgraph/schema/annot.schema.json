@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lawgraph/annot@0.1",
+ "title": "L2〜L6：要件と効果・概念・解釈・類推と射程・事例（手作業・半自動の注記）",
+ "type": "object",
+ "required": ["schema", "basis_revision", "confidence_levels", "sources", "claims", "queue"],
+ "properties": {
+  "schema": {"const": "lawgraph/annot@0.1"},
+  "title": {"type": "string"},
+  "basis_revision": {"type": "string", "pattern": "^[0-9A-Z]{15}_[0-9]{8}_[0-9A-Z]{15}$"},
+  "made_by": {"type": "string"},
+  "policy": {"type": "string"},
+  "confidence_levels": {"type": "object"},
+  "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}},
+  "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+  "queue": {"type": "array", "items": {"$ref": "#/$defs/queued"}}
+ },
+ "$defs": {
+  "source": {
+   "type": "object",
+   "required": ["type", "url", "checked"],
+   "properties": {
+    "type": {"enum": ["statute", "case", "doctrine", "official"]},
+    "ref": {"type": "string"},
+    "url": {"type": "string", "pattern": "^https://"},
+    "via": {"type": "string"},
+    "checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "court": {"type": "string"}, "decision": {"type": "string"}, "date": {"type": "string"},
+    "case_number": {"type": "string"}, "case_name": {"type": "string"}, "reporter": {"type": "string"},
+    "court_listed_statutes": {"type": "string"}, "verified_via": {"type": "string"},
+    "theory_name": {"type": "string"}, "proponents": {"type": "array"}, "bibliography": {"type": "array"}
+   },
+   "additionalProperties": false
+  },
+  "claim": {
+   "type": "object",
+   "required": ["id", "layer", "about", "kind", "body", "sources", "confidence", "review"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^L[2-6]:"},
+    "layer": {"enum": ["L2", "L3", "L4", "L5", "L6"]},
+    "about": {"type": "array", "items": {"type": "string", "pattern": "^jplaw:"}, "minItems": 1},
+    "kind": {"enum": ["requirements_effect", "term_distinction", "cross_law_concept", "case_norm", "doctrine", "parallel_provision", "analogy", "case_links"]},
+    "body": {"type": "object"},
+    "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "confidence": {"enum": ["C1", "C2", "C3"]},
+    "review": {"type": "object", "required": ["status", "by", "date"], "properties": {"status": {"enum": ["unreviewed", "reviewed", "disputed"]}, "by": {"type": ["string", "null"]}, "date": {"type": ["string", "null"]}}, "additionalProperties": false}
+   },
+   "additionalProperties": false
+  },
+  "queued": {
+   "type": "object",
+   "required": ["id", "layer", "about", "status", "what"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^Q:"},
+    "layer": {"enum": ["L2", "L3", "L4", "L5", "L6"]},
+    "about": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["needs_source", "needs_review"]},
+    "what": {"type": "string"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

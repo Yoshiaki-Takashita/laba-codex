@@ -1,0 +1,61 @@
+{
+ "schema": "lawgraph/rules@0.1",
+ "note": "L1（参照・準用・読み替え・委任・定義語）の規則の表。コード（Python など）は、この表を読んで当てる薄い層にとどめる。正規表現は ECMAScript と Python の共通部分（名前つきの組 (?P<x>) だけは Python の書き方。移植先では (?<x>) に直す）。{NUM} {LAWALT} {LAWNUM} {ART} {PARA} {ITEM} {EACH} {PART} は下の fragments で置き換える。",
+ "fragments": {
+  "NUM": "[〇零一二三四五六七八九十百千]+",
+  "LAWNUM": "(?:（(?:明治|大正|昭和|平成|令和){NUM}年(?:法律|政令|[^（）]{1,12}省令|[^（）]{1,8}規則)第{NUM}号）)?",
+  "ART": "第(?P<art>{NUM})条(?P<artno>(?:の{NUM})*)",
+  "PARA": "(?:第(?P<para>{NUM})項)?",
+  "ITEM": "(?:第(?P<item>{NUM})号(?P<itemno>(?:の{NUM})*))?",
+  "EACH": "(?P<each>各号)?",
+  "PART": "(?P<part>ただし書|本文|柱書き|柱書|前段|後段)?"
+ },
+ "ref_patterns": [
+  {"id": "external_law", "resolver": "external_law", "pattern": "(?P<lawname>{LAWALT}|同法){LAWNUM}{ART}{PARA}{ITEM}{EACH}{PART}", "note": "法令名（＋法令番号）＋条。同法＝直前の他法令"},
+  {"id": "absolute", "resolver": "absolute", "pattern": "{ART}{PARA}{ITEM}{EACH}{PART}", "note": "第N条…。列挙（、及び並びに又は若しくは）や「から」の直後なら、直前の参照の法令を引き継ぐ"},
+  {"id": "rel_article", "resolver": "rel_article", "pattern": "(?P<relart>前条|次条|同条){PARA}{ITEM}{EACH}{PART}", "note": "前条・次条は条の並び（本則の全条）で隣。同条は直前に「条」の字で引いた条"},
+  {"id": "rel_paragraph", "resolver": "rel_paragraph", "pattern": "(?P<relpara>前項|次項|同項){ITEM}{EACH}{PART}", "note": "同項は直前の参照の項"},
+  {"id": "multi", "resolver": "multi", "pattern": "(?P<multi>前各項|前(?P<npara>{NUM})項|前各号|前(?P<nitem>{NUM})号|前(?P<nart>{NUM})条)", "note": "範囲に展開する。前各号を項の文で使ったときは決まらない（unresolved）"},
+  {"id": "rel_item", "resolver": "rel_item", "pattern": "(?P<relitem>前号|次号|同号){PART}"},
+  {"id": "para_only", "resolver": "para_only", "pattern": "第(?P<para2>{NUM})項{ITEM}{EACH}{PART}", "note": "項だけ：列挙の中なら直前の条、そうでなければいまの条"},
+  {"id": "item_only", "resolver": "item_only", "pattern": "第(?P<item2>{NUM})号(?P<item2no>(?:の{NUM})*){PART}", "note": "号だけ：列挙の中なら直前の項、そうでなければいまの項"},
+  {"id": "self_items", "resolver": "self_items", "pattern": "(?P<selfitems>(?:次の|当該)各号)", "note": "当該各号は、同じ文で直前に引いた各号があればそれ、なければいまの項の各号"},
+  {"id": "scope", "resolver": "scope", "pattern": "(?P<scope>この(?:法律|編|章|節|款|目|条|項|号))"},
+  {"id": "delegation", "resolver": "delegation", "pattern": "(?P<deleg>法務省令|政令|内閣府令|主務省令)で定める", "note": "委任先は下位法令の逆引きで決める（決まらなければ candidates）"}
+ ],
+ "scan_rule": "左から順に。同じ位置なら長いほう、同じ長さなら表の先のほう。重なりは取らない。「」の中（読み替えの文言）は参照として数えない。",
+ "conjunction": "^(?:、|及び|並びに|又は|若しくは|かつ|\\s)+$",
+ "range_words": {"from": "から", "to": "まで"},
+ "part_words": {"ただし書": "proviso", "本文": "main", "柱書": "pillar", "柱書き": "pillar", "前段": "first", "後段": "second"},
+ "scope_words": {"法律": "law", "編": "part", "章": "chapter", "節": "section", "款": "subsection", "目": "division", "条": "article", "項": "paragraph", "号": "item"},
+ "branch_number_neighbor": {"rule": "前条・次条の行き先が枝番の条（例 202_2）のとき（いまの条が同じ元番号の枝番どうし〔213_3 の前条＝213_2〕は除く）、枝番を飛ばした隣の条を alternatives に入れ、confidence を heuristic にする", "why": "条を挿入した改正で、既存の条の「次条」が直されていないことがある（会社法 202 条 1 項 1 号の「次条第二項の申込み」は、規則どおりなら 202 条の 2 第 2 項、文脈〔申込み〕からは 203 条 2 項が自然。どちらが正しいかは不明）"},
+ "relation_rules": [
+  {"relation": "yomikae_locus", "after": "^中「", "note": "読み替えの対象（X中「A」とあるのは…）"},
+  {"relation": "notwithstanding", "after": "^の規定にかかわらず", "note": "特則（この規定が X に優先する）"},
+  {"relation": "modified_application", "after": "^の規定の適用については", "note": "読み替え適用"},
+  {"relation": "junyo", "after": "^(?:の規定)?は、", "sentence_after_has": "準用する", "note": "準用"},
+  {"relation": "exclusion", "after": "^(?:の規定)?は、", "sentence_after_has": "適用しない", "note": "適用除外"},
+  {"relation": "by_operation", "after": "^の規定(?:により|による)", "note": "X の働きによって（読み替えて適用する X を含む）"},
+  {"relation": "mention", "after": "", "note": "に規定する・に掲げる・の…（言及）。既定"}
+ ],
+ "relation_skip_leading_paren": true,
+ "yomikae_shapes": [
+  {"id": "chain_same_locus", "shape": "X中「A」とあるのは、?「B」と、「A2」とあるのは「B2」と…", "note": "2 組目以降は直前の X を引き継ぐ"},
+  {"id": "shared_to", "shape": "X中「A」とあり、Y中「A2」とあり、並びにZ中「A3」とあるのは、「B」", "note": "A・A2・A3 をまとめて B に"}
+ ],
+ "yomikae_substitution": "同時の置き換え（置き換えた後の文字は二度と置き換えない）。長い語を先に当てる。locus の項の下の号も対象。",
+ "definition_patterns": [
+  {"id": "iwu", "pattern": "（以下(?:(?P<scopeword>この(?:法律|編|章|節|款|目|条|項|号))において|(?P<otherscope>[^「」（）]{1,30}?)において)?「(?P<term>[^」]+)」という。）", "confidence_with_scope": "certain", "confidence_without_scope": "heuristic"},
+  {"id": "wo_iu", "pattern": "(?P<term>[一-龥ァ-ヶー]{2,12})（(?P<meaning>(?:[^（）]|（[^（）]*）)*?)をいう。(?:以下(?P<scopeword>この(?:法律|編|章|節|款|目|条|項|号))において同じ。)?）", "confidence": "heuristic", "note": "語の切れ目は漢字・カタカナの連なりで推す（誤りうる）"}
+ ],
+ "law_names": {
+  "民法": {"law_id": "129AC0000000089", "source": "e-Gov 法令 API v2 で名前と ID を確かめた（fetch_egov.py）"},
+  "金融商品取引法": {"law_id": "323AC0000000025", "source": "同上"},
+  "会社法": {"law_id": "417AC0000000086", "source": "同上"}
+ },
+ "self_law_alias_in_ordinances": {"法": "417AC0000000086"},
+ "delegation_authorities": {
+  "法務省令": {"candidates": ["418M60000010012", "418M60000010013"], "names": ["会社法施行規則", "会社計算規則"]},
+  "政令": {"candidates": ["417CO0000000364"], "names": ["会社法施行令"]}
+ }
+}

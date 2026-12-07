@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "lawgraph/l1@0.1",
+ "title": "L1：参照・準用・読み替え・委任",
+ "type": "object",
+ "required": ["schema", "revision", "edges", "yomikae", "expansions", "reverse_delegation_index"],
+ "properties": {
+  "schema": {"const": "lawgraph/l1@0.1"},
+  "revision": {"type": "object"},
+  "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+  "yomikae": {"type": "array", "items": {"$ref": "#/$defs/yomikae"}},
+  "expansions": {"type": "array", "items": {"$ref": "#/$defs/expansion"}},
+  "reverse_delegation_index": {"type": "array", "items": {"type": "object", "required": ["ord", "art", "para", "target", "says_delegated"]}}
+ },
+ "$defs": {
+  "edge": {
+   "type": "object",
+   "required": ["id", "from", "sentence", "start", "end", "surface", "kind", "relation", "targets", "in_snapshot", "status", "method", "confidence"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^ref:jplaw:"},
+    "from": {"type": "string", "pattern": "^jplaw:"},
+    "sentence": {"type": "integer"},
+    "start": {"type": "integer"},
+    "end": {"type": "integer"},
+    "surface": {"type": "string"},
+    "kind": {"enum": ["absolute", "external", "relative", "self-items", "scope", "delegation"]},
+    "relation": {"enum": ["mention", "junyo", "modified_application", "exclusion", "notwithstanding", "by_operation", "yomikae_locus", "scope", "delegation", "self-items"]},
+    "targets": {"type": "array", "items": {"type": "string", "pattern": "^jplaw:"}},
+    "in_snapshot": {"type": "array", "items": {"type": "boolean"}},
+    "status": {"enum": ["resolved", "candidates", "unresolved", "unverified"]},
+    "method": {"type": "string"},
+    "confidence": {"enum": ["certain", "heuristic"]},
+    "scope": {"type": "string"},
+    "authority": {"type": "string"},
+    "delegate_to": {"type": "array", "items": {"type": "string"}},
+    "range_to": {"type": "string"},
+    "alternatives": {"type": "array", "items": {"type": "string", "pattern": "^jplaw:"}}
+   },
+   "additionalProperties": false
+  },
+  "yomikae": {
+   "type": "object",
+   "required": ["id", "in", "sentence", "kind", "from_text", "to_text", "locus", "locus_refs"],
+   "properties": {
+    "id": {"type": "string"}, "in": {"type": "string"}, "sentence": {"type": "integer"},
+    "kind": {"enum": ["junyo", "modified_application"]},
+    "from_text": {"type": "string"}, "to_text": {"type": "string"},
+    "locus": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "locus_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+   },
+   "additionalProperties": false
+  },
+  "expansion": {
+   "type": "object",
+   "required": ["id", "edge", "relation", "target", "status", "views"],
+   "properties": {
+    "id": {"type": "string"}, "edge": {"type": "string"}, "relation": {"enum": ["junyo", "modified_application"]},
+    "target": {"type": "string"}, "status": {"enum": ["expanded", "target_not_in_snapshot"]},
+    "views": {"type": "array", "items": {"type": "object", "required": ["node", "text_as_read", "substitutions"]}},
+    "unapplied_yomikae": {"type": "array", "items": {"type": "string"}},
+    "implicit_readings": {"type": "string"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

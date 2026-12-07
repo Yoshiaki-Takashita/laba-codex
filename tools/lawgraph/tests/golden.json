@@ -1,0 +1,56 @@
+{
+ "schema": "lawgraph/golden@0.1",
+ "note": "人（試作の担当）が条文を読んで決めた正解。移植先の言語でも、build の出力がこれと同じになることを確かめる。K は jplaw:417AC0000000086、M は jplaw:129AC0000000089、F は jplaw:323AC0000000025 の略。",
+ "canonical_sha256": {
+  "note": "正準形（キーを符号位置の順に並べ、空白なし、非 ASCII はそのまま UTF-8）の sha256。移植先の build の出力がこれと一致すれば、L0・L1・定義語が全部同じ",
+  "l0.json": "797ecdc040af4bd8964dd90a3166ba84c0a06f515e473cfb56aa22c0d8a3b25e",
+  "l1.json": "4fe455464d0ac83dee0760eb26239d4935d9805b53202f32cccf2a27a5271ea6",
+  "defs.json": "b437fed15595836a21be0f7851928cc414765fdb30761a59e587a3c56333f18b"
+ },
+ "abbrev": {"K": "jplaw:417AC0000000086", "M": "jplaw:129AC0000000089", "F": "jplaw:323AC0000000025"},
+ "edges": [
+  {"from": "K/a199/p1/i4", "surface": "前号", "targets": ["K/a199/p1/i3"], "relation": "mention"},
+  {"from": "K/a199/p2", "surface": "前項各号", "targets": ["K/a199/p1/i1", "K/a199/p1/i2", "K/a199/p1/i3", "K/a199/p1/i4", "K/a199/p1/i5"]},
+  {"from": "K/a199/p3", "surface": "第一項第二号", "targets": ["K/a199/p1/i2"]},
+  {"from": "K/a199/p3", "surface": "前項", "targets": ["K/a199/p2"]},
+  {"from": "K/a200/p1", "surface": "前条第二項", "targets": ["K/a199/p2"], "relation": "notwithstanding"},
+  {"from": "K/a200/p1", "surface": "第四項", "targets": ["K/a199/p4"], "relation": "notwithstanding"},
+  {"from": "K/a200/p2", "surface": "同項", "targets": ["K/a200/p1"]},
+  {"from": "K/a200/p3", "surface": "前条第一項第四号", "targets": ["K/a199/p1/i4"]},
+  {"from": "K/a200/p3", "surface": "同号", "targets": ["K/a199/p1/i4"]},
+  {"from": "K/a200/p3", "surface": "同項", "targets": ["K/a199/p1"]},
+  {"from": "K/a201/p1", "surface": "同条第二項", "targets": ["K/a199/p2"], "relation": "modified_application"},
+  {"from": "K/a201/p1", "surface": "同項", "targets": ["K/a199/p2"], "relation": "yomikae_locus"},
+  {"from": "K/a201/p1", "surface": "前条", "targets": ["K/a200"], "relation": "exclusion"},
+  {"from": "K/a201/p5", "surface": "金融商品取引法第四条第一項から第三項まで", "targets": ["F/a4/p1", "F/a4/p2", "F/a4/p3"]},
+  {"from": "K/a202/p1/i1", "surface": "次条第二項", "targets": ["K/a202_2/p2"], "alternatives": ["K/a203/p2"], "confidence": "heuristic", "note": "規則どおりの行き先は 202 条の 2 第 2 項、文脈（申込み）からは 203 条 2 項。どちらが正しいかは不明なので、両方を持ち、人の確認に回すのが正解"},
+  {"from": "K/a202/p3/i4", "surface": "前三号", "targets": ["K/a202/p3/i1", "K/a202/p3/i2", "K/a202/p3/i3"]},
+  {"from": "K/a202/p5", "surface": "第百九十九条第二項から第四項まで", "targets": ["K/a199/p2", "K/a199/p3", "K/a199/p4"], "relation": "exclusion"},
+  {"from": "K/a202/p5", "surface": "前二条", "targets": ["K/a200", "K/a201"], "relation": "exclusion"},
+  {"from": "K/a205/p4", "surface": "第三項", "targets": ["K/a206_2/p3"], "relation": "modified_application"},
+  {"from": "K/a205/p4", "surface": "同条第四項", "targets": ["K/a206_2/p4"], "relation": "yomikae_locus"},
+  {"from": "K/a209/p2", "surface": "当該各号", "targets": ["K/a213_2/p1/i1", "K/a213_2/p1/i2"]},
+  {"from": "K/a211/p1", "surface": "民法第九十三条第一項ただし書", "targets": ["M/a93/p1#proviso"], "relation": "exclusion"},
+  {"from": "K/a211/p1", "surface": "第九十四条第一項", "targets": ["M/a94/p1"], "relation": "exclusion"},
+  {"from": "K/a212/p2", "surface": "前項第二号", "targets": ["K/a212/p1/i2"]},
+  {"from": "K/a213/p4/i2", "surface": "前項本文", "targets": ["K/a213/p3#main"]},
+  {"from": "K/a213_3/p1", "surface": "当該各号", "targets": ["K/a213_2/p1/i1", "K/a213_2/p1/i2"]},
+  {"from": "K/a293/p5", "surface": "第二百二十条", "targets": ["K/a220"], "relation": "junyo"},
+  {"from": "K/a293/p5", "surface": "同条第二項", "targets": ["K/a220/p2"], "relation": "yomikae_locus"}
+ ],
+ "delegations": [
+  {"from": "K/a201/p5", "delegate_to": ["jplaw:418M60000010012/a40/p1"]},
+  {"from": "K/a213/p1/i1", "delegate_to": ["jplaw:418M60000010012/a44/p1"]},
+  {"from": "K/a213/p1/i2", "delegate_to": ["jplaw:418M60000010012/a45/p1"]},
+  {"from": "K/a213/p1/i3", "delegate_to": ["jplaw:418M60000010012/a46/p1"]}
+ ],
+ "expansions": [
+  {"target": "K/a199/p2", "via": "K/a201/p1", "node": "K/a199/p2", "contains": "取締役会の決議によらなければならない", "not_contains": "株主総会"},
+  {"target": "K/a220", "via": "K/a293/p5", "node": "K/a220/p2", "contains": "第二百九十三条第二項各号", "not_contains": "前条第二項各号"}
+ ],
+ "defs": [
+  {"term": "募集事項", "defined_at": "K/a199/p2", "scope": "K/part2/ch2/sec8"},
+  {"term": "割当日", "defined_at": "K/a202_2/p1/i2", "scope": "K/part2/ch2/sec8"},
+  {"term": "取締役等", "defined_at": "K/a213/p1", "scope": "K/a213"}
+ ]
+}
