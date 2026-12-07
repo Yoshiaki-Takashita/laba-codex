@@ -1,0 +1,99 @@
+{
+ "形式": "lawgraph/formal-overlay@0.1（案）",
+ "注": "注記のファイルは書き換えていない。重ねる欄の案だけ。",
+ "保守者の鍵の指紋": "6cb7c98afa49220c",
+ "rows": [
+  {
+   "場合": "k212（承認済み）",
+   "claim": "L2:a212-p1-i1",
+   "cell": "amount_212_1_1",
+   "版": "417AC0000000086_20260812_508AC0000000064",
+   "ALB の判定": "確認済み",
+   "formal": "verified-reviewed",
+   "confidence（変えない）": "C3",
+   "review の案": {
+    "status": "reviewed",
+    "by": "maintainer-key:6cb7c98afa49220c",
+    "basis": "Sengu の台帳の承認の記録"
+   },
+   "LABA に出すか": true,
+   "LABA での書き方": "計算の根拠として断定してよい（法則：antitone_in_paid_price・each_requirement_is_necessary・full_requirements_give_the_effect・monotone_in_fair_value・never_exceeds_the_difference・no_collusion_no_duty・officer_counts_only_in_nominating_company）"
+  },
+  {
+   "場合": "refs.prev_article（証明が限定）",
+   "claim": "L1:prev_article",
+   "cell": "prev_article",
+   "版": "417AC0000000086_20260812_508AC0000000064",
+   "ALB の判定": "証明不足",
+   "formal": "partial",
+   "confidence（変えない）": "（lawgraph に対応する claim が無い：L1 の規則のセル）",
+   "review の案": {
+    "status": "unreviewed"
+   },
+   "LABA に出すか": true,
+   "LABA での書き方": "計算は使えるが、法則の一部が証明になっていない（V1 相当）"
+  },
+  {
+   "場合": "refs.resolve_local（未承認）",
+   "claim": "L1:resolve_local",
+   "cell": "resolve_local",
+   "版": "417AC0000000086_20260812_508AC0000000064",
+   "ALB の判定": "未確認",
+   "formal": "verified-unreviewed",
+   "confidence（変えない）": "（lawgraph に対応する claim が無い：L1 の規則のセル）",
+   "review の案": {
+    "status": "unreviewed"
+   },
+   "LABA に出すか": true,
+   "LABA での書き方": "計算は機械で検証済みだが、直し方は未確認（V1 相当：断定で書かない）"
+  },
+  {
+   "場合": "renumber.shift_insert（承認済み）",
+   "claim": "L1:renumber",
+   "cell": "shift_insert",
+   "版": "417AC0000000086_20260812_508AC0000000064",
+   "ALB の判定": "確認済み",
+   "formal": "verified-reviewed",
+   "confidence（変えない）": "（lawgraph に対応する claim が無い：L1 の規則のセル）",
+   "review の案": {
+    "status": "reviewed",
+    "by": "maintainer-key:6cb7c98afa49220c",
+    "basis": "Sengu の台帳の承認の記録"
+   },
+   "LABA に出すか": true,
+   "LABA での書き方": "計算の根拠として断定してよい（法則：delete_undoes_insert・insert_keeps_branch・insert_keeps_order・insert_leaves_the_front・insert_never_lands_in_the_gap・shift_ref_keeps_order）"
+  },
+  {
+   "場合": "k212（誤った改正）",
+   "claim": "L2:a212-p1-i1",
+   "cell": "amount_212_1_1",
+   "版": "TEST-FICTIONAL-REVISION-0001",
+   "ALB の判定": "不合格",
+   "formal": "refuted",
+   "confidence（変えない）": "C3",
+   "review の案": {
+    "status": "unreviewed",
+    "by": null,
+    "date": null
+   },
+   "LABA に出すか": false,
+   "LABA での書き方": "出さない（queue）"
+  },
+  {
+   "場合": "k212（補修と承認の後）",
+   "claim": "L2:a212-p1-i1",
+   "cell": "amount_212_1_1",
+   "版": "TEST-FICTIONAL-REVISION-0001",
+   "ALB の判定": "確認済み",
+   "formal": "verified-reviewed",
+   "confidence（変えない）": "C3",
+   "review の案": {
+    "status": "reviewed",
+    "by": "maintainer-key:6cb7c98afa49220c",
+    "basis": "Sengu の台帳の承認の記録"
+   },
+   "LABA に出すか": true,
+   "LABA での書き方": "計算の根拠として断定してよい（法則：antitone_in_paid_price・each_requirement_is_necessary・full_requirements_give_the_effect・monotone_in_fair_value・never_exceeds_the_difference・no_collusion_no_duty・officer_counts_only_in_nominating_company）"
+  }
+ ]
+}

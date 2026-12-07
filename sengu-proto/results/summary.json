@@ -1,0 +1,921 @@
+{
+ "lawgraph の L1 との突き合わせ": {
+  "一致": 34,
+  "比べた": 34,
+  "食い違い": []
+ },
+ "台帳": {
+  "先頭": [
+   95,
+   "bbdad719d396abceccf78899f3f8bcdf6e1febfdf337c085831a4dcf980e2f8b"
+  ],
+  "役割ごと": {
+   "作成者": 53,
+   "保守者": 25,
+   "番人": 18
+  },
+  "検証": [],
+  "記録の数": 96
+ },
+ "変種": {
+  "amount_212_1_1": {
+   "ハッシュ": [],
+   "採用": 0,
+   "証人": []
+  },
+  "colluded": {
+   "ハッシュ": [],
+   "採用": 0,
+   "証人": []
+  },
+  "diff_amount": {
+   "ハッシュ": [
+    "e5a0c13048e638d1",
+    "2c076a65525d1038",
+    "706bdc56fa8a4c46"
+   ],
+   "採用": 3,
+   "証人": [
+    {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    },
+    {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    },
+    {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    }
+   ]
+  },
+  "liable_212_1_1": {
+   "ハッシュ": [],
+   "採用": 0,
+   "証人": []
+  }
+ },
+ "変種の却下": 0,
+ "変種の見本": {
+  "amount_212_1_1": null,
+  "diff_amount": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return max(fair_value - paid_price, -6 + (0 + (-2 + 3 + 5)))"
+ },
+ "改ざん": {
+  "セルの本体を書き換え（ハッシュも付け直す）": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.14,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V5 正準形で計算し直すと ('値', 100)（束の出力 40）",
+    "V5 変種 diff_amount:e5a0c13048e6 を使うと答えが ('値', 40)（正準形は ('値', 100)）",
+    "V5 変種 diff_amount:2c076a65525d を使うと答えが ('値', 40)（正準形は ('値', 100)）",
+    "V5 変種 diff_amount:706bdc56fa8a を使うと答えが ('値', 40)（正準形は ('値', 100)）",
+    "…ほか 7 件"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0954,
+   "終了コード": 2
+  },
+  "出力を 40→100 に": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.13,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V5 正準形で計算し直すと ('値', 40)（束の出力 100）"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 3 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0881,
+   "終了コード": 2
+  },
+  "別の鍵で台帳を丸ごと作り直す": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.1,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V2 台帳 0［鍵］最初の記録の保守者の鍵が、信頼している鍵と違う（台帳が丸ごと書き直された疑い）",
+    "V5 変種 diff_amount:e5a0c13048e6 は台帳で採用されていない",
+    "V5 変種 diff_amount:2c076a65525d は台帳で採用されていない",
+    "V5 変種 diff_amount:706bdc56fa8a は台帳で採用されていない"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0402,
+   "終了コード": 2
+  },
+  "台帳の承認の版を書き換え": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.13,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V2 台帳 29［ハッシュ］中身とハッシュが合わない（書き換え）",
+    "V2 台帳 29［署名］保守者 の鍵の署名として確かめられない"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 3 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.082,
+   "終了コード": 2
+  },
+  "変種を、同値でない形に差し替える（ハッシュも付け直す）": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.11,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V5 変種 diff_amount:be329d371c7a は台帳で採用されていない"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 2 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.067,
+   "終了コード": 2
+  },
+  "承認の記録を抜く": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.13,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V2 台帳 35［通し番号］通し番号が 35 でなく 37（削除・並べ替え・差し込み）",
+    "V2 台帳 35［連鎖］前の記録のハッシュと合わない（書き換え・削除・並べ替え）",
+    "V2 台帳 36［通し番号］通し番号が 36 でなく 38（削除・並べ替え・差し込み）",
+    "V2 台帳 37［通し番号］通し番号が 37 でなく 39（削除・並べ替え・差し込み）",
+    "…ほか 28 件"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V4 保守者の登録が無い（AI の下書きのまま）",
+    "V5 N 版：正準形と、台帳で採用された変種 3 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0811,
+   "終了コード": 2
+  }
+ },
+ "束": {
+  "k212（承認済み）": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.16,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "確認済み",
+   "問題": [],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 3 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.1079,
+   "終了コード": 0
+  },
+  "refs.prev_article（証明が限定）": {
+   "z3 を読み込んだか": false,
+   "セル": "prev_article",
+   "プロセスの秒（起動を含む）": 0.1,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a213",
+    "claim": "L1:prev_article",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "証明不足",
+   "問題": [
+    "V3 法則 prev_article_is_earlier：署名つきの台帳の上で「未決」（証明（限定））"
+   ],
+   "法則": [
+    "prev_article_is_earlier"
+   ],
+   "注記": [
+    "V4 保守者の登録が無い（AI の下書きのまま）",
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0561,
+   "終了コード": 3
+  },
+  "refs.resolve_local（未承認）": {
+   "z3 を読み込んだか": false,
+   "セル": "resolve_local",
+   "プロセスの秒（起動を含む）": 0.12,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p2",
+    "claim": "L1:resolve_local",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "未確認",
+   "問題": [],
+   "法則": [
+    "next_para_stays_inside",
+    "prev_para_is_smaller",
+    "resolved_numbers_are_positive",
+    "same_art_is_the_last_article",
+    "unknown_tag_never_resolves"
+   ],
+   "注記": [
+    "V4 保守者の登録が無い（AI の下書きのまま）",
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0732,
+   "終了コード": 1
+  },
+  "renumber.shift_insert（承認済み）": {
+   "z3 を読み込んだか": false,
+   "セル": "shift_insert",
+   "プロセスの秒（起動を含む）": 0.09,
+   "主張": {
+    "about": "jplaw:417AC0000000086",
+    "claim": "L1:renumber",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "判定": "確認済み",
+   "問題": [],
+   "法則": [
+    "delete_undoes_insert",
+    "insert_keeps_branch",
+    "insert_keeps_order",
+    "insert_leaves_the_front",
+    "insert_never_lands_in_the_gap",
+    "shift_ref_keeps_order"
+   ],
+   "注記": [
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0383,
+   "終了コード": 0
+  }
+ },
+ "架空の版": "TEST-FICTIONAL-REVISION-0001",
+ "版": "417AC0000000086_20260812_508AC0000000064",
+ "番人": {
+  "台帳の番人の記録": 18,
+  "故障の前": {
+   "出来事": [],
+   "答え": [
+    40
+   ]
+  },
+  "故障の後の答え": [
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "状態": {
+   "amount_212_1_1": {
+    "いまの形": "30db484ef23dcbe6",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "antitone_in_paid_price": {
+    "いまの形": "ed04f76b1d893e7b",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "colluded": {
+    "いまの形": "7d8832b9fd771d91",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "diff_amount": {
+    "いまの形": "12ea8caf9f09c9c0",
+    "形の数": 4,
+    "故障": 3,
+    "正準形で動いている": true
+   },
+   "director_always_counts": {
+    "いまの形": "c8eb2b00123f34ca",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "each_requirement_is_necessary": {
+    "いまの形": "763cc2b621968220",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "effect_fills_the_gap": {
+    "いまの形": "52726e51f56f6248",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "effect_zero_when_not_below": {
+    "いまの形": "465b433f217316e4",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "full_requirements_give_the_effect": {
+    "いまの形": "fb3c3520dc5e45cb",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "liable_212_1_1": {
+    "いまの形": "f7bac69830f589cf",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "liable_only_if_all_four": {
+    "いまの形": "349d16d4900b8a42",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "monotone_in_fair_value": {
+    "いまの形": "fe4034084b94e6ab",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "never_exceeds_the_difference": {
+    "いまの形": "f27359d30183ebb4",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "no_collusion_no_duty": {
+    "いまの形": "eeac77956ed72e5f",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   },
+   "officer_counts_only_in_nominating_company": {
+    "いまの形": "70334626af96b561",
+    "形の数": 1,
+    "故障": 0,
+    "正準形で動いている": true
+   }
+  },
+  "食い違いの出来事": [
+   {
+    "セル": "diff_amount",
+    "世代": 6,
+    "内容": "変種 2c076a65525d を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す",
+    "種類": "食い違い"
+   },
+   {
+    "セル": "diff_amount",
+    "世代": 8,
+    "内容": "変種 e5a0c13048e6 を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す",
+    "種類": "食い違い"
+   },
+   {
+    "セル": "diff_amount",
+    "世代": 9,
+    "内容": "変種 706bdc56fa8a を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す",
+    "種類": "食い違い"
+   }
+  ]
+ },
+ "繰り下げの試し（架空：212 条の後に 1 条を入れる）": {
+  "例": [
+   [
+    753000,
+    754000
+   ],
+   [
+    758000,
+    759000
+   ],
+   [
+    763000,
+    764000
+   ],
+   [
+    768000,
+    769000
+   ],
+   [
+    773000,
+    774000
+   ]
+  ],
+  "動いた条": 16,
+  "条の数": 34,
+  "順序を保った": true
+ },
+ "補修できないセル": {
+  "amount_212_1_1": true,
+  "colluded": true,
+  "liable_212_1_1": true
+ },
+ "補修の限界": {
+  "effect_fills_the_gap と diff_amount の例を外す": {
+   "元との同値": "違う",
+   "提案": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return 0"
+  },
+  "effect_fills_the_gap を外す（例は残す）": {
+   "元との同値": "同値",
+   "提案": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return fair_value - min(paid_price, fair_value)"
+  }
+ },
+ "証明": {
+  "k212": {
+   "写さなかった": [],
+   "台帳に写した": 11,
+   "法則": [
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "director_always_counts",
+     "秒": 0.13
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "liable_only_if_all_four",
+     "秒": 0.07
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "no_collusion_no_duty",
+     "秒": 0.12
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "officer_counts_only_in_nominating_company",
+     "秒": 0.1
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "each_requirement_is_necessary",
+     "秒": 0.13
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "never_exceeds_the_difference",
+     "秒": 0.11
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "effect_zero_when_not_below",
+     "秒": 0.08
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "effect_fills_the_gap",
+     "秒": 0.08
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "full_requirements_give_the_effect",
+     "秒": 0.1
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "monotone_in_fair_value",
+     "秒": 0.13
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "antitone_in_paid_price",
+     "秒": 0.11
+    }
+   ],
+   "秒": 1.2
+  },
+  "refs": {
+   "写さなかった": [],
+   "台帳に写した": 9,
+   "法則": [
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "resolved_numbers_are_positive",
+     "秒": 3.25
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "prev_para_is_smaller",
+     "秒": 0.06
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "next_para_stays_inside",
+     "秒": 0.06
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "same_art_is_the_last_article",
+     "秒": 0.06
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "unknown_tag_never_resolves",
+     "秒": 0.06
+    },
+    {
+     "判定": "証明（限定）",
+     "反例": null,
+     "根拠": "繰り返しが 64 回以下・再帰が 12 段以下の入力に限る。定義域で回数を抑えると、限定が外れる",
+     "法則": "prev_article_is_earlier",
+     "秒": 71.63
+    },
+    {
+     "判定": "証明（帰納法）",
+     "反例": null,
+     "根拠": "index_of の再帰について、より小さい引数で成り立つと仮定して示した（全入力）",
+     "法則": "index_in_range",
+     "秒": 0.12
+    },
+    {
+     "判定": "決まらず",
+     "反例": null,
+     "根拠": "10 秒で決まらず。標本 96482 件で反例なし（証明ではない）",
+     "法則": "index_points_at_ch",
+     "秒": 60.15
+    },
+    {
+     "判定": "証明（帰納法）",
+     "反例": null,
+     "根拠": "kan_num の再帰について、より小さい引数で成り立つと仮定して示した（全入力）。補題：index_in_range",
+     "法則": "kan_num_is_never_below_minus_one",
+     "秒": 0.37
+    }
+   ],
+   "秒": 135.8
+  },
+  "renumber": {
+   "写さなかった": [],
+   "台帳に写した": 8,
+   "法則": [
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "insert_keeps_order",
+     "秒": 0.16
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "insert_keeps_branch",
+     "秒": 0.08
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "insert_leaves_the_front",
+     "秒": 0.08
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "insert_never_lands_in_the_gap",
+     "秒": 0.11
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "delete_keeps_order_of_survivors",
+     "秒": 0.3
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "delete_undoes_insert",
+     "秒": 0.25
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "shift_ref_keeps_order",
+     "秒": 0.12
+    },
+    {
+     "判定": "証明",
+     "反例": null,
+     "根拠": "",
+     "法則": "shift_para_keeps_order",
+     "秒": 0.24
+    }
+   ],
+   "秒": 1.3
+  }
+ },
+ "誤った改正": {
+  "束だけ書き換え：ALB の確認": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.09,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "TEST-FICTIONAL-REVISION-0001"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V3 法則 antitone_in_paid_price：署名つきの台帳の上で「反例」",
+    "V3 法則 never_exceeds_the_difference：署名つきの台帳の上で「反例」",
+    "V3 法則 antitone_in_paid_price：署名の無い証明の束（証明）が、署名つきの台帳（反例）と食い違う",
+    "V3 法則 never_exceeds_the_difference：署名の無い証明の束（証明）が、署名つきの台帳（反例）と食い違う"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V4 保守者の登録はあるが、条文の版が束の版と違う（または版の記載が無い）",
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0421,
+   "終了コード": 2
+  },
+  "束だけ書き換え：素の確認": {
+   "出力": "結果：すべての法則に、いまのソースについての証明の記録がある",
+   "終了コード": 0
+  },
+  "束の確認": {
+   "z3 を読み込んだか": false,
+   "セル": "amount_212_1_1",
+   "プロセスの秒（起動を含む）": 0.09,
+   "主張": {
+    "about": "jplaw:417AC0000000086/a212/p1/i1",
+    "claim": "L2:a212-p1-i1",
+    "版": "TEST-FICTIONAL-REVISION-0001"
+   },
+   "判定": "不合格",
+   "問題": [
+    "V3 法則 antitone_in_paid_price：署名つきの台帳の上で「反例」",
+    "V3 法則 never_exceeds_the_difference：署名つきの台帳の上で「反例」"
+   ],
+   "法則": [
+    "antitone_in_paid_price",
+    "each_requirement_is_necessary",
+    "full_requirements_give_the_effect",
+    "monotone_in_fair_value",
+    "never_exceeds_the_difference",
+    "no_collusion_no_duty",
+    "officer_counts_only_in_nominating_company"
+   ],
+   "注記": [
+    "V4 保守者の登録はあるが、条文の版が束の版と違う（または版の記載が無い）",
+    "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+   ],
+   "秒": 0.0424,
+   "終了コード": 2
+  },
+  "法則": [
+   {
+    "判定": "反例",
+    "反例": {
+     "d": true,
+     "fair_value": 255,
+     "n": false,
+     "o": true,
+     "paid_price": 256,
+     "s": true,
+     "t": true,
+     "u": true
+    },
+    "根拠": "動かして見つかった",
+    "法則": "never_exceeds_the_difference",
+    "秒": 0.0
+   },
+   {
+    "判定": "反例",
+    "反例": {
+     "fair_value": 2,
+     "paid_price": 10
+    },
+    "根拠": "動かして見つかった",
+    "法則": "effect_zero_when_not_below",
+    "秒": 0.0
+   },
+   {
+    "判定": "反例",
+    "反例": {
+     "fair_value": 16,
+     "paid_price": 2
+    },
+    "根拠": "動かして見つかった",
+    "法則": "effect_fills_the_gap",
+    "秒": 0.0
+   },
+   {
+    "判定": "反例",
+    "反例": {
+     "d": true,
+     "fair_value": 256,
+     "n": true,
+     "o": true,
+     "p1": 0,
+     "p2": 3,
+     "s": true,
+     "t": true,
+     "u": true
+    },
+    "根拠": "動かして見つかった",
+    "法則": "antitone_in_paid_price",
+    "秒": 0.01
+   }
+  ],
+  "補修": {
+   "元の正準形との同値（試験のために比べる。補修は元を読まない）": "同値",
+   "式の大きさ": 5,
+   "提案": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return fair_value - min(paid_price, fair_value)",
+   "法則": [
+    [
+     "effect_zero_when_not_below",
+     "証明"
+    ],
+    [
+     "effect_fills_the_gap",
+     "証明"
+    ],
+    [
+     "full_requirements_give_the_effect",
+     "証明"
+    ]
+   ],
+   "直した後の束の確認": {
+    "z3 を読み込んだか": false,
+    "セル": "amount_212_1_1",
+    "プロセスの秒（起動を含む）": 0.14,
+    "主張": {
+     "about": "jplaw:417AC0000000086/a212/p1/i1",
+     "claim": "L2:a212-p1-i1",
+     "版": "TEST-FICTIONAL-REVISION-0001"
+    },
+    "判定": "確認済み",
+    "問題": [],
+    "法則": [
+     "antitone_in_paid_price",
+     "each_requirement_is_necessary",
+     "full_requirements_give_the_effect",
+     "monotone_in_fair_value",
+     "never_exceeds_the_difference",
+     "no_collusion_no_duty",
+     "officer_counts_only_in_nominating_company"
+    ],
+    "注記": [
+     "V5 N 版：正準形と、台帳で採用された変種 0 通り（呼ぶセルの変種を含む）が同じ答え"
+    ],
+    "秒": 0.0603,
+    "終了コード": 0
+   },
+   "直した後の法則": [
+    "証明"
+   ],
+   "秒": 1.6,
+   "試した数": 1
+  }
+ }
+}

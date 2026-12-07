@@ -1,0 +1,91 @@
+{
+ "ソース": "k212.py",
+ "ソースの sha256": "1ee6b83a565382004b7e6e4b7847eace26c0afc255a536128e0671593ced0a54",
+ "制限": 10.0,
+ "形式": "sengu-proof-bundle/v0",
+ "指図の範囲": [],
+ "法則": [
+  {
+   "判定": "証明",
+   "対象": "095d7a2d1d1a3d2dc742add52ad18c8400f4a7b471dc025a81f5e60486b98c7a",
+   "根拠": "",
+   "法則": "director_always_counts",
+   "秒": 0.13
+  },
+  {
+   "判定": "証明",
+   "対象": "ad0a9f180a6ceb8c1bcda8b83f1cfa448e05bafe24ae74ab1ed485fb8fea9893",
+   "根拠": "",
+   "法則": "liable_only_if_all_four",
+   "秒": 0.07
+  },
+  {
+   "判定": "証明",
+   "対象": "3f21cda00af943d9c6bf0007373e4bfef6ea160e2e1a953d376dcf82cc7a5984",
+   "根拠": "",
+   "法則": "no_collusion_no_duty",
+   "秒": 0.12
+  },
+  {
+   "判定": "証明",
+   "対象": "4276f47542dd8f150980fe19911fc964493bd4c0470b7c0b8e7c0243b24d3d67",
+   "根拠": "",
+   "法則": "officer_counts_only_in_nominating_company",
+   "秒": 0.1
+  },
+  {
+   "判定": "証明",
+   "対象": "d19f3c9f12ccf7e2fd5ecaa3840f71534515287d5aa999dfb2d526c5128ff432",
+   "根拠": "",
+   "法則": "each_requirement_is_necessary",
+   "秒": 0.13
+  },
+  {
+   "判定": "証明",
+   "対象": "ad32ad469df319ea0f08fa63a871bd3a054df73aa6533d61b4ccb5c4fe0d7715",
+   "根拠": "",
+   "法則": "never_exceeds_the_difference",
+   "秒": 0.11
+  },
+  {
+   "判定": "証明",
+   "対象": "5e05d6c0f31f6c0947aac375dab890b82f8023b79a741adb80503107197b658c",
+   "根拠": "",
+   "法則": "effect_zero_when_not_below",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "05bac1bd88e70ddd95fb475965602fbc27557c790892cee77f7a3cf3497fd879",
+   "根拠": "",
+   "法則": "effect_fills_the_gap",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "64ee7372c730a0a8ff0eee272d07271a88222ad529e405ca94f9b294c2c1a448",
+   "根拠": "",
+   "法則": "full_requirements_give_the_effect",
+   "秒": 0.1
+  },
+  {
+   "判定": "証明",
+   "対象": "5eb4fca04f2473958f30edaaeed65a1a22c1f7ec0cd9132f4066e41d18d140f1",
+   "根拠": "",
+   "法則": "monotone_in_fair_value",
+   "秒": 0.13
+  },
+  {
+   "判定": "証明",
+   "対象": "f20b4d2cbc9229ddf76b7608738c0b83d2909c13d932c4384b4bab42ec3e5119",
+   "根拠": "",
+   "法則": "antitone_in_paid_price",
+   "秒": 0.11
+  }
+ ],
+ "道具": {
+  "python": "3.13.18",
+  "z3": "5.5.0",
+  "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+ }
+}

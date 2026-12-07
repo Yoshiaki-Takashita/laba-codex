@@ -1,0 +1,91 @@
+{
+ "ソース": "k212_wrong.py",
+ "ソースの sha256": "c6579994c67d810cca5c6b5291cad2dce7809e67e7d2e0c61896ef515115ab68",
+ "制限": 10.0,
+ "形式": "sengu-proof-bundle/v0",
+ "指図の範囲": [],
+ "法則": [
+  {
+   "判定": "証明",
+   "対象": "095d7a2d1d1a3d2dc742add52ad18c8400f4a7b471dc025a81f5e60486b98c7a",
+   "根拠": "",
+   "法則": "director_always_counts",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "ad0a9f180a6ceb8c1bcda8b83f1cfa448e05bafe24ae74ab1ed485fb8fea9893",
+   "根拠": "",
+   "法則": "liable_only_if_all_four",
+   "秒": 0.06
+  },
+  {
+   "判定": "証明",
+   "対象": "9b8a94267ef9aded7fe02a9e594255c8fdfdb3fc6a5301d318363afcdf3592f6",
+   "根拠": "",
+   "法則": "no_collusion_no_duty",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "154a1896d3aa6b99ef2a074d2e972555a70b4dd3d977e09aabcf9636e0e47a0a",
+   "根拠": "",
+   "法則": "officer_counts_only_in_nominating_company",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "e49a319d00dc899c6050b56c7c6869a3a1c93c01393f403b0f8aaec83ae58f8d",
+   "根拠": "",
+   "法則": "each_requirement_is_necessary",
+   "秒": 0.1
+  },
+  {
+   "判定": "反例",
+   "対象": "a7fa55fecd9b140ffcb2578bbd8cdf5fa537ceed75c9d42e3389d6a732193532",
+   "根拠": "動かして見つかった",
+   "法則": "never_exceeds_the_difference",
+   "秒": 0.0
+  },
+  {
+   "判定": "反例",
+   "対象": "cf4e227d6af2f8f3d8fb8260e67b60b5a837f45fe2f137b456bada149a881ff6",
+   "根拠": "動かして見つかった",
+   "法則": "effect_zero_when_not_below",
+   "秒": 0.0
+  },
+  {
+   "判定": "反例",
+   "対象": "2bb73cd884eeb0f71169252fecc6034d2d19fdd37433601a2b9b0a1c6d1da36a",
+   "根拠": "動かして見つかった",
+   "法則": "effect_fills_the_gap",
+   "秒": 0.0
+  },
+  {
+   "判定": "証明",
+   "対象": "39a36392c62681f01262c23ca855f480d1203ad45c0c455588e2dfd36119985e",
+   "根拠": "",
+   "法則": "full_requirements_give_the_effect",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "2f3267696652794c424a952b957e1669bbff335e23d0cceac31ab7a89955b665",
+   "根拠": "",
+   "法則": "monotone_in_fair_value",
+   "秒": 0.1
+  },
+  {
+   "判定": "反例",
+   "対象": "fd168df94fdc8ed33153baf39657c4ca1bc80a14fe100d04501f16ddbb033ec2",
+   "根拠": "動かして見つかった",
+   "法則": "antitone_in_paid_price",
+   "秒": 0.01
+  }
+ ],
+ "道具": {
+  "python": "3.13.18",
+  "z3": "5.5.0",
+  "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+ }
+}

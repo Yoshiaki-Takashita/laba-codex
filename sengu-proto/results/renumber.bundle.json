@@ -1,0 +1,70 @@
+{
+ "ソース": "renumber.py",
+ "ソースの sha256": "8e5ebcb966d9d380eeffe2ca8cc82eb36a5cf63e7d0e90491f5cc186d2d29204",
+ "制限": 10.0,
+ "形式": "sengu-proof-bundle/v0",
+ "指図の範囲": [],
+ "法則": [
+  {
+   "判定": "証明",
+   "対象": "5afa4e1e71ba81b493ec3373b4dc08885823c4f0c59ddf9008791cd5d2510b9f",
+   "根拠": "",
+   "法則": "insert_keeps_order",
+   "秒": 0.16
+  },
+  {
+   "判定": "証明",
+   "対象": "a86461f31eb84aee9ece824bedb7ad0bb6d8b83b0696ed6f755a853c5867d2ee",
+   "根拠": "",
+   "法則": "insert_keeps_branch",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "99803136b23ce4bc94c774546cb7746ffc62b1f555f2f91fae5bd5344a12e2e2",
+   "根拠": "",
+   "法則": "insert_leaves_the_front",
+   "秒": 0.08
+  },
+  {
+   "判定": "証明",
+   "対象": "0ce154bd73693819a2d5f84c71b9c7728345a93977cf002cf50d30432b439f50",
+   "根拠": "",
+   "法則": "insert_never_lands_in_the_gap",
+   "秒": 0.11
+  },
+  {
+   "判定": "証明",
+   "対象": "bec9493efd485668d2ae6e9a3fc4cb2b06f5fbfdbfc85e1b18c8039653877e0a",
+   "根拠": "",
+   "法則": "delete_keeps_order_of_survivors",
+   "秒": 0.3
+  },
+  {
+   "判定": "証明",
+   "対象": "0dffe7923339822429fcd3547ae766535a25b5eb2a387edafdb7f98c285e81d3",
+   "根拠": "",
+   "法則": "delete_undoes_insert",
+   "秒": 0.25
+  },
+  {
+   "判定": "証明",
+   "対象": "aab79d05479ed57cbebe8937e386816f1fe3cfe53cc280013cf0a9623d14faa8",
+   "根拠": "",
+   "法則": "shift_ref_keeps_order",
+   "秒": 0.12
+  },
+  {
+   "判定": "証明",
+   "対象": "f47be83ad885c499ab0c8e7dccabd0938505d54c9ed0cb22d417e4cad7858ad5",
+   "根拠": "",
+   "法則": "shift_para_keeps_order",
+   "秒": 0.24
+  }
+ ],
+ "道具": {
+  "python": "3.13.18",
+  "z3": "5.5.0",
+  "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+ }
+}

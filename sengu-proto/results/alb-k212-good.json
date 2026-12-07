@@ -1,0 +1,1775 @@
+{
+ "セル": {
+  "ソース": "\"\"\"会社法 212 条 1 項 1 号（不公正な払込金額で株式を引き受けた者等の責任）を、Sengu のセルで書いたもの。\n\n条文（e-Gov・版 417AC0000000086_20260812_508AC0000000064）：\n  212 条 1 項柱書  募集株式の引受人は、次の各号に掲げる場合には、株式会社に対し、当該各号に定める額を支払う義務を負う。\n  同項 1 号        取締役（指名委員会等設置会社にあっては、取締役又は執行役）と通じて著しく不公正な払込金額で\n                   募集株式を引き受けた場合　当該払込金額と当該募集株式の公正な価額との差額に相当する金額\n\nlawgraph の対応：claims の L2:a212-p1-i1（要件 R1〜R4・効果）。要件と効果は条文の文言だけから書く（判例・学説・解釈は入れない）。\n\n文言から直すときに選んだこと（保守者の確認が要る点。セルの「直し方」の選択で、条文に書いてあることではない）：\n  - 「通じて」「著しく不公正な」は、評価を外で済ませた真偽値として受け取る（このセルは評価しない）。\n  - 金額は円の整数。払込金額・公正な価額は 0 以上。\n  - 「差額」は、公正な価額が払込金額を上回る分（上回らなければ 0）として計算する。条文は差額の向きを書いていない。\n    ここを「払込金額 − 公正な価額」の絶対値と読む余地を、このセルは閉じている（下の法則 effect_zero_when_not_below が、その選択を固定する）。\n\"\"\"\nfrom sengu import cell, law\n\n\n@cell\ndef colluded(with_director: bool, with_executive_officer: bool, nominating_committee_company: bool) -> bool:\n    \"\"\"R2：取締役（指名委員会等設置会社にあっては、取締役又は執行役）と通じたか。\n\n    >>> colluded(True, False, False)\n    True\n    >>> colluded(False, True, False)\n    False\n    >>> colluded(False, True, True)\n    True\n    \"\"\"\n    return with_director or (nominating_committee_company and with_executive_officer)\n\n\n@cell\ndef liable_212_1_1(subscriber: bool, with_director: bool, with_executive_officer: bool,\n                   nominating_committee_company: bool, grossly_unfair_price: bool, subscribed_at_that_price: bool) -> bool:\n    \"\"\"要件 R1〜R4 がすべてそろうか（R1 引受人・R2 通謀・R3 著しく不公正な払込金額・R4 その払込金額で引き受けた）。\"\"\"\n    return subscriber and colluded(with_director, with_executive_officer, nominating_committee_company) \\\n        and grossly_unfair_price and subscribed_at_that_price\n\n\n@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return max(fair_value - paid_price, 0)\n\n\n@cell\ndef amount_212_1_1(subscriber: bool, with_director: bool, with_executive_officer: bool,\n                   nominating_committee_company: bool, grossly_unfair_price: bool, subscribed_at_that_price: bool,\n                   paid_price: int, fair_value: int) -> int:\n    \"\"\"株式会社に対して支払う義務を負う額（要件を欠けば 0）。\n\n    >>> amount_212_1_1(True, True, False, False, True, True, 60, 100)\n    40\n    >>> amount_212_1_1(True, False, True, False, True, True, 60, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    if liable_212_1_1(subscriber, with_director, with_executive_officer, nominating_committee_company,\n                      grossly_unfair_price, subscribed_at_that_price):\n        return diff_amount(paid_price, fair_value)\n    return 0\n\n\n# ---------- 法則（条文の文言から言えること） ----------\n\n@law\ndef director_always_counts(o: bool, n: bool) -> bool:\n    \"\"\"取締役と通じたなら、会社の種類によらず R2 に当たる。\"\"\"\n    return colluded(True, o, n)\n\n\n@law\ndef liable_only_if_all_four(s: bool, d: bool, o: bool, n: bool, u: bool, t: bool) -> bool:\n    \"\"\"責任を負うなら、R1・R3・R4 がそろい、R2 に当たる。\"\"\"\n    return not liable_212_1_1(s, d, o, n, u, t) or (s and u and t and colluded(d, o, n))\n\n@law\ndef no_collusion_no_duty(subscriber: bool, unfair: bool, took: bool, paid_price: int, fair_value: int) -> bool:\n    \"\"\"だれとも通じていなければ、額は 0（R2 を欠く）。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return amount_212_1_1(subscriber, False, False, True, unfair, took, paid_price, fair_value) == 0 \\\n        and amount_212_1_1(subscriber, False, False, False, unfair, took, paid_price, fair_value) == 0\n\n\n@law\ndef officer_counts_only_in_nominating_company(subscriber: bool, unfair: bool, took: bool, paid_price: int, fair_value: int) -> bool:\n    \"\"\"執行役とだけ通じた場合：指名委員会等設置会社でなければ 0（かっこ書きの範囲）。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return amount_212_1_1(subscriber, False, True, False, unfair, took, paid_price, fair_value) == 0\n\n\n@law\ndef each_requirement_is_necessary(d: bool, o: bool, n: bool, paid_price: int, fair_value: int) -> bool:\n    \"\"\"R1・R3・R4 のどれか 1 つを欠けば 0。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return amount_212_1_1(False, d, o, n, True, True, paid_price, fair_value) == 0 \\\n        and amount_212_1_1(True, d, o, n, False, True, paid_price, fair_value) == 0 \\\n        and amount_212_1_1(True, d, o, n, True, False, paid_price, fair_value) == 0\n\n\n@law\ndef never_exceeds_the_difference(s: bool, d: bool, o: bool, n: bool, u: bool, t: bool, paid_price: int, fair_value: int) -> bool:\n    \"\"\"額は 0 以上で、払込金額と公正な価額の差額（の大きさ）を超えない。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    a = amount_212_1_1(s, d, o, n, u, t, paid_price, fair_value)\n    return 0 <= a <= abs(fair_value - paid_price)\n\n\n@law\ndef effect_zero_when_not_below(paid_price: int, fair_value: int) -> bool:\n    \"\"\"払込金額が公正な価額以上なら、差額に相当する金額は 0（直し方の選択を固定する法則）。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return fair_value > paid_price or diff_amount(paid_price, fair_value) == 0\n\n\n@law\ndef effect_fills_the_gap(paid_price: int, fair_value: int) -> bool:\n    \"\"\"払込金額が公正な価額を下回るなら、払込金額に差額を足すと公正な価額になる。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return fair_value <= paid_price or paid_price + diff_amount(paid_price, fair_value) == fair_value\n\n\n@law\ndef full_requirements_give_the_effect(o: bool, n: bool, paid_price: int, fair_value: int) -> bool:\n    \"\"\"取締役と通じて R1〜R4 がそろえば、額は効果のセルの額と同じ。\"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return amount_212_1_1(True, True, o, n, True, True, paid_price, fair_value) == diff_amount(paid_price, fair_value)\n\n\n@law\ndef monotone_in_fair_value(s: bool, d: bool, o: bool, n: bool, u: bool, t: bool, paid_price: int, f1: int, f2: int) -> bool:\n    \"\"\"公正な価額が高いほど、額は減らない。\"\"\"\n    assert paid_price >= 0 and 0 <= f1 <= f2\n    return amount_212_1_1(s, d, o, n, u, t, paid_price, f1) <= amount_212_1_1(s, d, o, n, u, t, paid_price, f2)\n\n\n@law\ndef antitone_in_paid_price(s: bool, d: bool, o: bool, n: bool, u: bool, t: bool, p1: int, p2: int, fair_value: int) -> bool:\n    \"\"\"払込金額が高いほど、額は増えない。\"\"\"\n    assert 0 <= p1 <= p2 and fair_value >= 0\n    return amount_212_1_1(s, d, o, n, u, t, p2, fair_value) <= amount_212_1_1(s, d, o, n, u, t, p1, fair_value)\n",
+  "ソースの sha256": "1ee6b83a565382004b7e6e4b7847eace26c0afc255a536128e0671593ced0a54",
+  "名前": "amount_212_1_1",
+  "正準形": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43"
+ },
+ "主張": {
+  "about": "jplaw:417AC0000000086/a212/p1/i1",
+  "claim": "L2:a212-p1-i1",
+  "版": "417AC0000000086_20260812_508AC0000000064"
+ },
+ "台帳": [
+  {
+   "h": "c122e1f3240809816b5ef30af7a14fa22eb0ea50ed8321dd47427a5e9f84b906",
+   "kid": "保守者",
+   "open": {
+    "公開鍵": {
+     "作成者": "a9356e469c0a1c9b60ad4bea4f0cacf3f6731bd33b7d06d6f07ba651b7273d09",
+     "保守者": "4c71e10f7c88b9210e99b840ec8e2fdbb8159a1b78295705f8329a383fe45ba4",
+     "番人": "4ddecc2e5e448b8c0d5e63239aff110b91bf37932bf5b7bea9b2d72a121f79f5"
+    },
+    "情報": {
+     "法令": "jplaw:417AC0000000086",
+     "用途": "LABA lawgraph × Sengu の試作（鍵はこの実行の中だけ）"
+    }
+   },
+   "prev": "eb6b645dc41b112c08acc109cbfc422eb907080b6e4fbb3bac5346b8a964417f",
+   "sealed": null,
+   "seq": 0,
+   "sig": "3b5f1680f5dc595047133702897622ed92ef9b96a6604973be6b296f9f11f888b10ae2b3a5d8120a222835b540203352e5209ea593318aa888f8cd3f0d218608",
+   "t": 1796614536,
+   "type": "台帳の開始",
+   "v": 1
+  },
+  {
+   "h": "34a744d9adffdb59af5f6b7efd2f4a918824b6eaa8ad32c20227902272038b93",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "095d7a2d1d1a3d2dc742add52ad18c8400f4a7b471dc025a81f5e60486b98c7a",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "director_always_counts",
+    "秒": 0.13,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "c122e1f3240809816b5ef30af7a14fa22eb0ea50ed8321dd47427a5e9f84b906",
+   "sealed": null,
+   "seq": 1,
+   "sig": "3a5609e8e3d226e7115cdf41809aab3dd543b913e7491bc8c0fc9c6ee403109eec52fa409501f2aa56211775ff26b5bf91dd13257dcc810a38e08560c90bcc0e",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "ab0d6b586baae7b458f661933abcce3ecd2e44e20b3845e0d13bd547a1356890",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "ad0a9f180a6ceb8c1bcda8b83f1cfa448e05bafe24ae74ab1ed485fb8fea9893",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "liable_only_if_all_four",
+    "秒": 0.07,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "34a744d9adffdb59af5f6b7efd2f4a918824b6eaa8ad32c20227902272038b93",
+   "sealed": null,
+   "seq": 2,
+   "sig": "3b96702e5cde80c69d959afb085021de0b28bb8aa931f4ff0b40d42c50e0b8f0fa326a3dac7e0c7d265e18c88b6f3e73cee9bc079274f674cd591af6425dba0b",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "83971768d648dd0884ebd119332b68f7c61025cf2787dc7e933b2475b0260635",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "3f21cda00af943d9c6bf0007373e4bfef6ea160e2e1a953d376dcf82cc7a5984",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "no_collusion_no_duty",
+    "秒": 0.12,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "ab0d6b586baae7b458f661933abcce3ecd2e44e20b3845e0d13bd547a1356890",
+   "sealed": null,
+   "seq": 3,
+   "sig": "698ac56e654535468a2a7be371640498872cd28df539a823ffe6c30f9454940e6cb2729674fa984932cfc7b08033d917ef99f228707be30ea70cdad327fbe20e",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "bb1989257b07ee6081df0992a02072ee47643773d4ec90be8bdb6a4fc17e1b30",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "4276f47542dd8f150980fe19911fc964493bd4c0470b7c0b8e7c0243b24d3d67",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "officer_counts_only_in_nominating_company",
+    "秒": 0.1,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "83971768d648dd0884ebd119332b68f7c61025cf2787dc7e933b2475b0260635",
+   "sealed": null,
+   "seq": 4,
+   "sig": "f8b638f7a0f4ed447b588f6637837062ce3f46b0fd22b4d13477415cdf51714787e02ae6f0923401d5167ec5d91014954a13e9d269db752902da97e2c8979908",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "21bbabf4fc97c9ccc423eae3304864f0750e6aca3ee3b6c949b38e79c2719230",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "d19f3c9f12ccf7e2fd5ecaa3840f71534515287d5aa999dfb2d526c5128ff432",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "each_requirement_is_necessary",
+    "秒": 0.13,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "bb1989257b07ee6081df0992a02072ee47643773d4ec90be8bdb6a4fc17e1b30",
+   "sealed": null,
+   "seq": 5,
+   "sig": "059b31768d1b9158dc7eace770cd10463d6bfcb80fbd77e0888153b3ba13275dbe3e2b5f6e90d8814ac5d1aa5afe870dc80ebbac1b47d79813c28b511f45bb02",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "4db7285ba2e14674ee84f438462d453fa133c82f02544f4e92bba1104e8fb769",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "ad32ad469df319ea0f08fa63a871bd3a054df73aa6533d61b4ccb5c4fe0d7715",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "never_exceeds_the_difference",
+    "秒": 0.11,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "21bbabf4fc97c9ccc423eae3304864f0750e6aca3ee3b6c949b38e79c2719230",
+   "sealed": null,
+   "seq": 6,
+   "sig": "5777c37427dedb8ec40e33735528ec77f0c95098e603eba8418b3d8bdcf4c3f41441b3e0eefeeccfa33fb93cd6fca085c70a42ad1c145a90522cd80fe019c305",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "71af95af81a57da307067b548c321314dac3c19929b370d1b342948821ff8aa0",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "5e05d6c0f31f6c0947aac375dab890b82f8023b79a741adb80503107197b658c",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "effect_zero_when_not_below",
+    "秒": 0.08,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "4db7285ba2e14674ee84f438462d453fa133c82f02544f4e92bba1104e8fb769",
+   "sealed": null,
+   "seq": 7,
+   "sig": "19979839c6c5a5234a4ee93262ba1bd3338f7da6a055d98cfffb5945b692b7537f15c657d8a481e4b7fcda04f25299e2697b0c17b60fd2f84863d45489ce0801",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "f826d044926ef7fd65b16b9c7214d2f8c4b54175618a27f8959271b0a46b21fd",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "05bac1bd88e70ddd95fb475965602fbc27557c790892cee77f7a3cf3497fd879",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "effect_fills_the_gap",
+    "秒": 0.08,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "71af95af81a57da307067b548c321314dac3c19929b370d1b342948821ff8aa0",
+   "sealed": null,
+   "seq": 8,
+   "sig": "cdc6989d85921e15401cf5cddd575d6894e914cb7103aa8cf443d5906c2427c1fbcd3e6b321d764aac8441090eb5627e36af9757957760404fc86c5559a0160f",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "447f8c00dba06c5997eee2da07ce9ae3cce83146a7f10fdc28903182c3480b73",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "64ee7372c730a0a8ff0eee272d07271a88222ad529e405ca94f9b294c2c1a448",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "full_requirements_give_the_effect",
+    "秒": 0.1,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "f826d044926ef7fd65b16b9c7214d2f8c4b54175618a27f8959271b0a46b21fd",
+   "sealed": null,
+   "seq": 9,
+   "sig": "5214aede8e0bab337fb835772b72ba8484ea07906189d475a2a4db5d032c172e923c718a2a936d233e0c5b8b831c995136229418e5288bc7408b7c91ab0c5102",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "c907e10985b08560b51d1767e1cfdab72998afaa3d7a5bf0108d0b177ac8ed9e",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "5eb4fca04f2473958f30edaaeed65a1a22c1f7ec0cd9132f4066e41d18d140f1",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "monotone_in_fair_value",
+    "秒": 0.13,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "447f8c00dba06c5997eee2da07ce9ae3cce83146a7f10fdc28903182c3480b73",
+   "sealed": null,
+   "seq": 10,
+   "sig": "d3907a2efeec9879c9c888966ecc9449cb41dbf9ced9147f52f99c5696ab8d586ce5bb0137749d9e0aca3db09fe241aaeb69cc0b8039db9244ec891dd05a5d00",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "aa51720b0ef3df503c434a3953b29899f1136c966363b0ab76cd84cb9047c764",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "f20b4d2cbc9229ddf76b7608738c0b83d2909c13d932c4384b4bab42ec3e5119",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "antitone_in_paid_price",
+    "秒": 0.11,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "c907e10985b08560b51d1767e1cfdab72998afaa3d7a5bf0108d0b177ac8ed9e",
+   "sealed": null,
+   "seq": 11,
+   "sig": "7f3a53d30419a45da45ef01f58fb1ba42ecf61b517cf03feb000e59317c3581b4a45ecb1885e2e728b6f1157ee74f689a7b2b61470d0fbf76339ef2be243f30c",
+   "t": 1796614537,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "fb2522c0a58c9821a7bf31800601f05083cc9e4611574bfd6f557c23429729ea",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "215fe559770073c9ee806568e467f7bb9c814de7d602093b78119473b3857d9d",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "resolved_numbers_are_positive",
+    "秒": 3.25,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "aa51720b0ef3df503c434a3953b29899f1136c966363b0ab76cd84cb9047c764",
+   "sealed": null,
+   "seq": 12,
+   "sig": "c468f72207a12b05b6ff48f25081e8f664df3ecdb73d28155abfe728c8db71514bb5e0f85eee0ca3352202f8415734fcf8071704aa55f7012b39bcf6f676bc02",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "7105446b939dd1cef4276ecab8aa971cb583b136f74e362b7b360107900ca4c5",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "a57299a34eb94c63f5c0eedbe2a2651f40a9e32a99bc90840ef0484d30933705",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "prev_para_is_smaller",
+    "秒": 0.06,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "fb2522c0a58c9821a7bf31800601f05083cc9e4611574bfd6f557c23429729ea",
+   "sealed": null,
+   "seq": 13,
+   "sig": "3e7832ec203f7a7422b78236c0e60cc14de853007efcb0d98845b89ad5683814a627f602d41a734a1d0858c1d55687bf98357ab807d894d0ce8de81d0d60d907",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "d602627904dafeb8e1af4056e517aabb2083705bf48f6e4cabe77b57169e33d6",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "4af06d14acd996fc04e9c0988fc1c1ecdf9019d03a5209696138ae64fd0e0514",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "next_para_stays_inside",
+    "秒": 0.06,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "7105446b939dd1cef4276ecab8aa971cb583b136f74e362b7b360107900ca4c5",
+   "sealed": null,
+   "seq": 14,
+   "sig": "8fafd6e0d4e0783ba31e8b929fe4b6ab05ca976b71a2f3b2aff0349c57c29418799bc57d1d6430e470169cd5aa70919b15a2af7dd9efff38fc6ee776b95d2209",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "aebea53754b4a6f84527f60b5acd3f68334dfc66934b5f0c100f78eb9c5481c3",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "5e7578dc17fa5ec5859692dda0b5a4888367818e841c1f9429c8ecef25d21620",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "same_art_is_the_last_article",
+    "秒": 0.06,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "d602627904dafeb8e1af4056e517aabb2083705bf48f6e4cabe77b57169e33d6",
+   "sealed": null,
+   "seq": 15,
+   "sig": "4b0300030c5dd1d22d255539bde7c77fb20c89f0f58440b3156b276ec06052ff1b0a0c36ffd615d8266b9e8528bd11db2aedea4ac6c2cca413f663296638280c",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "7b8da4ef14a07ff1c434b7942ed3d8f19cc95b29a0e28fe83c2c430cb9b48726",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "e9a5de03795ffc237b2b500928029cb208f62ee42613f03fd6e1ce697e76a249",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "unknown_tag_never_resolves",
+    "秒": 0.06,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "aebea53754b4a6f84527f60b5acd3f68334dfc66934b5f0c100f78eb9c5481c3",
+   "sealed": null,
+   "seq": 16,
+   "sig": "3ad434aadb2f1b8ce32b9706ef2ac3011c6f2dc8016f3775295dcb5812515fe0942847759cdf11e24afbbf0f02de0c1d1eb9f39ccb1dff2a894a3d13970cc703",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "bad6089b30f094a6aa605976cfe6dbb121661b1f9361c8d000c80da878ce7a86",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明（限定）",
+    "制限": 10.0,
+    "対象": "a4cfbeefc9d62074196617e0ad0c6c78bedc40521dd5f7c6c02c9c5efd8febc5",
+    "形式": "sengu-proof/v0",
+    "根拠": "繰り返しが 64 回以下・再帰が 12 段以下の入力に限る。定義域で回数を抑えると、限定が外れる",
+    "法則": "prev_article_is_earlier",
+    "秒": 71.63,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "7b8da4ef14a07ff1c434b7942ed3d8f19cc95b29a0e28fe83c2c430cb9b48726",
+   "sealed": null,
+   "seq": 17,
+   "sig": "06ddff2173fe8eb5cf718689ab15892a5c4609b64c7fe2193cc14973e4c14d8ecb787b792330c0d961415b9500e5217a692326b0ffca8d0e8d3d6f55a2799c00",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "e06be83ff6cbaa2ab323bf5ab318d4632b8e669d4536f242e5e7b6d01471835b",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明（帰納法）",
+    "制限": 10.0,
+    "対象": "69c7f17a82557e1a3c2688924bd48b3379a37f82f7c0b84bbf2ff173b2aa8f99",
+    "形式": "sengu-proof/v0",
+    "根拠": "index_of の再帰について、より小さい引数で成り立つと仮定して示した（全入力）",
+    "法則": "index_in_range",
+    "秒": 0.12,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "bad6089b30f094a6aa605976cfe6dbb121661b1f9361c8d000c80da878ce7a86",
+   "sealed": null,
+   "seq": 18,
+   "sig": "5ac34c1b72b3062cb46b491a749dc16c790dce3c3ae96fdf0b24673daa5fd7bc2f05057680c1a24af844cdb92f6e391035a9067b157ba001bdbd5152197a7105",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "767bf239446a6b6cc1434d25a11c5ae9ef31b9a4295cfa05cb49d88ab66b80b4",
+   "kid": "作成者",
+   "open": {
+    "判定": "決まらず",
+    "制限": 10.0,
+    "対象": "9dfbd0f012ad71d2720659efcbc938cdb6370d04b165921d3a6e1d42f308b11b",
+    "形式": "sengu-proof/v0",
+    "根拠": "10 秒で決まらず。標本 96482 件で反例なし（証明ではない）",
+    "法則": "index_points_at_ch",
+    "秒": 60.15,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "e06be83ff6cbaa2ab323bf5ab318d4632b8e669d4536f242e5e7b6d01471835b",
+   "sealed": null,
+   "seq": 19,
+   "sig": "60750dc05384996484463fc41589f733226aca1fef00a56e73102ab5d5ae4cdf1c734c2de0cfc3f296d4fa674adc38159a618de204e9cdb1d0277b55c7eae806",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "a1c439a9aebe60f20c485d7130690789483e6c61bd20a6fa9bd12288c29d7191",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明（帰納法）",
+    "制限": 10.0,
+    "対象": "620453543f1d1b2905b17a746ea8ea876d8878823a1525372971a95353cbedba",
+    "形式": "sengu-proof/v0",
+    "根拠": "kan_num の再帰について、より小さい引数で成り立つと仮定して示した（全入力）。補題：index_in_range",
+    "法則": "kan_num_is_never_below_minus_one",
+    "秒": 0.37,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "767bf239446a6b6cc1434d25a11c5ae9ef31b9a4295cfa05cb49d88ab66b80b4",
+   "sealed": null,
+   "seq": 20,
+   "sig": "52491d0d6c03082466ea40caaf393958bafbe5c86235285f2f4487b5fd9bfd3f4d3ba31abf71e99b81e516b0d3c986ade08d54efa3228a12d208d465ffcf640d",
+   "t": 1796614673,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "71f509290afecf1fd2e03aa6f7a3710ff125c62513a5bbb7557caffe5b709c55",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "5afa4e1e71ba81b493ec3373b4dc08885823c4f0c59ddf9008791cd5d2510b9f",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "insert_keeps_order",
+    "秒": 0.16,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "a1c439a9aebe60f20c485d7130690789483e6c61bd20a6fa9bd12288c29d7191",
+   "sealed": null,
+   "seq": 21,
+   "sig": "405aa29b71674e1b86223e16fb96ffc2f57f9bb7d106c53f71fa7534feab67e12e73939ba3ba9fe7ca3b8878dbaf759ba135f03356a46b8c4e141cfffea1c00d",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "320e6d6845fbeceaf4b8af59b30d1e12faf10e79fb2cdbb929d5b93d91caa94f",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "a86461f31eb84aee9ece824bedb7ad0bb6d8b83b0696ed6f755a853c5867d2ee",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "insert_keeps_branch",
+    "秒": 0.08,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "71f509290afecf1fd2e03aa6f7a3710ff125c62513a5bbb7557caffe5b709c55",
+   "sealed": null,
+   "seq": 22,
+   "sig": "f1f2db2e87fbd91a03205f0a54e90a002751779343c8577c469a59ed59111157ae5764d58d0b235bec7577ebb2522d7ace689e33b2bb22664c7994bf4ea11e0e",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "f1effffb33cbe888c10082cab8f649ac4c767c7a0f2b314a1a128ec3b53eea01",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "99803136b23ce4bc94c774546cb7746ffc62b1f555f2f91fae5bd5344a12e2e2",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "insert_leaves_the_front",
+    "秒": 0.08,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "320e6d6845fbeceaf4b8af59b30d1e12faf10e79fb2cdbb929d5b93d91caa94f",
+   "sealed": null,
+   "seq": 23,
+   "sig": "c53366079c7536f7f7bdc22a89aaff67247a77e37e5ebd03ab2367d922e096f2c0cdb64585027afe2c9aefc3286ae07da439f56b5816e7672b262195c6ffba0a",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "1a017de02347d26b27d84a04d3d26da7c280c252c322abf35822147a678ada7c",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "0ce154bd73693819a2d5f84c71b9c7728345a93977cf002cf50d30432b439f50",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "insert_never_lands_in_the_gap",
+    "秒": 0.11,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "f1effffb33cbe888c10082cab8f649ac4c767c7a0f2b314a1a128ec3b53eea01",
+   "sealed": null,
+   "seq": 24,
+   "sig": "7134b037c9bcb765aa1cc5c0ec0a6fa09713895e246beb21c4719b4d4469b4dbc62465ddec571bfe19c732d9fbc11740a01507e411f8b694b2fab2292c543d0f",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "720709b969273b3515f206894cd3d4617dd3154bfd7172d1bcf50292e902e5a5",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "bec9493efd485668d2ae6e9a3fc4cb2b06f5fbfdbfc85e1b18c8039653877e0a",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "delete_keeps_order_of_survivors",
+    "秒": 0.3,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "1a017de02347d26b27d84a04d3d26da7c280c252c322abf35822147a678ada7c",
+   "sealed": null,
+   "seq": 25,
+   "sig": "7360d082a2d392ed34b4a3cc27ef68ecb43cd2496e42cd63c817dba1eea402fd09939f8cd3106699fa74a580b0b32d30b2323adabfaac191092a8bd7244cd00f",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "fda922eb0a2e0ee4bbe7b5761b0966dfef570783dc40273c2e37e1fa1343faa3",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "0dffe7923339822429fcd3547ae766535a25b5eb2a387edafdb7f98c285e81d3",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "delete_undoes_insert",
+    "秒": 0.25,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "720709b969273b3515f206894cd3d4617dd3154bfd7172d1bcf50292e902e5a5",
+   "sealed": null,
+   "seq": 26,
+   "sig": "ef7513749413336f3056fbbd17100ec93bc3517b41915ea55eebeb7f5446683aa290fb7f7411921d241b03c3894c5defb13bff43cf5d0a0758067f7e62f59406",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "d258edbeca87f34631975319049daa565df17bb8f2d2f50de2abb857cbe30086",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "aab79d05479ed57cbebe8937e386816f1fe3cfe53cc280013cf0a9623d14faa8",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "shift_ref_keeps_order",
+    "秒": 0.12,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "fda922eb0a2e0ee4bbe7b5761b0966dfef570783dc40273c2e37e1fa1343faa3",
+   "sealed": null,
+   "seq": 27,
+   "sig": "7798dbf8599811dd96d9753b94a1c4c6a9dc850f5c8a04da58be79f2a5f49b54064ed9157a0545f9d755e415342eba907db38858382275c0ff555e96347fd004",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "f58fd2cc6b067cf765aa9d5857c4e8694e6ed13814aba2df63e5f6d24c7be020",
+   "kid": "作成者",
+   "open": {
+    "判定": "証明",
+    "制限": 10.0,
+    "対象": "f47be83ad885c499ab0c8e7dccabd0938505d54c9ed0cb22d417e4cad7858ad5",
+    "形式": "sengu-proof/v0",
+    "根拠": "",
+    "法則": "shift_para_keeps_order",
+    "秒": 0.24,
+    "道具": {
+     "python": "3.13.18",
+     "z3": "5.5.0",
+     "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+    }
+   },
+   "prev": "d258edbeca87f34631975319049daa565df17bb8f2d2f50de2abb857cbe30086",
+   "sealed": null,
+   "seq": 28,
+   "sig": "d848d8311242ab2ccff5a63c887c20ef1e8663c05f44e0fd37a6c9f1db7f7e8512af1b646af47177841c87dec1c4ef94ba469ae5a21f56d3ff89f22a32cb4d02",
+   "t": 1796614674,
+   "type": "法則の証明",
+   "v": 1
+  },
+  {
+   "h": "d8ff180a60b227fb266d1a9293a630e3496892e755c8356366698b70cf1cb167",
+   "kid": "保守者",
+   "open": {
+    "セル": "colluded",
+    "ハッシュ": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "f58fd2cc6b067cf765aa9d5857c4e8694e6ed13814aba2df63e5f6d24c7be020",
+   "sealed": null,
+   "seq": 29,
+   "sig": "9358bf7d908d9d71842b1ed9246529c5797073aa90278348a9b448c4ce877843c859e651fdab5fc0716dd734e4f13d4ed65e671aba27600d9f6112bd6e667c0a",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "01e1b1a840db62cd860c0aaa5c2accf5141ed894d6224563d91b22661d856732",
+   "kid": "保守者",
+   "open": {
+    "セル": "colluded",
+    "ハッシュ": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "d8ff180a60b227fb266d1a9293a630e3496892e755c8356366698b70cf1cb167",
+   "sealed": null,
+   "seq": 30,
+   "sig": "b9e5a040b4244a9254578590f7d88ef4362c72234482314f7ab0060e4173a7d1e7cc72858bd53c2d9610351258a4b5b21616119f1901ef7648d7e2500357f802",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "fb445324b1c89e456d62a8b4c9d8231fabf61e16864a69416df5fc84e34f3320",
+   "kid": "保守者",
+   "open": {
+    "セル": "liable_212_1_1",
+    "ハッシュ": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "01e1b1a840db62cd860c0aaa5c2accf5141ed894d6224563d91b22661d856732",
+   "sealed": null,
+   "seq": 31,
+   "sig": "a7335d2bf22c1bcf0bed3e8b3cd51be70dcc2924ce8b7ce7c4838979e74ca5acf7753caa28abd9648fa4b64b482e5ab6445a927c37d21a4cc67b2683a45bd700",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "81660c731405ede986a87866428a72c46228fd021697b794bcd79c881eb46d0a",
+   "kid": "保守者",
+   "open": {
+    "セル": "liable_212_1_1",
+    "ハッシュ": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "fb445324b1c89e456d62a8b4c9d8231fabf61e16864a69416df5fc84e34f3320",
+   "sealed": null,
+   "seq": 32,
+   "sig": "dabf8e63e1e1d852ed8f5d9ea51962259714fd62a207f81920fe94d7f0948dc3f815e6e19f38f187e39314314a45bcceeca213edaabe5fd4abdc67ac18dee60f",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "246ce0a0a46261addae17be3ab71338570bc11285ef3cc1fcc8081c1f4b0e783",
+   "kid": "保守者",
+   "open": {
+    "セル": "diff_amount",
+    "ハッシュ": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "81660c731405ede986a87866428a72c46228fd021697b794bcd79c881eb46d0a",
+   "sealed": null,
+   "seq": 33,
+   "sig": "4ab3c1eaf3ec51099e5e9e0ed5553d80b8fef3d581e5eddc1737a36a44bc4d45bf6e6cf1ece7167db483179c35b9ec146a442a0fcd2e47c6b5275fd5ce887402",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "dec4d140452537ca58d2c8756103b17b2d2dfefe1ae3d445bbc00d566486eed0",
+   "kid": "保守者",
+   "open": {
+    "セル": "diff_amount",
+    "ハッシュ": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "246ce0a0a46261addae17be3ab71338570bc11285ef3cc1fcc8081c1f4b0e783",
+   "sealed": null,
+   "seq": 34,
+   "sig": "d3b4093b03ce16220972db984317a531d753361d8a6a76e6c6eeeb3870b05e34d74c695a7ff38d157256b7c3c9ef53839e3475b0c38d7909ee7d91e6d946f203",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "37b14850217522b391c781b96e654f48a1036c3613e26f789e29bc64e03c0b57",
+   "kid": "保守者",
+   "open": {
+    "セル": "amount_212_1_1",
+    "ハッシュ": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "dec4d140452537ca58d2c8756103b17b2d2dfefe1ae3d445bbc00d566486eed0",
+   "sealed": null,
+   "seq": 35,
+   "sig": "b1467beb4048ba4fb11af1241a0a685905297a6d45f8507ad034e2bb313e4c9957aeb76f15f1cce3be04914fbbcb605c2aca185f0a71dc21607f90569aaa0609",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "c87f8aed5057b418063679c19ea628104c4f0e87de8fc94a59c2c0f47bed0f38",
+   "kid": "保守者",
+   "open": {
+    "セル": "amount_212_1_1",
+    "ハッシュ": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+    "条項": "jplaw:417AC0000000086/a212/p1/i1",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "37b14850217522b391c781b96e654f48a1036c3613e26f789e29bc64e03c0b57",
+   "sealed": null,
+   "seq": 36,
+   "sig": "10b05751722cda98365b5eaa8f34e9a2f7e1e224960638f40385fb2bbc1687a27fa7dd6e4e46b6c6bdb0ff148e237976c7c10a6501df587fd74b1a2f6a299a0e",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "8b7b65040f1a7521ef992bf2962d529fe6d449d3c2d457f3ec3acbed386bbaf0",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_insert",
+    "ハッシュ": "b825d97d6338961528b88a237445c4d332c9c72839cb165037affcbbd046c58f",
+    "条項": "jplaw:417AC0000000086",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "c87f8aed5057b418063679c19ea628104c4f0e87de8fc94a59c2c0f47bed0f38",
+   "sealed": null,
+   "seq": 37,
+   "sig": "46e99f899631e806144320edaa095f39daf84889f47bed1c100fef4eb0b56a204efbe369b295450efbcd0e1954925cb92944ed8ea025f57533250b49f3bd630e",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "4f2b6388d394fb85ecd01f4fef611f3a73e52be5855aa8088f7dd01f7d0a34cc",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_insert",
+    "ハッシュ": "b825d97d6338961528b88a237445c4d332c9c72839cb165037affcbbd046c58f",
+    "条項": "jplaw:417AC0000000086",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "8b7b65040f1a7521ef992bf2962d529fe6d449d3c2d457f3ec3acbed386bbaf0",
+   "sealed": null,
+   "seq": 38,
+   "sig": "0bbefcb194c5f2ccfa2aa12c7f8ba97c57167db9a658f82945cf481b3fc73f263c61f3b02b94d4a096413f0a2925441d6fc34f37cd77c63689dcb8c4e103e70b",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "52f03b40c88012eea42b4ac811d2414e85d361bf70c87dc50337bfe2f2abefe3",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_delete",
+    "ハッシュ": "aa7244eb574a27177070819d4c29242a617b7c29b217b7bd8b9b6de3580a3c32",
+    "条項": "jplaw:417AC0000000086",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "4f2b6388d394fb85ecd01f4fef611f3a73e52be5855aa8088f7dd01f7d0a34cc",
+   "sealed": null,
+   "seq": 39,
+   "sig": "f5172c7056c348c652bc1c61955fbeb8b3ab01ca3db8c3ae8028dfb8691b83912a7c6a29393c45842cdd21147884abb64970843fcfc62888b93dd406982ab300",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "e602fda34586f766ee76d8f57d4746198674cc07f2fa04326cd649770903383b",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_delete",
+    "ハッシュ": "aa7244eb574a27177070819d4c29242a617b7c29b217b7bd8b9b6de3580a3c32",
+    "条項": "jplaw:417AC0000000086",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "52f03b40c88012eea42b4ac811d2414e85d361bf70c87dc50337bfe2f2abefe3",
+   "sealed": null,
+   "seq": 40,
+   "sig": "873889cca33da2ea22498c734b74f57d56657c58795a68bf46f8c74b9c8d3a51cf229c468a30b69ab1bb777a63473d78be815f48c819cd57b2c278b2d7d61c03",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "57491e2982bdb80282c577b08651ff1338acac7a6feaf310f9666ea3eecffbf2",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_ref",
+    "ハッシュ": "86e8eda690001ec07f808a00c0f2d03f2f6cbb3d6105080405f5058b8b3263f5",
+    "条項": "jplaw:417AC0000000086",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "e602fda34586f766ee76d8f57d4746198674cc07f2fa04326cd649770903383b",
+   "sealed": null,
+   "seq": 41,
+   "sig": "77ccba24879dbe23ffed26a93c8010e240a916fa53e543022cb979bc2b7978a103fe6a7c7556fb3a19b2e88144e60d3b56d5322a4cc55576a08e9d13251b2608",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "f6aa09bc01b94ac3be376cf18f40cb298fd56d421f25f4fe218b21f6b66fadbd",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_ref",
+    "ハッシュ": "86e8eda690001ec07f808a00c0f2d03f2f6cbb3d6105080405f5058b8b3263f5",
+    "条項": "jplaw:417AC0000000086",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "57491e2982bdb80282c577b08651ff1338acac7a6feaf310f9666ea3eecffbf2",
+   "sealed": null,
+   "seq": 42,
+   "sig": "0ccfe18032f74e1bf972dd722a3f10455d009c6be5019648f4dcf33091658b13db3818a9a83f7adde62d49a1d6f3aa55134ad029e3d5d93193c8e192da349609",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "62cf7895c164ce622df46b6d69568929a499eb8635a617e7b680d331d82b6f7c",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_para",
+    "ハッシュ": "b97887c354afc9121e8574dbc04ad055063444e74847aa95e796bd5337da3dec",
+    "条項": "jplaw:417AC0000000086",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "f6aa09bc01b94ac3be376cf18f40cb298fd56d421f25f4fe218b21f6b66fadbd",
+   "sealed": null,
+   "seq": 43,
+   "sig": "bcf8681edb8f89a0291f40a19a3ddd7c9a52d6cd004364c326c5952ff7acdf7ad05a0511381dcc8cbc9c27a9f76ae2051be143d93fd9b6e9398a89dde65b580b",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "dc0f961f60f7878c6bc007ccd7f627500a8c66afee5a38aeb2ac8fc0dfac413c",
+   "kid": "保守者",
+   "open": {
+    "セル": "shift_para",
+    "ハッシュ": "b97887c354afc9121e8574dbc04ad055063444e74847aa95e796bd5337da3dec",
+    "条項": "jplaw:417AC0000000086",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "62cf7895c164ce622df46b6d69568929a499eb8635a617e7b680d331d82b6f7c",
+   "sealed": null,
+   "seq": 44,
+   "sig": "04e2e06c28d9282283f2f9c61f5e46a651ea22ae3c291b67d8205ffb751149bbdf3da2f8c29f974685180145dc42fc3825c1f26e22e43e7101ef8f2e83547d03",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "7f515029648cdbb037f74758b863e63a3f03b37cfbf1f00549d2787382f1103e",
+   "kid": "保守者",
+   "open": {
+    "セル": "ref_before",
+    "ハッシュ": "02c8c704a7cff40b6a8058c912aa854a9e584a3438e1630e37a1f48908b32fcd",
+    "条項": "jplaw:417AC0000000086",
+    "根拠": "保守者が、セルの直し方（説明文に書いた選択）と法則を読んで承認した（この試作では、試験の手順が保守者の鍵で署名）",
+    "版": "417AC0000000086_20260812_508AC0000000064"
+   },
+   "prev": "dc0f961f60f7878c6bc007ccd7f627500a8c66afee5a38aeb2ac8fc0dfac413c",
+   "sealed": null,
+   "seq": 45,
+   "sig": "5d72807f420a0b8f30eefdd84d32eed0a9e5fc78e404a8fc80bf535d36c47413c58a0a7ee1a575d6201155e466e4ce35c220c1b7afc731d67288810f7312d506",
+   "t": 1796614674,
+   "type": "承認",
+   "v": 1
+  },
+  {
+   "h": "e5399ff3e902443c635a9e382f91b1c6e5392272cc6a66ef000feeae3f642395",
+   "kid": "保守者",
+   "open": {
+    "セル": "ref_before",
+    "ハッシュ": "02c8c704a7cff40b6a8058c912aa854a9e584a3438e1630e37a1f48908b32fcd",
+    "条項": "jplaw:417AC0000000086",
+    "版": "417AC0000000086_20260812_508AC0000000064",
+    "種類": "cell"
+   },
+   "prev": "7f515029648cdbb037f74758b863e63a3f03b37cfbf1f00549d2787382f1103e",
+   "sealed": null,
+   "seq": 46,
+   "sig": "20f8125c8c26b69d91b63993e1084a0d601a4783f938b9a1fc643ad86dba0996cb9113a912799b49703ba6ca0e8db0bf7a40a01f424656274e3e565896258404",
+   "t": 1796614674,
+   "type": "正準形の登録",
+   "v": 1
+  },
+  {
+   "h": "2cadc90283a65765d88fa40e49b9c40cfaa7ad260a9eb4cd3231d4f145f96d25",
+   "kid": "作成者",
+   "open": {
+    "セル": "diff_amount",
+    "ハッシュ": "e5a0c13048e638d1863b56240fa73a0a1d8e2cd0784e7d3bf2cdc710def3aa3c",
+    "正準形": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+    "証人": {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    }
+   },
+   "prev": "e5399ff3e902443c635a9e382f91b1c6e5392272cc6a66ef000feeae3f642395",
+   "sealed": {
+    "ct": "e5f6fa4709a4dc940832d9dc24a60a39b3fd6239df49ae5c5cae1df44e2197511beba38ac08c252bc2b9f3016330ee230dc72d413fb7d5b52a0ce066a67e0c64437730d5cf982fcc43b214f13a86822e3f500c4909f50aea8c086e1c7c7cbe773fbfa1f0f100585301e008bb71ca9354ef71faa8d1bfa5e8484216b9749a468ee2435a16e38f6d9487275016e633c65fcdefbdbcbcf9eb5db77593fd213716ad485195691aa5e128ba741ce46abca9c97417d20e4ad66f80ecfa6b714ac4dce7",
+    "nonce": "4e4d69ac672a3caf8f2d77ad"
+   },
+   "seq": 47,
+   "sig": "1f931ab21e2b6ec6a51f991899c23a01f32325fa6d341c6dc342b7dde05141d1aee5e17387230c320843c60881646f2b2c8b44d72a59a0e60e5f504f7e030a05",
+   "t": 1796614674,
+   "type": "変種の採用",
+   "v": 1
+  },
+  {
+   "h": "a14522bc4e4b3f66b22bf19a239cafdff416d1508151af17d3f712849a935e6a",
+   "kid": "作成者",
+   "open": {
+    "セル": "diff_amount",
+    "ハッシュ": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+    "正準形": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+    "証人": {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    }
+   },
+   "prev": "2cadc90283a65765d88fa40e49b9c40cfaa7ad260a9eb4cd3231d4f145f96d25",
+   "sealed": {
+    "ct": "29910a3565c6e02980d58d834b3d0ab996e8baac5ab77fb1b547a05717da1f2d15240533f5519ec7ee5657eed26a19243a09d393318065d685277c4b7802c0a254381269f3bbdc7cc2207a03c310cdd5c4c6a8f7c4e495afdcdc9131c7d740e9dd0c356ea76f7842e0d5292df32a523bdeb7f340349a43b9924c2e3cb300321b8ff4234df51e0f1da77e43ec6ed9d4f54db8a65b21661fa8ddbd1357cf252068de39a6dba30840fe1113acb7c6990b5a39638039edf94401f6e55d5ac52507b74e",
+    "nonce": "5312bcc3d16928c32a7c3575"
+   },
+   "seq": 48,
+   "sig": "765861554103482223c5f5dcd25a122fca7cb41423c4ccc5d8e923eb33c1e3390c40d2c8e639c37214543f2806ea946b9c3c642f31691dd05c46669956800907",
+   "t": 1796614674,
+   "type": "変種の採用",
+   "v": 1
+  },
+  {
+   "h": "4664c472bbcfbc4a2c38ca0a8d5175b83e3910f6f60d4426251c780c2a235703",
+   "kid": "作成者",
+   "open": {
+    "セル": "diff_amount",
+    "ハッシュ": "706bdc56fa8a4c46c47db78eee92550ff3a13370ab26f1847260a0a8aa91cb06",
+    "正準形": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+    "証人": {
+     "再生": true,
+     "標本": 200,
+     "決定": "同値",
+     "網羅": null
+    }
+   },
+   "prev": "a14522bc4e4b3f66b22bf19a239cafdff416d1508151af17d3f712849a935e6a",
+   "sealed": {
+    "ct": "849945aae6b202ceade94c155f3deb875d8409ff11a6160fcd53a46809ed81d9abf0b97de64ad1012223991c3b5ab29a0e3e438d81f03fac293994802920ef4ec877459f483b279c7a6a11486fd6f87d1077ce80e57be2f65f5af43469b108d77ade260078098108a78c6739d140be486531f352ef631022bc2d78729c3b8c86e98d66a45e567eeb04cb67700a0fd38bb648199c92690046d3a0318dec441d2f8356e5e50d9249a0fa9ea433b8291da133ecb62e9efee9ebb84796fdba19f0f9106899",
+    "nonce": "6ff24228f78300862d693dba"
+   },
+   "seq": 49,
+   "sig": "8c412bc5ebec5336b95c8f9eeb84943b5abe67f3836e0f367bcfbc853b4ead61c1c0577caafcab4968c6e54ed323bc6e85e0e9d9fe30e6ae32cf2d611eca5f0a",
+   "t": 1796614674,
+   "type": "変種の採用",
+   "v": 1
+  },
+  {
+   "h": "90f0490755ae94b5efdf039f25690bd6c0c2a528999579719c3615e4543068e1",
+   "kid": "番人",
+   "open": {
+    "世代": 0,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "4664c472bbcfbc4a2c38ca0a8d5175b83e3910f6f60d4426251c780c2a235703",
+   "sealed": null,
+   "seq": 50,
+   "sig": "b1ec6107fb05258a1fb10b440f553238da6ea66bc373bc9f114d74fd0a7522705f4cc2c28f4d25b3a7b5e894645ec2ba45c20d43e578eaba6465f186c3554109",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "a630941e9cebc93551ce8053a7a722d7de5bb0e772673d1f3b39f05c9f7816a3",
+   "kid": "番人",
+   "open": {
+    "世代": 0,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "90f0490755ae94b5efdf039f25690bd6c0c2a528999579719c3615e4543068e1",
+   "sealed": null,
+   "seq": 51,
+   "sig": "c0a448885d177bbe7a72f6af3fa35ab30c92be1ebe4432612fa91f305a85cf701c658837c8b64c521c83bd050ddf12b6e668aaf4ac40dc7b4096350864c80909",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "fd0a10ecbef0ab04016371abcbcb4668ca1aba011f76e8e77976f2f09f0e3567",
+   "kid": "番人",
+   "open": {
+    "世代": 1,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "a630941e9cebc93551ce8053a7a722d7de5bb0e772673d1f3b39f05c9f7816a3",
+   "sealed": null,
+   "seq": 52,
+   "sig": "f70730df5817a69a419093e4f517c736aa801499c0e51f31faf7e736d15556bf5db8cf9b9a6a27fffa43030f4199a1f0b341561393e5b2606eaa3677a30e3e0b",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "d3a8ef077ffeb688379c3964114729b399e3534d6ce4c9e80be1b315e8a9ac42",
+   "kid": "番人",
+   "open": {
+    "世代": 2,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "e5a0c13048e638d1863b56240fa73a0a1d8e2cd0784e7d3bf2cdc710def3aa3c",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "fd0a10ecbef0ab04016371abcbcb4668ca1aba011f76e8e77976f2f09f0e3567",
+   "sealed": null,
+   "seq": 53,
+   "sig": "e332bf897f5e7989b4bdf52a7b6f871de3122ef4586506bd359afb4961de487241b6192a4dc8ed2bde99f1d8d9df40a62db3afd029d497d292853c9ee8bcbe08",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "a08a99a27e3b7ad7403f4e96961a638389c9799cc667ed9c9fb31f99ec1dd6c7",
+   "kid": "番人",
+   "open": {
+    "世代": 3,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "d3a8ef077ffeb688379c3964114729b399e3534d6ce4c9e80be1b315e8a9ac42",
+   "sealed": null,
+   "seq": 54,
+   "sig": "5cda8cd856f932fbfb088e0f752a27b0021dd65b31a43e3e6c50a684cc0c37d59752864af145e5dcf6db40a04f8fc33c6c671d92771b441d7a693d14fa1c450a",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "be767699644273619b71724282a39544ed2538b2c5ca45d12cf140ef4de6cd9b",
+   "kid": "番人",
+   "open": {
+    "世代": 4,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "e5a0c13048e638d1863b56240fa73a0a1d8e2cd0784e7d3bf2cdc710def3aa3c",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "a08a99a27e3b7ad7403f4e96961a638389c9799cc667ed9c9fb31f99ec1dd6c7",
+   "sealed": null,
+   "seq": 55,
+   "sig": "e3612dfef6bf1bf12c39c72ef3d2a2145a634ec827270238d26dc843aeb7d52d373d8c3b93d500ad9995d00c1d7d3d942aba5e9780d79b1c89d8475d296e490f",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "63df60d9cfc087677074a4b23adbaf1253f286fdd5e47ae4e951816b25b6f590",
+   "kid": "番人",
+   "open": {
+    "世代": 5,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "be767699644273619b71724282a39544ed2538b2c5ca45d12cf140ef4de6cd9b",
+   "sealed": null,
+   "seq": 56,
+   "sig": "f9eef02e3afa3b9ec30d8566466e1ad88bf872398ba1881d721776fdd576277aebc8a14fa0fb4029832d224b0150ef820f37a75bc68f1d65148bac333e701c08",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "922cc68681e91bdc2b0e89b2d1941d8d21b4a49f4dd8d74c8ead4c27f5777d7f",
+   "kid": "番人",
+   "open": {
+    "世代": 6,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "63df60d9cfc087677074a4b23adbaf1253f286fdd5e47ae4e951816b25b6f590",
+   "sealed": null,
+   "seq": 57,
+   "sig": "a57fb764b6e7912a7c2c975600c58e37aafce4104adb5e129295c0ce50de6fd78efb9eb57f27a103002b5710966f5caa64f6bd95652d15149ba36597059c7109",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "29485ffbc84ad25e746842052a1a12c3f0c9704ce2f7d87bdbad6afaf364b1fb",
+   "kid": "番人",
+   "open": {
+    "セル": "diff_amount",
+    "世代": 6,
+    "内容": "変種 2c076a65525d を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す"
+   },
+   "prev": "922cc68681e91bdc2b0e89b2d1941d8d21b4a49f4dd8d74c8ead4c27f5777d7f",
+   "sealed": null,
+   "seq": 58,
+   "sig": "aaea505ccbb5acbc18372d002062a93497b4b0393cfe67371df3f53e1498fe80715ca01cdc42d478fa85f703dcfa4626602332de817672991cddbaaa1d6cf008",
+   "t": 1796614674,
+   "type": "食い違い",
+   "v": 1
+  },
+  {
+   "h": "5cbc4a1b7cd7dca09e99cdc77338fb5ecd980a9746e89577d69eb926cef8facf",
+   "kid": "番人",
+   "open": {
+    "世代": 7,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "29485ffbc84ad25e746842052a1a12c3f0c9704ce2f7d87bdbad6afaf364b1fb",
+   "sealed": null,
+   "seq": 59,
+   "sig": "12992feb4791227f4efad3a97705c955e461955d562afec2947b8dd35538bcfe8d6824d37f60a4267b38148e61f4f20f0acd3c7157126f932e810e4fe2d6f203",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "35fbd3d0e1ede27936c1b6a54abce793366dd3778393b4e5ff673e9d8f59f7f7",
+   "kid": "番人",
+   "open": {
+    "世代": 8,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "e5a0c13048e638d1863b56240fa73a0a1d8e2cd0784e7d3bf2cdc710def3aa3c",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "5cbc4a1b7cd7dca09e99cdc77338fb5ecd980a9746e89577d69eb926cef8facf",
+   "sealed": null,
+   "seq": 60,
+   "sig": "6351c1b5e6e37efc7d5a091dc3272eba3b8c5b8386023406cf54e4d604c259d1038cdf99747990f6b3965212bc30a235331adb6999ba27e1cce6a39e78cbba0d",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "de9090e3ebf43fe1258579650d88fc4452e0afdb3c7a99271e4b2918fb0dd3ae",
+   "kid": "番人",
+   "open": {
+    "セル": "diff_amount",
+    "世代": 8,
+    "内容": "変種 e5a0c13048e6 を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す"
+   },
+   "prev": "35fbd3d0e1ede27936c1b6a54abce793366dd3778393b4e5ff673e9d8f59f7f7",
+   "sealed": null,
+   "seq": 61,
+   "sig": "d8c7acd02a07e8d11e3e46dee2805e7edea10a906af6f01943d5110fd47872df1eef8413fd0ea42e98cfd2f846aca085285145fe6df80c9b7ee891c192d3340a",
+   "t": 1796614674,
+   "type": "食い違い",
+   "v": 1
+  },
+  {
+   "h": "9b314d16fbd7baa4d3629085dfd95f77993397223773902e765f850bc1c4fb11",
+   "kid": "番人",
+   "open": {
+    "世代": 9,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "706bdc56fa8a4c46c47db78eee92550ff3a13370ab26f1847260a0a8aa91cb06",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "de9090e3ebf43fe1258579650d88fc4452e0afdb3c7a99271e4b2918fb0dd3ae",
+   "sealed": null,
+   "seq": 62,
+   "sig": "4da2f7f8a8a1eb6d2a941347b9550ea2263e14846d8acd86c3e2a26ddc3be13aaf2227c86944c213be56e7710761c894df4e22ce18e13abd251cbacd2c90c506",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "11855f47852c8f56db2d1499c652089ec99057c32532cd664eb4f9ba58b052c0",
+   "kid": "番人",
+   "open": {
+    "セル": "diff_amount",
+    "世代": 9,
+    "内容": "変種 706bdc56fa8a を使った計算が、正準形と違う答えを返した（呼び出し amount_212_1_1・入力 (True, True, False, False, True, True, 60, 100)）。故障の印を付け、正準形の答えを返す"
+   },
+   "prev": "9b314d16fbd7baa4d3629085dfd95f77993397223773902e765f850bc1c4fb11",
+   "sealed": null,
+   "seq": 63,
+   "sig": "42556710b41e58dbbbc6e08eacb0df42e2e01ba8c5efc0dca2631862f01c8034d0cb57056cb92b41b48140debaf3b831234e76cba0c49a67b69787b262ef5002",
+   "t": 1796614674,
+   "type": "食い違い",
+   "v": 1
+  },
+  {
+   "h": "c90ce4429cb716350f4cc241872c404e8ad400826473ad12c3fb3cda15a84435",
+   "kid": "番人",
+   "open": {
+    "世代": 10,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "11855f47852c8f56db2d1499c652089ec99057c32532cd664eb4f9ba58b052c0",
+   "sealed": null,
+   "seq": 64,
+   "sig": "188a29b9bd7912c936a9dd0bece96335be2dedbd226bb44091934ae6db754c2b7acd40ae1b31117c6cd42e625171adda82299ba359827f110ba195f7cd85ac0f",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "c33223b763dc3490f361dc6d4cd3f781e7a9884ea3132d4688914d47ec441c86",
+   "kid": "番人",
+   "open": {
+    "世代": 11,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "c90ce4429cb716350f4cc241872c404e8ad400826473ad12c3fb3cda15a84435",
+   "sealed": null,
+   "seq": 65,
+   "sig": "f25c355de3046c14ed4754731b5a2e4d2e36f6096efcc5b52c514e1c591cbca1bc323575c9be7b6a5316a8a1d0f4c34c4605bfd96860c89c0dfec3ad7d93580c",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "a7b709f29bab689f810fc6f4af89fc504e9cbd89f77f9b47a366cb14bf310413",
+   "kid": "番人",
+   "open": {
+    "世代": 12,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "c33223b763dc3490f361dc6d4cd3f781e7a9884ea3132d4688914d47ec441c86",
+   "sealed": null,
+   "seq": 66,
+   "sig": "48773a82d037c943a9a2315c2c7858662b6667e0fbbeaba56ab9b0f3238446e997a0b40eca48e0a8c23cb2d04211d26539d0148c3f003d6c00008160005d1008",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  },
+  {
+   "h": "03b162eb0ed8828a59374f386d83585e6f18a717b52d0264895b4e415ed81d9f",
+   "kid": "番人",
+   "open": {
+    "世代": 13,
+    "選択": {
+     "amount_212_1_1": "30db484ef23dcbe60340e6f0b1335a029d6f46330790acf9412194ce18413a43",
+     "antitone_in_paid_price": "ed04f76b1d893e7b3b1918ff17191943b045862057d9dd7b75e18935776c65a5",
+     "colluded": "7d8832b9fd771d91d7ece30fbd192988ccec58533040e9255078ade8c8761ecf",
+     "diff_amount": "12ea8caf9f09c9c056d740de77cbb1214ff49b7eba8e04b66794e6ecacd79c02",
+     "director_always_counts": "c8eb2b00123f34ca41cfc6755caaee48892f353b95390d3b27c91cffe4917a28",
+     "each_requirement_is_necessary": "763cc2b621968220b26e01331eb256812dc10fb7d17fcdd656b5c850a6691637",
+     "effect_fills_the_gap": "52726e51f56f62486a9ea3d95ec2e9c9588d9efae148e50ecc810b8b13e3f6ce",
+     "effect_zero_when_not_below": "465b433f217316e4577d0fab6fb0ab6cc09634c62d165279c35705207a46189c",
+     "full_requirements_give_the_effect": "fb3c3520dc5e45cb069df77167b1a1aeeed74750d322f8c6194f0659f6262451",
+     "liable_212_1_1": "f7bac69830f589cfc047f531dc3b55b236b3469f2402bfb96f80586ea489b5f4",
+     "liable_only_if_all_four": "349d16d4900b8a42dc74b726f895031ca5d8f953a321b117d5a8fb830c91c211",
+     "monotone_in_fair_value": "fe4034084b94e6ab1f1d5f3e275efb3c88c956996a88afecc1a4c22c9322b4b1",
+     "never_exceeds_the_difference": "f27359d30183ebb4ba5d6bd59076cf7b109914c897cc6b4fbb4b85f63e96dc57",
+     "no_collusion_no_duty": "eeac77956ed72e5f9d5a78048aee39a090f50d39eeb723133e46d33b9d50139b",
+     "officer_counts_only_in_nominating_company": "70334626af96b5615f95ddcc5228dc5b2dd077a3d0b383e004a806226065c295"
+    }
+   },
+   "prev": "a7b709f29bab689f810fc6f4af89fc504e9cbd89f77f9b47a366cb14bf310413",
+   "sealed": null,
+   "seq": 67,
+   "sig": "ca1ae39404fe66e04a93e7562493438395a4bdd208f39a4dd5a94b5535201149a802d02f9cf4880cb628fa74e469e8057a3a9c3fc6f2cb6585c70c81d196b301",
+   "t": 1796614674,
+   "type": "世代",
+   "v": 1
+  }
+ ],
+ "台帳の先頭": [
+  67,
+  "03b162eb0ed8828a59374f386d83585e6f18a717b52d0264895b4e415ed81d9f"
+ ],
+ "変種": [
+  {
+   "セル": "diff_amount",
+   "ソース": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return max(fair_value - paid_price, -6 + (0 + (-2 + 3 + 5)))",
+   "ハッシュ": "e5a0c13048e638d1863b56240fa73a0a1d8e2cd0784e7d3bf2cdc710def3aa3c"
+  },
+  {
+   "セル": "diff_amount",
+   "ソース": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return max(fair_value - paid_price, -14 + 6 + 2 + (6 + -2 + 2))",
+   "ハッシュ": "2c076a65525d10384124fcb642c03a8afabf28d50d1a080d36606511135466ed"
+  },
+  {
+   "セル": "diff_amount",
+   "ソース": "@cell\ndef diff_amount(paid_price: int, fair_value: int) -> int:\n    \"\"\"効果の額：払込金額と公正な価額との差額に相当する金額（公正な価額が上回る分）。\n\n    >>> diff_amount(60, 100)\n    40\n    >>> diff_amount(100, 100)\n    0\n    >>> diff_amount(120, 100)\n    0\n    \"\"\"\n    assert paid_price >= 0 and fair_value >= 0\n    return max(fair_value - paid_price, -13 + (3 + 4) + (0 + (-5 + (3 + 4) + (-1 + 5))))",
+   "ハッシュ": "706bdc56fa8a4c46c47db78eee92550ff3a13370ab26f1847260a0a8aa91cb06"
+  }
+ ],
+ "形式": "laba-alb/v0",
+ "証明の束": {
+  "ソース": "k212.py",
+  "ソースの sha256": "1ee6b83a565382004b7e6e4b7847eace26c0afc255a536128e0671593ced0a54",
+  "制限": 10.0,
+  "形式": "sengu-proof-bundle/v0",
+  "指図の範囲": [],
+  "法則": [
+   {
+    "判定": "証明",
+    "対象": "095d7a2d1d1a3d2dc742add52ad18c8400f4a7b471dc025a81f5e60486b98c7a",
+    "根拠": "",
+    "法則": "director_always_counts",
+    "秒": 0.13
+   },
+   {
+    "判定": "証明",
+    "対象": "ad0a9f180a6ceb8c1bcda8b83f1cfa448e05bafe24ae74ab1ed485fb8fea9893",
+    "根拠": "",
+    "法則": "liable_only_if_all_four",
+    "秒": 0.07
+   },
+   {
+    "判定": "証明",
+    "対象": "3f21cda00af943d9c6bf0007373e4bfef6ea160e2e1a953d376dcf82cc7a5984",
+    "根拠": "",
+    "法則": "no_collusion_no_duty",
+    "秒": 0.12
+   },
+   {
+    "判定": "証明",
+    "対象": "4276f47542dd8f150980fe19911fc964493bd4c0470b7c0b8e7c0243b24d3d67",
+    "根拠": "",
+    "法則": "officer_counts_only_in_nominating_company",
+    "秒": 0.1
+   },
+   {
+    "判定": "証明",
+    "対象": "d19f3c9f12ccf7e2fd5ecaa3840f71534515287d5aa999dfb2d526c5128ff432",
+    "根拠": "",
+    "法則": "each_requirement_is_necessary",
+    "秒": 0.13
+   },
+   {
+    "判定": "証明",
+    "対象": "ad32ad469df319ea0f08fa63a871bd3a054df73aa6533d61b4ccb5c4fe0d7715",
+    "根拠": "",
+    "法則": "never_exceeds_the_difference",
+    "秒": 0.11
+   },
+   {
+    "判定": "証明",
+    "対象": "5e05d6c0f31f6c0947aac375dab890b82f8023b79a741adb80503107197b658c",
+    "根拠": "",
+    "法則": "effect_zero_when_not_below",
+    "秒": 0.08
+   },
+   {
+    "判定": "証明",
+    "対象": "05bac1bd88e70ddd95fb475965602fbc27557c790892cee77f7a3cf3497fd879",
+    "根拠": "",
+    "法則": "effect_fills_the_gap",
+    "秒": 0.08
+   },
+   {
+    "判定": "証明",
+    "対象": "64ee7372c730a0a8ff0eee272d07271a88222ad529e405ca94f9b294c2c1a448",
+    "根拠": "",
+    "法則": "full_requirements_give_the_effect",
+    "秒": 0.1
+   },
+   {
+    "判定": "証明",
+    "対象": "5eb4fca04f2473958f30edaaeed65a1a22c1f7ec0cd9132f4066e41d18d140f1",
+    "根拠": "",
+    "法則": "monotone_in_fair_value",
+    "秒": 0.13
+   },
+   {
+    "判定": "証明",
+    "対象": "f20b4d2cbc9229ddf76b7608738c0b83d2909c13d932c4384b4bab42ec3e5119",
+    "根拠": "",
+    "法則": "antitone_in_paid_price",
+    "秒": 0.11
+   }
+  ],
+  "道具": {
+   "python": "3.13.18",
+   "z3": "5.5.0",
+   "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+  }
+ },
+ "評価": {
+  "入力": [
+   true,
+   true,
+   false,
+   false,
+   true,
+   true,
+   60,
+   100
+  ],
+  "出力": 40
+ }
+}
