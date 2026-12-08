@@ -1,0 +1,261 @@
+{
+ "schema": "lawgraph/annot@0.1",
+ "title": "日本国憲法 9・13・14・21・25・29 条の L2〜L6 の手作業の見本（少数）",
+ "basis_revision": "321CONSTITUTION_19470503_000000000000000",
+ "made_by": "Claude（試作の担当・2026-12-08）。人の確認はまだ（review.status = unreviewed）",
+ "policy": "会社法の見本（kaisha-199-213_3.annot.json）と同じ。条文の文言（C3）・裁判所の裁判要旨（C2）・自分の推論（C1）を分ける。判例は裁判所ウェブサイトで照合したものだけ（Laba case_verify_citation で日付・法廷・種別・判例集の巻号頁が全部一致し、case_get で判示事項・裁判要旨・参照法条を読んだもの）。要旨の骨子は自分の言葉で短く書き、要旨の文は写さない。学説は提唱者と書誌を確かめられなかった（国立国会図書館サーチが応答しなかった）ので、すべて queue。",
+ "confidence_levels": {
+  "C3": "条文の文言そのもの（span_text が L0 の本文にあることを機械で確かめる）",
+  "C2": "公的な一次資料（裁判所の裁判要旨・判示事項・参照法条）に基づく。要旨は裁判所の編集で、判決理由そのものではない",
+  "C1": "条文・判例からの自分の推論。人の確認が要る",
+  "C0": "不明・未確認（claims には置かない）"
+ },
+ "sources": {
+  "S-egov-kenpo": {"type": "statute", "ref": "jplaw:321CONSTITUTION", "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION", "via": "e-Gov 法令 API v2（tools/lawgraph/fetch_egov.py --target kenpo のスナップショット）", "checked": "2026-12-08"},
+  "S-case-55816": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1959-12-16", "case_number": "昭和34(あ)710", "case_name": "日本国とアメリカ合衆国との間の安全保障条約第三条に基く行政協定に伴う刑事特別法違反", "reporter": "刑集13巻13号3225頁", "url": "https://www.courts.go.jp/hanrei/55816/detail2/index.html", "court_listed_statutes": "憲法前文，憲法9条1項・2項，憲法98条2項，憲法73条3号，憲法76条3項，憲法81条ほか（裁判所の書誌の参照法条の一部）", "verified_via": "Laba case_verify_citation（全項目一致）＋ case_get", "checked": "2026-12-08"},
+  "S-case-51765": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1969-12-24", "case_number": "昭和40(あ)1187", "case_name": "公務執行妨害、傷害", "reporter": "刑集23巻12号1625頁", "url": "https://www.courts.go.jp/hanrei/51765/detail2/index.html", "court_listed_statutes": "憲法21条，憲法13条，憲法35条，京都市条例（昭和29年10号）2条・6条，刑訴法218条2項，刑訴法220条，警察法2条1項", "verified_via": "Laba case_verify_citation（全項目一致。同じ日の大法廷判決がほかに 1 件あり、別件）＋ case_get", "checked": "2026-12-08"},
+  "S-case-51807": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1973-04-04", "case_number": "昭和45(あ)1310", "case_name": "尊属殺人", "reporter": "刑集27巻3号265頁", "url": "https://www.courts.go.jp/hanrei/51807/detail2/index.html", "court_listed_statutes": "憲法14条1項，刑法199条，刑法200条", "verified_via": "Laba case_verify_citation（全項目一致。同じ日に尊属殺の大法廷判決がほかに 2 件あり、巻号頁で本件を特定）＋ case_get", "checked": "2026-12-08"},
+  "S-case-52665": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1986-06-11", "case_number": "昭和56(オ)609", "case_name": "損害賠償", "reporter": "民集40巻4号872頁", "url": "https://www.courts.go.jp/hanrei/52665/detail2/index.html", "court_listed_statutes": "憲法13条，憲法21条，民訴法757条2項・760条，民法1条ノ2・198条・199条・709条・710条，刑法230条ノ2", "verified_via": "Laba case_verify_citation（全項目一致）＋ case_get", "checked": "2026-12-08"},
+  "S-case-55154": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1982-07-07", "case_number": "昭和51(行ツ)30", "case_name": "行政処分取消等", "reporter": "民集36巻7号1235頁", "url": "https://www.courts.go.jp/hanrei/55154/detail2/index.html", "court_listed_statutes": "児童扶養手当法（昭和48年法律第93号による改正前のもの）4条3項3号，憲法13条，憲法14条，憲法25条", "verified_via": "Laba case_verify_citation（全項目一致）＋ case_get", "checked": "2026-12-08"},
+  "S-case-55203": {"type": "case", "court": "最高裁判所大法廷", "decision": "判決", "date": "1987-04-22", "case_number": "昭和59(オ)805", "case_name": "共有物分割等", "reporter": "民集41巻3号408頁", "url": "https://www.courts.go.jp/hanrei/55203/detail2/index.html", "court_listed_statutes": "憲法29条1項，憲法29条2項，民法256条1項，民法258条，森林法186条", "verified_via": "Laba case_verify_citation（全項目一致）＋ case_get", "checked": "2026-12-08"}
+ },
+ "claims": [
+  {
+   "id": "L2:kenpo-a13",
+   "layer": "L2",
+   "about": ["jplaw:321CONSTITUTION/a13/p1"],
+   "kind": "requirements_effect",
+   "body": {
+    "structure_note": "13 条は 2 文。第 1 文は個人の尊重（要件の形を取らない宣言）、第 2 文は権利の対象・制約・国政への効果の形",
+    "requirements": [
+     {"id": "R1", "label": "生命、自由及び幸福追求に対する国民の権利に関すること", "anchor": "jplaw:321CONSTITUTION/a13/p1", "span_text": "生命、自由及び幸福追求に対する国民の権利については"},
+     {"id": "R2", "label": "公共の福祉に反しないこと（制約の書き方）", "anchor": "jplaw:321CONSTITUTION/a13/p1", "span_text": "公共の福祉に反しない限り"}
+    ],
+    "effect": {"label": "立法その他の国政の上で最大の尊重を必要とする", "anchor": "jplaw:321CONSTITUTION/a13/p1", "span_text": "立法その他の国政の上で、最大の尊重を必要とする", "type": "国政に対する要請（名あて人は国）"},
+    "declaration": {"label": "個人の尊重", "anchor": "jplaw:321CONSTITUTION/a13/p1", "span_text": "すべて国民は、個人として尊重される"},
+    "open_questions": "この条からどんな具体的な権利が出てくるか（新しい人権の根拠になるか）は文言からは決まらない（L4 の判例・queue の学説を見よ）"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L2:kenpo-a14-p1",
+   "layer": "L2",
+   "about": ["jplaw:321CONSTITUTION/a14/p1"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "国民であること（文言上の主語）", "anchor": "jplaw:321CONSTITUTION/a14/p1", "span_text": "すべて国民は"},
+     {"id": "R2", "label": "人種・信条・性別・社会的身分・門地による差別であること（文言に挙がった事由）", "anchor": "jplaw:321CONSTITUTION/a14/p1", "span_text": "人種、信条、性別、社会的身分又は門地により"},
+     {"id": "R3", "label": "政治的・経済的・社会的関係におけるものであること", "anchor": "jplaw:321CONSTITUTION/a14/p1", "span_text": "政治的、経済的又は社会的関係において"}
+    ],
+    "effect": {"label": "差別されない（法の下の平等）", "anchor": "jplaw:321CONSTITUTION/a14/p1", "span_text": "差別されない", "type": "平等の保障"},
+    "principle": {"label": "法の下の平等", "anchor": "jplaw:321CONSTITUTION/a14/p1", "span_text": "法の下に平等であつて"},
+    "open_questions": "R2 の事由が例示か限定か、R1 の「国民」に外国人が含まれるかは文言からは決まらない（queue：Q:kenpo-a14-list）"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L2:kenpo-a21",
+   "layer": "L2",
+   "about": ["jplaw:321CONSTITUTION/a21/p1", "jplaw:321CONSTITUTION/a21/p2"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "集会・結社・言論・出版その他一切の表現の自由であること", "anchor": "jplaw:321CONSTITUTION/a21/p1", "span_text": "集会、結社及び言論、出版その他一切の表現の自由"}
+    ],
+    "effect": {"label": "保障する", "anchor": "jplaw:321CONSTITUTION/a21/p1", "span_text": "これを保障する", "type": "自由の保障"},
+    "prohibitions": [
+     {"id": "P1", "label": "検閲の禁止（2 項前段）", "anchor": "jplaw:321CONSTITUTION/a21/p2", "span_text": "検閲は、これをしてはならない"},
+     {"id": "P2", "label": "通信の秘密の不可侵（2 項後段）", "anchor": "jplaw:321CONSTITUTION/a21/p2", "span_text": "通信の秘密は、これを侵してはならない"}
+    ],
+    "structure_note": "1 項に「公共の福祉」の文言は無い（13・22・29 条と違う）。制約が許されるか・その基準は文言からは決まらない"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L2:kenpo-a29-p3",
+   "layer": "L2",
+   "about": ["jplaw:321CONSTITUTION/a29/p3"],
+   "kind": "requirements_effect",
+   "body": {
+    "requirements": [
+     {"id": "R1", "label": "私有財産であること", "anchor": "jplaw:321CONSTITUTION/a29/p3", "span_text": "私有財産は"},
+     {"id": "R2", "label": "公共のために用いること", "anchor": "jplaw:321CONSTITUTION/a29/p3", "span_text": "公共のために用ひることができる"},
+     {"id": "R3", "label": "正当な補償があること（用いることができる条件）", "anchor": "jplaw:321CONSTITUTION/a29/p3", "span_text": "正当な補償の下に"}
+    ],
+    "effect": {"label": "私有財産を公共のために用いることができる（R3 を条件として）", "anchor": "jplaw:321CONSTITUTION/a29/p3", "span_text": "これを公共のために用ひることができる", "type": "収用等の許容と補償の要求"},
+    "linked_rules": [
+     {"text": "29 条 1 項は財産権の不可侵、2 項は財産権の内容を公共の福祉に適合するように法律で定めるとする（3 項と合わせて 3 段の構造）", "confidence": "C3", "sources": ["S-egov-kenpo"]}
+    ],
+    "open_questions": "「正当な補償」の額（完全か相当か）・補償の要否の基準（特別の犠牲など）は文言からは決まらない（queue：Q:kenpo-a29-p3-compensation）"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L3:kenpo-public-welfare-forms",
+   "layer": "L3",
+   "about": ["jplaw:321CONSTITUTION/a12/p1", "jplaw:321CONSTITUTION/a13/p1", "jplaw:321CONSTITUTION/a22/p1", "jplaw:321CONSTITUTION/a29/p2"],
+   "kind": "term_distinction",
+   "body": {
+    "terms": [
+     {"term": "公共の福祉のために", "anchor": "jplaw:321CONSTITUTION/a12/p1", "span_text": "常に公共の福祉のためにこれを利用する責任を負ふ"},
+     {"term": "公共の福祉に反しない限り", "anchor": "jplaw:321CONSTITUTION/a13/p1", "span_text": "公共の福祉に反しない限り"},
+     {"term": "公共の福祉に反しない限り", "anchor": "jplaw:321CONSTITUTION/a22/p1", "span_text": "何人も、公共の福祉に反しない限り"},
+     {"term": "公共の福祉に適合するやうに", "anchor": "jplaw:321CONSTITUTION/a29/p2", "span_text": "公共の福祉に適合するやうに、法律でこれを定める"}
+    ],
+    "distinction": "「公共の福祉」は 4 か所に出るが書き方が違う：12 条は国民の責任、13・22 条は権利の限界、29 条 2 項は法律が財産権の内容を定めるときの基準。意味が同じか違うかは文言からは決まらない（不明）",
+    "distinction_confidence": "C3（書き方の違いは本文のとおり）。意味の違いは C0（queue：Q:kenpo-public-welfare-theories）",
+    "auto_link": "data/out/kenpo/concepts.json の public-welfare・public-welfare-limit（自動で拾った出どころ）"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a9-sunagawa",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a9/p1", "jplaw:321CONSTITUTION/a9/p2", "jplaw:321CONSTITUTION/a81/p1"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "9 条は自衛権・自衛の措置を否定するか。駐留する外国軍隊は 9 条 2 項の「戦力」か。安保条約の合憲性を裁判所が審査できるか",
+    "norm_own_words": "9 条は国の固有の自衛権を否定せず、自衛のための措置も禁じない。日本が指揮・管理しない外国の駐留軍は 2 項の戦力ではない。高度の政治性をもつ条約の合憲性は、一見極めて明白に違憲無効でない限り司法審査の外（裁判要旨の骨子）",
+    "scope_note": "自国の戦力（自衛隊など）が 2 項の「戦力」に当たるかは、この要旨からは決まらない（不明）。いわゆる統治行為論との関係づけは推論（C1）",
+    "case": "S-case-55816"
+   },
+   "sources": ["S-case-55816"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a13-kyoto",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a13/p1", "jplaw:321CONSTITUTION/a35/p1"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "承諾なしに容ぼう等を撮影されない自由は 13 条で保護されるか。警察官の令状なしの写真撮影はどこまで許されるか",
+    "norm_own_words": "人は承諾なくみだりに容ぼう・姿態を撮られない自由をもち、正当な理由のない警察の撮影は 13 条の趣旨に反する。ただし犯罪の現在・直後で、証拠保全の必要と緊急性があり、相当な方法なら、同意も令状もなくても 13 条・35 条に反しない（裁判要旨の骨子）",
+    "applies_to_requirement": "L2:kenpo-a13#R1",
+    "scope_note": "要旨はこの自由に名前を付けていない（「肖像権」と呼ぶかは要旨からは決まらない）。13 条から新しい権利を導く一般の基準もこの要旨からは決まらない（不明）",
+    "case": "S-case-51765"
+   },
+   "sources": ["S-case-51765"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a14-sonzoku",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a14/p1"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "尊属殺を普通殺より重く罰する刑法 200 条は 14 条 1 項に反するか",
+    "norm_own_words": "刑法 200 条（尊属殺の重罰）は 14 条 1 項に違反する（裁判要旨の骨子。要旨は結論だけ）",
+    "applies_to_requirement": "L2:kenpo-a14-p1#R2",
+    "scope_note": "違憲とした理由（目的と手段のどちらが問題か等）は裁判要旨に無く、判決理由の本文で確かめていない（queue：Q:kenpo-a14-sonzoku-reason）。R2 の「社会的身分」に当たるとしたかも要旨からは不明。現行の刑法 200 条は「削除」（Laba law_get_article・e-Gov の現行版 140AC0000000045_20260521_507AC0000000039 で確認。削った改正法令は未確認）",
+    "case": "S-case-51807"
+   },
+   "sources": ["S-case-51807"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a21-hoppo",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a21/p1", "jplaw:321CONSTITUTION/a21/p2"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "裁判所の仮処分による出版物の事前差止めは「検閲」か。名誉毀損を理由とする事前差止めはいつ許されるか",
+    "norm_own_words": "仮処分による出版物の事前差止めは 21 条 2 項前段の検閲ではない。公務員や候補者への評価・批判の出版の事前差止めは原則として許されず、内容が真実でないか専ら公益目的でないことが明白で、重大かつ回復困難な損害のおそれがあるときだけ例外的に許される（裁判要旨の骨子）",
+    "applies_to_requirement": "L2:kenpo-a21#P1",
+    "scope_note": "名誉権（人格権）に基づく差止請求権を認めた部分もある（参照法条に 13 条）。検閲の定義そのものはこの要旨には無い（不明）",
+    "case": "S-case-52665"
+   },
+   "sources": ["S-case-52665"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a25-horiki",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a25/p1", "jplaw:321CONSTITUTION/a25/p2"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "旧児童扶養手当法 4 条 3 項 3 号（他の公的年金との併給の調整と理解されている規定。中身は旧条文で未確認）は 25 条・14 条・13 条に反するか",
+    "norm_own_words": "旧児童扶養手当法 4 条 3 項 3 号（併給の調整）は 25 条にも、14 条・13 条にも違反しない（裁判要旨の骨子。要旨は結論だけ）",
+    "scope_note": "25 条の具体化に立法府の広い裁量を認めたとされる判断の枠組みは、裁判要旨に無く、判決理由の本文で確かめていない（queue：Q:kenpo-a25-horiki-framework）。「併給」は判示事項の対象条文の働きを自分の言葉で書いたもの（C1）",
+    "case": "S-case-55154"
+   },
+   "sources": ["S-case-55154"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L4:kenpo-a29-shinrin",
+   "layer": "L4",
+   "about": ["jplaw:321CONSTITUTION/a29/p2"],
+   "kind": "case_norm",
+   "body": {
+    "issue": "共有林の分割請求を制限していた森林法 186 条本文は 29 条 2 項に反するか（制限の中身は queue：Q:kenpo-a29-shinrin-text）",
+    "norm_own_words": "森林法 186 条本文は 29 条 2 項に違反する（裁判要旨の骨子。要旨は結論だけ。民法 258 条の現物分割の方法についての判断もある）",
+    "scope_note": "森林法 186 条の中身（持分による分割請求の制限）は自分の記憶による要約で、条文（当時のもの）を確かめていない（C1）。違憲の理由（規制目的と手段の審査の仕方）は要旨に無い（不明）。現行の森林法の本則に 186 条は無い（Laba law_get_article が no_match。削った改正法令・時期は未確認）",
+    "case": "S-case-55203"
+   },
+   "sources": ["S-case-55203"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L5:kenpo-a13-a22-parallel",
+   "layer": "L5",
+   "about": ["jplaw:321CONSTITUTION/a13/p1", "jplaw:321CONSTITUTION/a22/p1"],
+   "kind": "parallel_provision",
+   "body": {
+    "similarity": ["公共の福祉に反しない限り"],
+    "similarity_confidence": "C3（両方の条文に同じ文言。L0 で確かめた）",
+    "difference": "13 条は国政上の「最大の尊重」を求める形、22 条 1 項は「自由を有する」と権利を定める形。22 条 2 項（外国移住・国籍離脱）には「公共の福祉」の文言が無い",
+    "use": "「公共の福祉」による制約の基準を一方から他方に及ぼすかを考える足場。及ぼせるかどうかは不明（判例・文献で未確認）",
+    "limit": "不明"
+   },
+   "sources": ["S-egov-kenpo"],
+   "confidence": "C3",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  },
+  {
+   "id": "L6:kenpo-cases-to-requirements",
+   "layer": "L6",
+   "about": ["jplaw:321CONSTITUTION/a13/p1", "jplaw:321CONSTITUTION/a14/p1", "jplaw:321CONSTITUTION/a21/p2"],
+   "kind": "case_links",
+   "body": {
+    "links": [
+     {"case": "S-case-51765", "requirement": "L2:kenpo-a13#R1", "role": "13 条の権利の中身の例（容ぼう等を撮影されない自由）と、その制約が許される条件"},
+     {"case": "S-case-51807", "requirement": "L2:kenpo-a14-p1#R2", "role": "14 条 1 項違反とされた法律の例（理由は queue）"},
+     {"case": "S-case-52665", "requirement": "L2:kenpo-a21#P1", "role": "検閲に当たらないとされた例（仮処分による事前差止め）"}
+    ]
+   },
+   "sources": ["S-case-51765", "S-case-51807", "S-case-52665"],
+   "confidence": "C2",
+   "review": {"status": "unreviewed", "by": null, "date": null}
+  }
+ ],
+ "queue": [
+  {"id": "Q:kenpo-a9-theories", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a9/p1", "jplaw:321CONSTITUTION/a9/p2"], "status": "needs_source", "what": "9 条の解釈の学説（1 項で放棄される戦争の範囲・2 項の「前項の目的」の読み方・自衛のための実力の保持の可否）。説の名前・提唱者・文献の書誌を確かめていないので、骨子も書かない"},
+  {"id": "Q:kenpo-a13-theories", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a13/p1"], "status": "needs_source", "what": "幸福追求権の範囲の学説の対立（人格的利益説・一般的行為自由説と呼ばれるもの）。名前だけ挙げ、提唱者・書誌・骨子は未確認（国立国会図書館サーチが応答しなかった）"},
+  {"id": "Q:kenpo-a14-list", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a14/p1"], "status": "needs_source", "what": "14 条 1 項後段の事由（人種・信条・性別・社会的身分・門地）が例示か限定か。「社会的身分」の意味。外国人に及ぶか。判例・文献で確かめていない"},
+  {"id": "Q:kenpo-a14-sonzoku-reason", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a14/p1"], "status": "needs_source", "what": "尊属殺重罰規定を違憲とした大法廷判決（昭和45(あ)1310）の理由の骨子（目的は合理的か・刑の加重の程度）。裁判要旨は結論だけなので、判決理由の本文（PDF）を読んで確かめるまで入れない。意見・反対意見の有無も未確認"},
+  {"id": "Q:kenpo-a25-asahi", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a25/p1"], "status": "needs_review", "what": "最大判昭和42年5月24日（昭和39(行ツ)14・民集21巻5号1043頁）は照合で実在と書誌が一致した。しかし裁判所の裁判要旨は「被保護者の死亡で取消訴訟は当然終了する」だけで、参照法条に憲法 25 条が無い。25 条についての判示が判決の中にあるとしても、判決理由の本文で確かめていないので claims に入れない"},
+  {"id": "Q:kenpo-a25-theories", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a25/p1"], "status": "needs_source", "what": "25 条の法的性格の学説（プログラム規定説・抽象的権利説・具体的権利説と呼ばれるもの）。名前だけ挙げ、提唱者・書誌・骨子は未確認"},
+  {"id": "Q:kenpo-a25-horiki-framework", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a25/p1"], "status": "needs_source", "what": "堀木訴訟の大法廷判決（昭和51(行ツ)30）の判断の枠組み（立法裁量と、司法審査の及ぶ範囲）。裁判要旨は結論だけなので、判決理由の本文で確かめるまで入れない"},
+  {"id": "Q:kenpo-a29-p3-compensation", "layer": "L4", "about": ["jplaw:321CONSTITUTION/a29/p3"], "status": "needs_source", "what": "「正当な補償」の意味（完全補償説・相当補償説と呼ばれる対立）と、補償の要否の基準。農地改革に関する大法廷判決などの判例は照合していない（事件番号・書誌を確かめるまで入れない）"},
+  {"id": "Q:kenpo-public-welfare-theories", "layer": "L3", "about": ["jplaw:321CONSTITUTION/a12/p1", "jplaw:321CONSTITUTION/a13/p1"], "status": "needs_source", "what": "「公共の福祉」の性質の学説（一元的外在制約説・内在外在二元的制約説・一元的内在制約説と呼ばれるもの）。名前だけ挙げ、提唱者・書誌・骨子は未確認"},
+  {"id": "Q:kenpo-a29-shinrin-text", "layer": "L6", "about": ["jplaw:321CONSTITUTION/a29/p2"], "status": "needs_source", "what": "森林法 186 条（当時）の条文と、削った改正法令。L4:kenpo-a29-shinrin の scope_note の中身（持分 2 分の 1 以下の共有者の分割請求の制限）は記憶による要約で、条文で確かめていない"},
+  {"id": "Q:kenpo-a10-nationality", "layer": "L3", "about": ["jplaw:321CONSTITUTION/a10/p1"], "status": "needs_source", "what": "10 条「法律でこれを定める」を受ける法律（国籍法と思われる）。L1 では委任先を推測で埋めず candidates のまま。国籍法の条文で確かめてから L3 の cross_law_concept に足す"}
+ ]
+}

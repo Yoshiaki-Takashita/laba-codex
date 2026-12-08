@@ -1,0 +1,23 @@
+{
+ "schema": "lawgraph/targets@0.1",
+ "note": "build.py・check.py が扱う範囲（法令）の表。道は tools/lawgraph/ からの相対。default は --target を付けないときの範囲（会社法の試作。出力の道とバイトは前と同じ）。",
+ "default": "kaisha",
+ "targets": {
+  "kaisha": {
+   "title": "会社法 199〜213 条の 3（＋準用の試験用 220 条・293 条）",
+   "law": "417AC0000000086",
+   "snapshot": "data/snapshot",
+   "out": "data/out",
+   "rules": ["rules/l1-rules.json"],
+   "golden": "tests/golden.json"
+  },
+  "kenpo": {
+   "title": "日本国憲法（前文と全 103 条）",
+   "law": "321CONSTITUTION",
+   "snapshot": "data/snapshot/kenpo",
+   "out": "data/out/kenpo",
+   "rules": ["rules/l1-rules.json", "rules/l1-rules.kenpo.json"],
+   "golden": "tests/golden.kenpo.json"
+  }
+ }
+}

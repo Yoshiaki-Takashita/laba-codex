@@ -3,6 +3,9 @@
 定義語の種（L3 の自動部分）を作る。ネットワークは使わない。同じ入力からは同じ出力（時刻・乱数を入れない）。
 
   python3 tools/lawgraph/build.py [出力先＝tools/lawgraph/data/out]
+  python3 tools/lawgraph/build.py [出力先] --target kenpo      # 範囲は targets.json（既定は会社法の試作）
+
+範囲が concept_terms（概念の語の表）を持つとき（憲法）は、concepts.json（概念の語の出どころ）も書く。
 
 出力：l0.json（節点）・l1.json（参照の辺・読み替え・準用の展開）・defs.json（定義語と使われ方）
 形式は tools/lawgraph/schema/*.schema.json、考え方は docs/lawgraph/LAWGRAPH-DESIGN-2026-12.md。
@@ -17,12 +20,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lawgraph_lib as L  # noqa: E402
 
-SNAP = os.path.join(HERE, 'data', 'snapshot')
-RULES = L.load_rules(os.path.join(HERE, 'rules', 'l1-rules.json'))
-MAIN = '417AC0000000086'
+TARGETS = json.load(open(os.path.join(HERE, 'targets.json'), encoding='utf-8'))
+SNAP = RULES = MAIN = SCOPE = OUT = None
+
+
+def configure(target: 'str | None' = None) -> dict:
+    """範囲（targets.json）を選び、法令 ID・スナップショット・規則の表（基の表＋追加の表）を決める。"""
+    global SNAP, RULES, MAIN, SCOPE, OUT
+    name = target or TARGETS['default']
+    if name not in TARGETS['targets']:
+        raise SystemExit('知らない範囲：%s（targets.json）' % name)
+    t = TARGETS['targets'][name]
+    SNAP = os.path.join(HERE, t['snapshot'])
+    OUT = os.path.join(HERE, t['out'])
+    RULES = L.load_rules(os.path.join(HERE, t['rules'][0]), [os.path.join(HERE, r) for r in t['rules'][1:]])
+    MAIN = t['law']
+    SCOPE = RULES['scope_words']
+    return t
+
+
+configure()
 TAGS = {'Part': 'part', 'Chapter': 'ch', 'Section': 'sec', 'Subsection': 'subsec', 'Division': 'div'}
 TYPES = {'Part': 'part', 'Chapter': 'chapter', 'Section': 'section', 'Subsection': 'subsection', 'Division': 'division'}
-SCOPE = RULES['scope_words']
 
 
 def txt(el: 'ET.Element | None') -> str:
@@ -60,6 +79,17 @@ def build_l0(root: ET.Element, meta: dict) -> tuple:
         nodes[n['id']] = n
 
     add({'id': L.law_id(MAIN), 'type': 'law', 'label': lawinfo['title'], 'law_num': lawinfo['law_num'], 'parent': None, 'revision': rev, 'source': src})
+    pre = root.find('Preamble')
+    if pre is not None:  # 前文（憲法）：<法令>/preamble/p<段落>。条ではないので条の ID の文法の外に置く
+        prid = L.law_id(MAIN) + '/preamble'
+        add({'id': prid, 'type': 'preamble', 'label': '前文', 'parent': L.law_id(MAIN)})
+        for p in pre.findall('Paragraph'):
+            pn = int(p.get('Num'))
+            sents = sentences_of(p.find('ParagraphSentence'))
+            for s in sents:
+                s['parens'] = L.paren_spans(s['text'])
+            add({'id': '%s/p%d' % (prid, pn), 'type': 'paragraph', 'num': str(pn), 'parent': prid, 'sentences': sents,
+                 'text': ''.join(s['text'] for s in sents)})
     for pick in root.findall('Pick'):
         parent = L.law_id(MAIN)
         for seg in pick.get('Path').split('|'):
@@ -208,7 +238,7 @@ def build_l1(nodes: dict, struct: dict, order: dict, meta: dict) -> tuple:
         n = nodes[nid]
         if n['type'] != 'paragraph':
             continue
-        sid = L.split_id(nid)
+        sid = L.split_id(nid) or {'art': None, 'p': nid.rsplit('/p', 1)[1]}  # 前文の段落は条を持たない
         ctx = L.Ctx(MAIN, sid['art'], int(sid['p']))
         units = [(nid, n)] + [(cid, nodes[cid]) for cid in sorted((k for k in nodes if nodes[k].get('parent') == nid), key=lambda k: L.art_key(nodes[k]['num']))]
         for uid, u in units:
@@ -237,7 +267,13 @@ def build_l1(nodes: dict, struct: dict, order: dict, meta: dict) -> tuple:
                             hits = [o for o in ord_rows if o['says_delegated'] and o['target'] in (uid, nid)]
                         auth_ok = [o for o in hits if o['ord'] in RULES['delegation_authorities'].get(r['authority'], {}).get('candidates', [])]
                         r['delegate_to'] = sorted({'jplaw:%s/a%s/p%s' % (o['ord'], o['art'], o['para']) for o in auth_ok})
-                        if r['delegate_to']:
+                        named = RULES.get('named_delegation', {}).get(r['authority'])
+                        if named:
+                            r['delegate_to'] = [L.law_id(named['law_id'])]
+                            r['status'] = 'resolved'
+                            r['confidence'] = 'certain'
+                            r['method'] = '委任先の法令が名前で書かれている（rules の named_delegation）'
+                        elif r['delegate_to']:
                             r['status'] = 'resolved'
                             r['method'] = '下位法令の条がこの規定を引いて「…で定める」と書いている（逆引き）'
                         else:
@@ -337,6 +373,24 @@ def defs(nodes: dict) -> list:
     return out
 
 
+def concepts(nodes: dict) -> list:
+    """概念の語の出どころ（rules の concept_terms。憲法の「公共の福祉」「〜に反する」など）。表記の一致だけで、意味は決めない。"""
+    out = []
+    for c in RULES.get('concept_terms', []):
+        rx = re.compile(c['pattern'])
+        for nid in sorted(nodes):
+            for s in nodes[nid].get('sentences') or []:
+                for m in rx.finditer(s['text']):
+                    o = {'id': 'concept:%s:%s:s%d:%d' % (c['id'], nid, s['n'], m.start()), 'concept': c['id'], 'kind': c['kind'],
+                         'node': nid, 'sentence': s['n'], 'start': m.start(), 'end': m.end(), 'surface': m.group(0)}
+                    if 'obj' in rx.groupindex:
+                        ob = m.group('obj')
+                        o['object_surface'] = ob
+                        o['object_resolution'] = 'unresolved（指示語の先は自動では決めない）' if re.match(r'(?:これ|それ|その|この)', ob) else 'surface_only（表記のまま。概念との対応は L3 で人が確かめる）'
+                    out.append(o)
+    return out
+
+
 def _within(nodes: dict, k: str, sc: str) -> bool:
     n = nodes.get(k)
     while n is not None:
@@ -347,7 +401,14 @@ def _within(nodes: dict, k: str, sc: str) -> bool:
 
 
 def main() -> None:
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'data', 'out')
+    args = sys.argv[1:]
+    target = None
+    if '--target' in args:
+        k = args.index('--target')
+        target = args[k + 1]
+        del args[k:k + 2]
+    configure(target)
+    out_dir = args[0] if args else OUT
     os.makedirs(out_dir, exist_ok=True)
     root, struct, order, meta = load()
     nodes, rev = build_l0(root, meta)
@@ -359,6 +420,10 @@ def main() -> None:
     dump('l1.json', {'schema': 'lawgraph/l1@0.1', 'revision': rev, 'edges': sorted(edges, key=lambda e: e['id']), 'yomikae': yom, 'expansions': ex,
                      'reverse_delegation_index': sorted(ord_rows, key=lambda o: (o['ord'], L.art_key(o['art']), o['para'], o['target']))})
     dump('defs.json', {'schema': 'lawgraph/defs@0.1', 'revision': rev, 'defs': dd})
+    if RULES.get('concept_terms'):
+        cc = concepts(nodes)
+        dump('concepts.json', {'schema': 'lawgraph/concepts@0.1', 'revision': rev, 'law': L.law_id(MAIN),
+                               'terms': RULES['concept_terms'], 'occurrences': cc})
     st = {}
     for e in edges:
         st[e['status']] = st.get(e['status'], 0) + 1

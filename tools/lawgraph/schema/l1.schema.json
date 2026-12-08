@@ -24,7 +24,7 @@
     "end": {"type": "integer"},
     "surface": {"type": "string"},
     "kind": {"enum": ["absolute", "external", "relative", "self-items", "scope", "delegation"]},
-    "relation": {"enum": ["mention", "junyo", "modified_application", "exclusion", "notwithstanding", "by_operation", "yomikae_locus", "scope", "delegation", "self-items"]},
+    "relation": {"enum": ["mention", "junyo", "modified_application", "exclusion", "exception", "notwithstanding", "by_operation", "yomikae_locus", "scope", "delegation", "self-items"]},
     "targets": {"type": "array", "items": {"type": "string", "pattern": "^jplaw:"}},
     "in_snapshot": {"type": "array", "items": {"type": "boolean"}},
     "status": {"enum": ["resolved", "candidates", "unresolved", "unverified"]},

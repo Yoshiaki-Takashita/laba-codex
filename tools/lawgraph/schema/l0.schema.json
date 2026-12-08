@@ -38,9 +38,9 @@
    "type": "object",
    "required": ["id", "expr_id", "type", "parent"],
    "properties": {
-    "id": {"type": "string", "pattern": "^jplaw:[0-9A-Z]{15}(/(part|ch|sec|subsec|div)[0-9_]+)*(/a[0-9_]+(/p[0-9]+(/i[0-9_]+)?)?)?$"},
+    "id": {"type": "string", "pattern": "^jplaw:[0-9A-Z]{15}((/(part|ch|sec|subsec|div)[0-9_]+)*(/a[0-9_]+(/p[0-9]+(/i[0-9_]+)?)?)?|/preamble(/p[0-9]+)?)$"},
     "expr_id": {"type": "string", "pattern": "@[0-9]{8}$"},
-    "type": {"enum": ["law", "part", "chapter", "section", "subsection", "division", "article", "paragraph", "item"]},
+    "type": {"enum": ["law", "preamble", "part", "chapter", "section", "subsection", "division", "article", "paragraph", "item"]},
     "parent": {"type": ["string", "null"]},
     "num": {"type": "string"},
     "label": {"type": ["string", "null"]},

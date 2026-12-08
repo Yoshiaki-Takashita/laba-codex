@@ -3,6 +3,7 @@
 tools/lawgraph/data/snapshot/ に小さく保存する（ネットワークを使うのはこのスクリプトだけ）。
 
   python3 tools/lawgraph/fetch_egov.py [作業用の一時フォルダ]
+  python3 tools/lawgraph/fetch_egov.py --target kenpo [作業用の一時フォルダ]   # 日本国憲法（data/snapshot/kenpo/）
 
 - 本体（会社法）：第 199 条〜第 213 条の 3 を、構造（編・章・節・款）の見出しつきで抜き出して保存
   ＋準用の展開の試験用に第 220 条・第 293 条（第 293 条第 5 項が第 220 条を準用する）
@@ -79,7 +80,60 @@ def compact(el: ET.Element) -> ET.Element:
     return el
 
 
+def fetch_kenpo(tmp: str) -> None:
+    """日本国憲法：前文と全条（本則）を 1 つの小さな XML に、構造の索引と版を struct.json・meta.json に保存する。
+    憲法は条が少ない（103 条・元の XML 約 80 KB）ので、会社法と違って全条を持つ。"""
+    lid, name = '321CONSTITUTION', '日本国憲法'
+    snap = os.path.join(SNAP, 'kenpo')
+    os.makedirs(snap, exist_ok=True)
+    path = os.path.join(tmp, lid + '.xml')
+    get(API % lid, path)
+    root = ET.parse(path).getroot()
+    inf = info(root)
+    if inf['title'] != name:
+        raise SystemExit('法令名が合わない：%s %s != %s' % (lid, inf['title'], name))
+    body = root.find('law_full_text').find('Law').find('LawBody')
+    mp = body.find('MainProvision')
+    parent = {c: p for p in root.iter() for c in p}
+    out = ET.Element('LawgraphSnapshot', {'LawId': lid, 'RevisionId': inf['revision_id'], 'Title': inf['title'], 'LawNum': inf['law_num']})
+    pre = body.find('Preamble')
+    if pre is not None:
+        out.append(compact(pre))
+    for a in mp.iter('Article'):
+        path_el = []
+        n = a
+        while n in parent and parent[n].tag != 'MainProvision':
+            n = parent[n]
+            t = [c for c in n if c.tag.endswith('Title')]
+            path_el.append('%s:%s:%s' % (n.tag, n.get('Num') or '', (t[0].text or '').strip() if t else ''))
+        wrap = ET.SubElement(out, 'Pick', {'Path': '|'.join(reversed(path_el)), 'Role': 'main'})
+        wrap.append(compact(a))
+    ET.ElementTree(out).write(os.path.join(snap, lid + '.sel.xml'), encoding='utf-8', xml_declaration=True)
+    st, order = struct_index(root)
+    with open(os.path.join(snap, 'struct.json'), 'w', encoding='utf-8') as f:
+        json.dump({'struct': {lid: st}, 'order': {lid: order}}, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    meta = {'source': 'e-Gov 法令 API v2（https://laws.e-gov.go.jp/api/2/）', 'license': '公共データ利用規約（PDL1.0）。法令の本文は著作権法13条により権利の目的とならない',
+            'laws': {lid: inf}, 'ordinances': {},
+            'notes': ['e-Gov の XML には上諭（公布文）が無いので L0 にも無い', '条に見出し（ArticleCaption）は無い（e-Gov の XML のとおり）']}
+    with open(os.path.join(snap, 'meta.json'), 'w', encoding='utf-8') as f:
+        json.dump(meta, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print('ok', snap)
+
+
 def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] == '--target':
+        target = sys.argv[2]
+        del sys.argv[1:3]
+        if target != 'kenpo':
+            raise SystemExit('知らない範囲：' + target)
+        tmp = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='lawgraph-')
+        os.makedirs(tmp, exist_ok=True)
+        try:
+            fetch_kenpo(tmp)
+        finally:
+            if len(sys.argv) <= 1:
+                shutil.rmtree(tmp, ignore_errors=True)
+        return
     tmp = sys.argv[1] if len(sys.argv) > 1 else tempfile.mkdtemp(prefix='lawgraph-')
     os.makedirs(tmp, exist_ok=True)
     os.makedirs(SNAP, exist_ok=True)

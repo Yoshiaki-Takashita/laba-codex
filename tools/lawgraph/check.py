@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """lawgraph の検査（ネットワークを使わない）。1 つでも落ちたら終了コード 1。
 
-  python3 tools/lawgraph/check.py
+  python3 tools/lawgraph/check.py                 # targets.json の全部の範囲（会社法の試作・日本国憲法）
+  python3 tools/lawgraph/check.py --target kenpo  # 1 つの範囲だけ
+
+範囲ごとに下の 1〜7 を走らせる（注記は basis_revision の法令 ID で範囲に振り分ける）。concepts.json がある範囲では、
+ 8. 概念の語の出どころ：表記が L0 の本文のその位置にそのままある
 
  1. スキーマ（schema/*.schema.json。小さな自前の検証器：type・required・properties・additionalProperties・enum・const・pattern・items・minItems・$ref）
  2. ID の一意（L0 の節点・L1 の辺・読み替え・注記）
@@ -24,7 +28,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lawgraph_lib as L  # noqa: E402
 
-OUT = os.path.join(HERE, 'data', 'out')
 FAILS: list = []
 NOTES: list = []
 
@@ -100,11 +103,14 @@ def uniq(label: str, ids: list) -> None:
     NOTES.append('%s の ID：%d 件・重複 %d' % (label, len(ids), len(dup)))
 
 
-def main() -> None:
+def check_target(name: str, tg: dict) -> None:
+    OUT = os.path.join(HERE, tg['out'])
     l0, l1, df = load(os.path.join(OUT, 'l0.json')), load(os.path.join(OUT, 'l1.json')), load(os.path.join(OUT, 'defs.json'))
-    st = load(os.path.join(HERE, 'data', 'snapshot', 'struct.json'))
+    st = load(os.path.join(HERE, tg['snapshot'], 'struct.json'))
     annot_dir = os.path.join(HERE, 'data', 'annot')
     annots = [load(os.path.join(annot_dir, f)) for f in sorted(os.listdir(annot_dir)) if f.endswith('.json')]
+    annots = [a for a in annots if a['basis_revision'].split('_')[0] == tg['law']]
+    outs = ['l0.json', 'l1.json', 'defs.json'] + (['concepts.json'] if os.path.exists(os.path.join(OUT, 'concepts.json')) else [])
     nodes = {n['id']: n for n in l0['nodes']}
 
     # 1
@@ -157,23 +163,23 @@ def main() -> None:
     hashes = []
     for _ in range(2):
         d = tempfile.mkdtemp(prefix='lawgraph-check-')
-        subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), d], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, os.path.join(HERE, 'build.py'), d, '--target', name], check=True, stdout=subprocess.DEVNULL)
         h = {}
-        for f in ('l0.json', 'l1.json', 'defs.json'):
+        for f in outs:
             with open(os.path.join(d, f), 'rb') as fh:
                 h[f] = hashlib.sha256(fh.read()).hexdigest()
             os.remove(os.path.join(d, f))
         os.rmdir(d)
         hashes.append(h)
     cur = {}
-    for f in ('l0.json', 'l1.json', 'defs.json'):
+    for f in outs:
         with open(os.path.join(OUT, f), 'rb') as fh:
             cur[f] = hashlib.sha256(fh.read()).hexdigest()
     if not (hashes[0] == hashes[1] == cur):
         fail('再実行同一でない：%s / %s / data/out %s' % (hashes[0], hashes[1], cur))
     NOTES.append('再実行同一：2 回の build と data/out の sha256 が一致＝%s（l1.json %s…）' % (hashes[0] == hashes[1] == cur, cur['l1.json'][:12]))
     # 6
-    g = load(os.path.join(HERE, 'tests', 'golden.json'))
+    g = load(os.path.join(HERE, tg['golden']))
     ab = g['abbrev']
     X = lambda s: (ab[s.split('/', 1)[0]] + '/' + s.split('/', 1)[1]) if s.split('/', 1)[0] in ab and '/' in s else ab.get(s, s)
     ok = 0
@@ -213,7 +219,7 @@ def main() -> None:
             fail('正準形の sha256 がゴールデンと違う：%s（出力を変えたなら、確かめてから tests/golden.json を直す）' % f)
         else:
             ok += 1
-    total = 3 + len(g['edges']) + len(g['delegations']) + len(g['expansions']) + len(g['defs'])
+    total = len([f for f in g['canonical_sha256'] if f != 'note']) + len(g['edges']) + len(g['delegations']) + len(g['expansions']) + len(g['defs'])
     NOTES.append('ゴールデン：%d / %d 一致' % (ok, total))
     # 7
     for a in annots:
@@ -261,8 +267,37 @@ def main() -> None:
             if c['layer'] == 'L4' and c['kind'] == 'case_norm' and not any(srcs.get(s, {}).get('type') == 'case' for s in c['sources']):
                 fail('判例の規範の注記 %s に判例の出典が無い' % c['id'])
         NOTES.append('注記：claims %d・queue %d（queue は LABA に出さない）・span_text %d のうち L0 で照合 %d' % (len(a['claims']), len(a['queue']), span_total, span_checked))
-    for n in NOTES:
-        print('・' + n)
+    # 8
+    if 'concepts.json' in outs:
+        cc = load(os.path.join(OUT, 'concepts.json'))
+        bad = 0
+        for o in cc['occurrences']:
+            n = nodes.get(o['node'])
+            ss = [s for s in (n or {}).get('sentences', []) if s['n'] == o['sentence']]
+            if not ss or ss[0]['text'][o['start']:o['end']] != o['surface']:
+                bad += 1
+                fail('概念の語の出どころが本文に無い：%s' % o['id'])
+        kinds: dict = {}
+        for o in cc['occurrences']:
+            kinds[o['kind']] = kinds.get(o['kind'], 0) + 1
+        NOTES.append('概念の語：%d 語の型・出どころ %d 件 %s・本文と食い違い %d' % (len(cc['terms']), len(cc['occurrences']), json.dumps(kinds, ensure_ascii=False, sort_keys=True), bad))
+
+
+def main() -> None:
+    targets = load(os.path.join(HERE, 'targets.json'))
+    args = sys.argv[1:]
+    names = sorted(targets['targets'], key=lambda k: (k != targets['default'], k))
+    if '--target' in args:
+        names = [args[args.index('--target') + 1]]
+    for name in names:
+        t = targets['targets'][name]
+        NOTES.clear()
+        nf = len(FAILS)
+        check_target(name, t)
+        print('【%s】%s' % (name, t['title']))
+        for n in NOTES:
+            print('・' + n)
+        print('→ %s\n' % ('合格' if len(FAILS) == nf else '不合格 %d 件' % (len(FAILS) - nf)))
     if FAILS:
         print('\n不合格 %d 件' % len(FAILS))
         for f in FAILS:

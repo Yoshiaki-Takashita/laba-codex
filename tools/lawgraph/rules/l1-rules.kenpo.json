@@ -1,0 +1,42 @@
+{
+ "schema": "lawgraph/rules-overlay@0.1",
+ "note": "日本国憲法（321CONSTITUTION）にだけ重ねる追加の規則（基の表 l1-rules.json は変えない。重ね方は lawgraph_lib.load_rules の説明）。憲法の書き方の特徴：前文がある・条に見出しが無い・「但書」（旧い書き方）・「この憲法」・縦書きの「左の」（＝次の）・「法律でこれを定める」「法律の定めるところにより」（法律への委任・法律の留保）・「前条第一項の規定を準用する」（「…の規定は、…準用する」でない形）・「第三十三条の場合を除いては」。2026-12-08 に e-Gov 法令 API v2 の本文（321CONSTITUTION_19470503_000000000000000）を読んで決めた。",
+ "fragments": {
+  "PART": "(?P<part>ただし書|但書|本文|柱書き|柱書|前段|後段)?"
+ },
+ "part_words": {"但書": "proviso"},
+ "scope_words": {"憲法": "law"},
+ "ref_patterns_replace": [
+  {"id": "scope", "resolver": "scope", "pattern": "(?P<scope>この(?:憲法|法律|編|章|節|款|目|条|項|号))", "note": "「この憲法」＝法令全体"},
+  {"id": "self_items", "resolver": "self_items", "pattern": "(?P<selfitems>(?:次の|当該)各号|左の)", "note": "縦書きの「左の」＝「次の」。7 条・73 条の柱書が号を引く。号の無い項で当たると各号に展開できず unresolved になり、検査で落ちる（誤って当てたことが分かる）"},
+  {"id": "delegation", "resolver": "delegation", "pattern": "(?P<deleg>法律|皇室典範)(?:でこれを定める|の定めるところにより|の定める)", "note": "法律への委任・法律の留保。どの法律かは本文からは決まらないので candidates のまま（推測で埋めない）。皇室典範は法令名で書かれているので named_delegation で決める"}
+ ],
+ "relation_rules_prepend": [
+  {"relation": "junyo", "after": "^の規定を準用する", "note": "「前条第一項の規定を準用する」（5 条・61 条）"},
+  {"relation": "exception", "after": "^の場合を除いては", "note": "「第三十三条の場合を除いては」（35 条 1 項）＝その条の場合を例外とする"}
+ ],
+ "delegation_authorities": {
+  "法律": {"candidates": [], "names": [], "note": "どの法律が受けるかは憲法の本文からは決まらない（例：10 条と国籍法の対応は L3 で出典つきで足す）"}
+ },
+ "named_delegation": {
+  "皇室典範": {"law_id": "322AC0000000003", "source": "e-Gov 法令 API v2 の法令一覧（law_title=皇室典範）で名前と ID・法令番号（昭和二十二年法律第三号）を確かめた（2026-12-08）"}
+ },
+ "concept_terms": [
+  {"id": "public-welfare", "kind": "concept", "term": "公共の福祉", "pattern": "公共の福祉", "note": "人権の制約の根拠として 12・13・22・29 条に出る語。意味（内在的制約か外在的制約か等）は本文からは決まらない＝L3/L4 で出典つきで足す"},
+  {"id": "public-welfare-limit", "kind": "limitation_clause", "term": "公共の福祉に反しない限り／適合するやうに／のために", "pattern": "公共の福祉(?:に反しない限り|に適合するやうに|のために)", "note": "制約の書き方の型（13・22 条は「反しない限り」、29 条 2 項は「適合するやうに」、12 条は「のために…利用する責任」）"},
+  {"id": "conflict", "kind": "conflict_clause", "term": "〜に反する", "pattern": "(?P<obj>[^、。「」（）]{1,12}?)に反(?:する|しない)", "note": "何に反するか（obj）は表記のまま持つ。「これ」「その条規」「その意」のような指示語の先は自動では決めない（不明）"},
+  {"id": "guarantee", "kind": "guarantee", "term": "保障する／侵してはならない／侵されない", "pattern": "(?:これを保障する|保障する|これを侵してはならない|侵されない)", "note": "権利の保障の書き方。保障の性質（自由権・社会権など）は決めない"},
+  {"id": "basic-human-rights", "kind": "concept", "term": "基本的人権", "pattern": "基本的人権"},
+  {"id": "individual-respect", "kind": "concept", "term": "個人として尊重", "pattern": "個人として尊重"},
+  {"id": "pursuit-of-happiness", "kind": "concept", "term": "生命、自由及び幸福追求に対する国民の権利", "pattern": "生命、自由及び幸福追求に対する国民の権利"},
+  {"id": "equality", "kind": "concept", "term": "法の下に平等", "pattern": "法の下に平等"},
+  {"id": "freedom-of-expression", "kind": "concept", "term": "表現の自由", "pattern": "表現の自由"},
+  {"id": "censorship", "kind": "concept", "term": "検閲", "pattern": "検閲"},
+  {"id": "minimum-living", "kind": "concept", "term": "健康で文化的な最低限度の生活", "pattern": "健康で文化的な最低限度の生活"},
+  {"id": "property-right", "kind": "concept", "term": "財産権", "pattern": "財産権"},
+  {"id": "just-compensation", "kind": "concept", "term": "正当な補償", "pattern": "正当な補償"},
+  {"id": "war-renunciation", "kind": "concept", "term": "戦争の放棄・戦力・交戦権", "pattern": "(?:国権の発動たる戦争|武力による威嚇又は武力の行使|戦力|国の交戦権)"},
+  {"id": "supreme-law", "kind": "concept", "term": "最高法規", "pattern": "最高法規"},
+  {"id": "rule-of-statute", "kind": "concept", "term": "法律の定める手続", "pattern": "法律の定める手続", "note": "31 条（適正手続）。手続の内容の適正まで含むかは本文からは決まらない"}
+ ]
+}

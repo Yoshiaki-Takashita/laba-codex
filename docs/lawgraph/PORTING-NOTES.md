@@ -10,6 +10,7 @@
   - 形：`tools/lawgraph/schema/*.schema.json`（JSON Schema 2020-12 の部分集合）
   - 規則：`tools/lawgraph/rules/l1-rules.json`（参照の型・列挙の接続詞・関係の判定・読み替えの型・定義語の型・法令名・委任先の候補・枝番の隣の規則）
   - 正解：`tools/lawgraph/tests/golden.json`（人が読んで決めた正解 37 件と、出力の正準形の sha256 3 つ）
+- 範囲の表：`tools/lawgraph/targets.json`（範囲ごとの法令 ID・snapshot・出力・規則の表の並び・正解。既定は会社法）。日本国憲法（2026-12-08）は `rules/l1-rules.kenpo.json` を基の表に重ねる（重ね方は `lawgraph_lib.load_rules` の説明。基の表は変えない）。憲法の出力は `data/out/kenpo/`（l0・l1・defs に加えて `concepts.json`＝概念の語の出どころ）、正解は `tests/golden.kenpo.json`
 - **移すもの（薄い層）**：`lawgraph_lib.py`（444 行）・`build.py`（369 行）・`check.py`（275 行）・`fetch_egov.py`（143 行。ネットワーク）。標準ライブラリだけ（`re`・`json`・`xml.etree`・`hashlib`・`urllib`）。メタクラス・デコレータ・動的な import・numpy は使っていない。
 - **副作用の境界**：ネットワークは `fetch_egov.py` だけ。ファイルの読み書きは各スクリプトの `main()` と `load()` だけ。それ以外の関数は入力から出力を返す（例外：§3 の `Ctx`）。
 
@@ -29,6 +30,7 @@ ID の文法（正規表現）：
 ```
 法令      jplaw:[0-9A-Z]{15}
 構造      <法令>(/(part|ch|sec|subsec|div)[0-9_]+)*
+前文      <法令>/preamble(/p[0-9]+)?        （憲法。条ではないので split_id は null を返す。build は前文の段落を「条なし」の文脈で読む）
 条項号    <法令>/a[0-9_]+(/p[0-9]+(/i[0-9_]+)?)?
 文の部分  #(proviso|main|pillar|first|second)
 版        <ID>@[0-9]{8}

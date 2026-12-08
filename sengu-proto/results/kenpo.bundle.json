@@ -1,0 +1,70 @@
+{
+ "ソース": "kenpo.py",
+ "ソースの sha256": "1d7fcf4cc68e551ecc0738774a97dfdf62fa3fba3886694053e1408dbea4d0df",
+ "制限": 20.0,
+ "形式": "sengu-proof-bundle/v0",
+ "指図の範囲": [],
+ "法則": [
+  {
+   "判定": "証明",
+   "対象": "af1043325a094ac63aec25b1d68c01d6f8ed58819149f6bf230ebf90ab2fc6de",
+   "根拠": "",
+   "法則": "two_thirds_implies_majority",
+   "秒": 0.11
+  },
+  {
+   "判定": "証明",
+   "対象": "6bb05f2ebfbaad9c18af93478071f2bd6df059f132fbf0cd1235422a0a1845e9",
+   "根拠": "",
+   "法則": "tie_goes_to_chair",
+   "秒": 0.06
+  },
+  {
+   "判定": "証明",
+   "対象": "f3b790f46e32375350c2eb479d5654af271cb2004f4529b7cc406f4a7298c132",
+   "根拠": "",
+   "法則": "clear_majority_ignores_chair",
+   "秒": 0.1
+  },
+  {
+   "判定": "証明",
+   "対象": "6cf41b4d0772e31ffd305ba435eaefc61afb9e58171cf81be0920d4c89c266ea",
+   "根拠": "",
+   "法則": "both_houses_suffice",
+   "秒": 0.14
+  },
+  {
+   "判定": "証明",
+   "対象": "260a915a76ba7571e4049c6d6f425e626f7665ad859d5e53ae0732fc6115a814",
+   "根拠": "",
+   "法則": "lower_house_first",
+   "秒": 0.15
+  },
+  {
+   "判定": "証明",
+   "対象": "e52ab2333366dfe31ad863befc3901ca16dd2eb0fe25a446be5f4b93c0b11b7c",
+   "根拠": "",
+   "法則": "override_needs_two_thirds",
+   "秒": 0.17
+  },
+  {
+   "判定": "証明",
+   "対象": "76712f49d5d65ef3ca73402a190d9cfa6906f17e9183e968287cf806f45d6053",
+   "根拠": "",
+   "法則": "amendment_needs_each_house",
+   "秒": 0.11
+  },
+  {
+   "判定": "証明",
+   "対象": "1a88b88f7a3ba9d0662c2519eff8d1dfae991090ac0ffaab8e2718724bd67ba8",
+   "根拠": "",
+   "法則": "amendment_monotone_in_votes",
+   "秒": 0.14
+  }
+ ],
+ "道具": {
+  "python": "3.13.18",
+  "z3": "5.5.0",
+  "証明器": "2f2ac4a1ff66d84a8c9bbdfc32160372d9e4bf755aeda11d57e98a694b863fd4"
+ }
+}

@@ -1,0 +1,1420 @@
+{
+ "edges": [
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a10/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a10/p1:s1:10",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 10,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a100/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a100/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a100/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a100/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 45,
+   "from": "jplaw:321CONSTITUTION/a100/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a100/p2:s1:41",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 41,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 64,
+   "from": "jplaw:321CONSTITUTION/a100/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a100/p2:s1:62",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 62,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a100/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a101/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a101/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a102/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a102/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 18,
+   "from": "jplaw:321CONSTITUTION/a102/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a102/p1:s2:6",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 2,
+   "start": 6,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a103/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a103/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 57,
+   "from": "jplaw:321CONSTITUTION/a103/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a103/p1:s1:53",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 53,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 90,
+   "from": "jplaw:321CONSTITUTION/a103/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a103/p1:s1:86",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 86,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 7,
+   "from": "jplaw:321CONSTITUTION/a103/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a103/p1:s2:3",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 2,
+   "start": 3,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a11/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a11/p1:s2:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 2,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a12/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a12/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 38,
+   "from": "jplaw:321CONSTITUTION/a17/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a17/p1:s1:26",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 26,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "皇室典範",
+   "confidence": "certain",
+   "delegate_to": [
+    "jplaw:322AC0000000003"
+   ],
+   "end": 35,
+   "from": "jplaw:321CONSTITUTION/a2/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a2/p1:s1:21",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先の法令が名前で書かれている（rules の named_delegation）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 21,
+   "status": "resolved",
+   "surface": "皇室典範の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a26/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a26/p1:s1:7",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 7,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a26/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a26/p2:s1:7",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 7,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 35,
+   "from": "jplaw:321CONSTITUTION/a27/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a27/p2:s1:26",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 26,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 31,
+   "from": "jplaw:321CONSTITUTION/a29/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a29/p2:s1:22",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 22,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 16,
+   "from": "jplaw:321CONSTITUTION/a30/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a30/p1:s1:4",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 4,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 10,
+   "from": "jplaw:321CONSTITUTION/a31/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a31/p1:s1:4",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 4,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 48,
+   "from": "jplaw:321CONSTITUTION/a35/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a35/p1:s1:43",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "absolute",
+   "method": "条番号",
+   "relation": "exception",
+   "sentence": 1,
+   "start": 43,
+   "status": "resolved",
+   "surface": "第三十三条",
+   "targets": [
+    "jplaw:321CONSTITUTION/a33"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 8,
+   "from": "jplaw:321CONSTITUTION/a4/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a4/p1:s1:4",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 4,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 16,
+   "from": "jplaw:321CONSTITUTION/a4/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a4/p2:s1:4",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 4,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 40,
+   "from": "jplaw:321CONSTITUTION/a40/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a40/p1:s1:28",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 28,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 20,
+   "from": "jplaw:321CONSTITUTION/a43/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a43/p2:s1:11",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 11,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 27,
+   "from": "jplaw:321CONSTITUTION/a44/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a44/p1:s1:18",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 18,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 38,
+   "from": "jplaw:321CONSTITUTION/a47/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a47/p1:s1:29",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 29,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 20,
+   "from": "jplaw:321CONSTITUTION/a49/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a49/p1:s1:8",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 8,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "皇室典範",
+   "confidence": "certain",
+   "delegate_to": [
+    "jplaw:322AC0000000003"
+   ],
+   "end": 14,
+   "from": "jplaw:321CONSTITUTION/a5/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a5/p1:s1:0",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先の法令が名前で書かれている（rules の named_delegation）",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "皇室典範の定めるところにより",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:321CONSTITUTION/a5/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a5/p1:s2:7",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "junyo",
+   "sentence": 2,
+   "start": 7,
+   "status": "resolved",
+   "surface": "前条第一項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a4/p1"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 14,
+   "from": "jplaw:321CONSTITUTION/a50/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a50/p1:s1:8",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 8,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a54/p3",
+   "id": "ref:jplaw:321CONSTITUTION/a54/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項但書",
+   "targets": [
+    "jplaw:321CONSTITUTION/a54/p2#proviso"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 12,
+   "from": "jplaw:321CONSTITUTION/a56/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a56/p2:s1:8",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 9,
+   "from": "jplaw:321CONSTITUTION/a59/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a59/p1:s1:5",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 5,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:321CONSTITUTION/a59/p3",
+   "id": "ref:jplaw:321CONSTITUTION/a59/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a59/p2"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a59/p3",
+   "id": "ref:jplaw:321CONSTITUTION/a59/p3:s1:7",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 7,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 40,
+   "from": "jplaw:321CONSTITUTION/a60/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a60/p2:s1:28",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 28,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 25,
+   "from": "jplaw:321CONSTITUTION/a61/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a61/p1:s1:20",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前条＝条の並びで隣",
+   "relation": "junyo",
+   "sentence": 1,
+   "start": 20,
+   "status": "resolved",
+   "surface": "前条第二項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a60/p2"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a64/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a64/p2:s1:10",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 10,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 16,
+   "from": "jplaw:321CONSTITUTION/a66/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a66/p1:s1:4",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 4,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 37,
+   "from": "jplaw:321CONSTITUTION/a67/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a67/p2:s1:25",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 25,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 12,
+   "from": "jplaw:321CONSTITUTION/a7/p1/i5",
+   "id": "ref:jplaw:321CONSTITUTION/a7/p1/i5:s1:6",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 6,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 11,
+   "from": "jplaw:321CONSTITUTION/a7/p1/i8",
+   "id": "ref:jplaw:321CONSTITUTION/a7/p1/i8:s1:5",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 5,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 25,
+   "from": "jplaw:321CONSTITUTION/a7/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a7/p1:s1:23",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 23,
+   "status": "resolved",
+   "surface": "左の",
+   "targets": [
+    "jplaw:321CONSTITUTION/a7/p1/i1",
+    "jplaw:321CONSTITUTION/a7/p1/i2",
+    "jplaw:321CONSTITUTION/a7/p1/i3",
+    "jplaw:321CONSTITUTION/a7/p1/i4",
+    "jplaw:321CONSTITUTION/a7/p1/i5",
+    "jplaw:321CONSTITUTION/a7/p1/i6",
+    "jplaw:321CONSTITUTION/a7/p1/i7",
+    "jplaw:321CONSTITUTION/a7/p1/i8",
+    "jplaw:321CONSTITUTION/a7/p1/i9",
+    "jplaw:321CONSTITUTION/a7/p1/i10"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 3,
+   "from": "jplaw:321CONSTITUTION/a71/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a71/p1:s1:0",
+   "in_snapshot": [
+    true,
+    true
+   ],
+   "kind": "relative",
+   "method": "前二条＝範囲に展開",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前二条",
+   "targets": [
+    "jplaw:321CONSTITUTION/a69",
+    "jplaw:321CONSTITUTION/a70"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 6,
+   "from": "jplaw:321CONSTITUTION/a73/p1/i4",
+   "id": "ref:jplaw:321CONSTITUTION/a73/p1/i4:s1:0",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 0,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a73/p1/i6",
+   "id": "ref:jplaw:321CONSTITUTION/a73/p1/i6:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 17,
+   "from": "jplaw:321CONSTITUTION/a73/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a73/p1:s1:15",
+   "in_snapshot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "kind": "self-items",
+   "method": "いまの項の各号",
+   "relation": "self-items",
+   "sentence": 1,
+   "start": 15,
+   "status": "resolved",
+   "surface": "左の",
+   "targets": [
+    "jplaw:321CONSTITUTION/a73/p1/i1",
+    "jplaw:321CONSTITUTION/a73/p1/i2",
+    "jplaw:321CONSTITUTION/a73/p1/i3",
+    "jplaw:321CONSTITUTION/a73/p1/i4",
+    "jplaw:321CONSTITUTION/a73/p1/i5",
+    "jplaw:321CONSTITUTION/a73/p1/i6",
+    "jplaw:321CONSTITUTION/a73/p1/i7"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 27,
+   "from": "jplaw:321CONSTITUTION/a76/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a76/p1:s1:15",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 15,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 31,
+   "from": "jplaw:321CONSTITUTION/a76/p3",
+   "id": "ref:jplaw:321CONSTITUTION/a76/p3:s1:27",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 27,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 23,
+   "from": "jplaw:321CONSTITUTION/a79/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a79/p1:s1:17",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 17,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:321CONSTITUTION/a79/p3",
+   "id": "ref:jplaw:321CONSTITUTION/a79/p3:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a79/p2"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 19,
+   "from": "jplaw:321CONSTITUTION/a79/p4",
+   "id": "ref:jplaw:321CONSTITUTION/a79/p4:s1:10",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 10,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 17,
+   "from": "jplaw:321CONSTITUTION/a79/p5",
+   "id": "ref:jplaw:321CONSTITUTION/a79/p5:s1:11",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 11,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 9,
+   "from": "jplaw:321CONSTITUTION/a80/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a80/p1:s3:3",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 3,
+   "start": 3,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 22,
+   "from": "jplaw:321CONSTITUTION/a82/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a82/p2:s2:18",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 2,
+   "start": 18,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 35,
+   "from": "jplaw:321CONSTITUTION/a84/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a84/p1:s1:29",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 29,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 2,
+   "from": "jplaw:321CONSTITUTION/a9/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a9/p2:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a9/p1"
+   ]
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 23,
+   "from": "jplaw:321CONSTITUTION/a90/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a90/p2:s1:14",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 14,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 42,
+   "from": "jplaw:321CONSTITUTION/a92/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a92/p1:s1:33",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 33,
+   "status": "candidates",
+   "surface": "法律でこれを定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 21,
+   "from": "jplaw:321CONSTITUTION/a93/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a93/p1:s1:9",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 9,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 24,
+   "from": "jplaw:321CONSTITUTION/a93/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a93/p2:s1:18",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 18,
+   "status": "candidates",
+   "surface": "法律の定める",
+   "targets": []
+  },
+  {
+   "authority": "法律",
+   "confidence": "heuristic",
+   "delegate_to": [],
+   "end": 33,
+   "from": "jplaw:321CONSTITUTION/a95/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a95/p1:s1:21",
+   "in_snapshot": [],
+   "kind": "delegation",
+   "method": "委任先は下位法令の逆引き（build）で決める",
+   "relation": "delegation",
+   "sentence": 1,
+   "start": 21,
+   "status": "candidates",
+   "surface": "法律の定めるところにより",
+   "targets": []
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a96/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a96/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 34,
+   "from": "jplaw:321CONSTITUTION/a96/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a96/p2:s1:30",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 30,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 10,
+   "from": "jplaw:321CONSTITUTION/a96/p2",
+   "id": "ref:jplaw:321CONSTITUTION/a96/p2:s1:8",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "relative",
+   "method": "前項＝項の並びで隣",
+   "relation": "mention",
+   "sentence": 1,
+   "start": 8,
+   "status": "resolved",
+   "surface": "前項",
+   "targets": [
+    "jplaw:321CONSTITUTION/a96/p1"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a97/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a97/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 4,
+   "from": "jplaw:321CONSTITUTION/a98/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a98/p1:s1:0",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 0,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 34,
+   "from": "jplaw:321CONSTITUTION/a99/p1",
+   "id": "ref:jplaw:321CONSTITUTION/a99/p1:s1:30",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 30,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 143,
+   "from": "jplaw:321CONSTITUTION/preamble/p1",
+   "id": "ref:jplaw:321CONSTITUTION/preamble/p1:s1:139",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 139,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  },
+  {
+   "confidence": "certain",
+   "end": 240,
+   "from": "jplaw:321CONSTITUTION/preamble/p1",
+   "id": "ref:jplaw:321CONSTITUTION/preamble/p1:s1:236",
+   "in_snapshot": [
+    true
+   ],
+   "kind": "scope",
+   "method": "いまの位置を含む構造（build で ID に直す）",
+   "relation": "scope",
+   "scope": "憲法",
+   "sentence": 1,
+   "start": 236,
+   "status": "resolved",
+   "surface": "この憲法",
+   "targets": [
+    "jplaw:321CONSTITUTION"
+   ]
+  }
+ ],
+ "expansions": [
+  {
+   "edge": "ref:jplaw:321CONSTITUTION/a5/p1:s2:7",
+   "id": "expand:ref:jplaw:321CONSTITUTION/a5/p1:s2:7->jplaw:321CONSTITUTION/a4/p1",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "junyo",
+   "status": "expanded",
+   "target": "jplaw:321CONSTITUTION/a4/p1",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:321CONSTITUTION/a4/p1",
+     "substitutions": [],
+     "text_as_read": "天皇は、この憲法の定める国事に関する行為のみを行ひ、国政に関する権能を有しない。"
+    }
+   ]
+  },
+  {
+   "edge": "ref:jplaw:321CONSTITUTION/a61/p1:s1:20",
+   "id": "expand:ref:jplaw:321CONSTITUTION/a61/p1:s1:20->jplaw:321CONSTITUTION/a60/p2",
+   "implicit_readings": "不明（条文に書かれていない「当然の読み替え」は自動では作らない。L5 で人が確かめて足す）",
+   "relation": "junyo",
+   "status": "expanded",
+   "target": "jplaw:321CONSTITUTION/a60/p2",
+   "unapplied_yomikae": [],
+   "views": [
+    {
+     "node": "jplaw:321CONSTITUTION/a60/p2",
+     "substitutions": [],
+     "text_as_read": "予算について、参議院で衆議院と異なつた議決をした場合に、法律の定めるところにより、両議院の協議会を開いても意見が一致しないとき、又は参議院が、衆議院の可決した予算を受け取つた後、国会休会中の期間を除いて三十日以内に、議決しないときは、衆議院の議決を国会の議決とする。"
+    }
+   ]
+  }
+ ],
+ "reverse_delegation_index": [],
+ "revision": {
+  "amendment_law_id": "",
+  "amendment_law_num": "",
+  "enforced": "1947-05-03",
+  "revision_id": "321CONSTITUTION_19470503_000000000000000"
+ },
+ "schema": "lawgraph/l1@0.1",
+ "yomikae": []
+}

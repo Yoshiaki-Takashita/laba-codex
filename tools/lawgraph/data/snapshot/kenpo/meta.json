@@ -1,0 +1,22 @@
+{
+ "laws": {
+  "321CONSTITUTION": {
+   "amendment_enforcement_date": "1947-05-03",
+   "amendment_law_id": "",
+   "amendment_law_num": "",
+   "amendment_law_title": "",
+   "current_revision_status": "CurrentEnforced",
+   "law_id": "321CONSTITUTION",
+   "law_num": "昭和二十一年憲法",
+   "revision_id": "321CONSTITUTION_19470503_000000000000000",
+   "title": "日本国憲法"
+  }
+ },
+ "license": "公共データ利用規約（PDL1.0）。法令の本文は著作権法13条により権利の目的とならない",
+ "notes": [
+  "e-Gov の XML には上諭（公布文）が無いので L0 にも無い",
+  "条に見出し（ArticleCaption）は無い（e-Gov の XML のとおり）"
+ ],
+ "ordinances": {},
+ "source": "e-Gov 法令 API v2（https://laws.e-gov.go.jp/api/2/）"
+}

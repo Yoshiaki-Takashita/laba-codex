@@ -91,10 +91,37 @@ def art_key(a: str) -> tuple:
 # 法令名＋（法令番号）は呼び出し側から辞書で渡す（例 {'民法': '129AC0000000089'}）
 
 
-def load_rules(path: str) -> dict:
-    """規則の表（rules/l1-rules.json）を読む。"""
+def load_rules(path: str, overlays: 'tuple | list' = ()) -> dict:
+    """規則の表（rules/l1-rules.json）を読む。overlays（法令ごとの追加の表。例 rules/l1-rules.kenpo.json）があれば重ねる。
+    重ね方（基の表のファイルは変えない。追加の表にある欄だけ効く）：
+      fragments・part_words・scope_words・law_names・delegation_authorities・named_delegation → 辞書を足す（同じ鍵は上書き）
+      ref_patterns_replace → 同じ id の型を置き換える（無い id は末尾に足す）
+      relation_rules_prepend → relation_rules の先頭に足す（基の規則より先に当てる）
+      それ以外の欄（concept_terms など）→ そのまま足す"""
     with open(path, encoding='utf-8') as f:
-        return json.load(f)
+        rules = json.load(f)
+    for op in overlays:
+        with open(op, encoding='utf-8') as f:
+            ov = json.load(f)
+        for k, v in ov.items():
+            if k in ('schema', 'note'):
+                continue
+            if k in ('fragments', 'part_words', 'scope_words', 'law_names', 'delegation_authorities', 'named_delegation'):
+                rules[k] = dict(rules.get(k, {}), **v)
+            elif k == 'ref_patterns_replace':
+                pats = list(rules['ref_patterns'])
+                for p in v:
+                    ids = [x['id'] for x in pats]
+                    if p['id'] in ids:
+                        pats[ids.index(p['id'])] = p
+                    else:
+                        pats.append(p)
+                rules['ref_patterns'] = pats
+            elif k == 'relation_rules_prepend':
+                rules['relation_rules'] = list(v) + list(rules['relation_rules'])
+            else:
+                rules[k] = v
+    return rules
 
 
 def compile_patterns(rules: dict, law_names: list) -> list:

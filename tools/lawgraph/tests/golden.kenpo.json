@@ -1,0 +1,35 @@
+{
+ "schema": "lawgraph/golden@0.1",
+ "note": "日本国憲法の正解。試作の担当が e-Gov の本文（321CONSTITUTION_19470503_000000000000000）を読んで決めた（2026-12-08）。C は jplaw:321CONSTITUTION の略。",
+ "canonical_sha256": {
+  "note": "正準形の sha256（tests/golden.json と同じ決め方）。出力を変えたら、確かめてから直す",
+  "l0.json": "7706953b304f829585156323edf64f453a2d0df4caa480377eabb97b6964a9d5",
+  "l1.json": "15da79bfc08699f46848e2e8b8fdb38eb118986279cdcab24a3a4bd4644d94ff",
+  "defs.json": "eb4ddbd8b92352abc5cb9dd8062120ebe01bbcca919ed00ec9b87b40dc5581c1",
+  "concepts.json": "7957ba5b742ab179f503f4ff56b30ea16857042b42ddf94b5fb4e766d1a253f8"
+ },
+ "abbrev": {"C": "jplaw:321CONSTITUTION"},
+ "edges": [
+  {"from": "C/a5/p1", "surface": "前条第一項", "targets": ["C/a4/p1"], "relation": "junyo", "note": "「この場合には、前条第一項の規定を準用する」"},
+  {"from": "C/a61/p1", "surface": "前条第二項", "targets": ["C/a60/p2"], "relation": "junyo"},
+  {"from": "C/a9/p2", "surface": "前項", "targets": ["C/a9/p1"], "relation": "mention", "note": "「前項の目的を達するため」"},
+  {"from": "C/a35/p1", "surface": "第三十三条", "targets": ["C/a33"], "relation": "exception", "note": "「第三十三条の場合を除いては」"},
+  {"from": "C/a54/p3", "surface": "前項但書", "targets": ["C/a54/p2#proviso"], "note": "旧い書き方の「但書」＝ただし書"},
+  {"from": "C/a59/p3", "surface": "前項", "targets": ["C/a59/p2"]},
+  {"from": "C/a71/p1", "surface": "前二条", "targets": ["C/a69", "C/a70"]},
+  {"from": "C/a7/p1", "surface": "左の", "targets": ["C/a7/p1/i1", "C/a7/p1/i2", "C/a7/p1/i3", "C/a7/p1/i4", "C/a7/p1/i5", "C/a7/p1/i6", "C/a7/p1/i7", "C/a7/p1/i8", "C/a7/p1/i9", "C/a7/p1/i10"], "relation": "self-items", "note": "縦書きの「左の」＝次の各号"},
+  {"from": "C/a73/p1", "surface": "左の", "targets": ["C/a73/p1/i1", "C/a73/p1/i2", "C/a73/p1/i3", "C/a73/p1/i4", "C/a73/p1/i5", "C/a73/p1/i6", "C/a73/p1/i7"], "relation": "self-items"},
+  {"from": "C/a96/p2", "surface": "前項", "targets": ["C/a96/p1"]},
+  {"from": "C/a100/p2", "surface": "前項", "targets": ["C/a100/p1"]},
+  {"from": "C/a98/p1", "surface": "この憲法", "targets": ["C"], "relation": "scope"},
+  {"from": "C/preamble/p1", "surface": "この憲法", "targets": ["C"], "relation": "scope", "note": "前文の中の参照"}
+ ],
+ "delegations": [
+  {"from": "C/a2/p1", "delegate_to": ["jplaw:322AC0000000003"], "note": "「国会の議決した皇室典範の定めるところにより」"},
+  {"from": "C/a5/p1", "delegate_to": ["jplaw:322AC0000000003"]}
+ ],
+ "expansions": [
+  {"target": "C/a4/p1", "via": "C/a5/p1", "node": "C/a4/p1", "contains": "国事に関する行為のみを行ひ", "not_contains": "摂政", "note": "条文に書かれていない「当然の読み替え」（天皇→摂政）は自動では作らない＝読み替え後の文に「摂政」が無いのが正解"}
+ ],
+ "defs": []
+}

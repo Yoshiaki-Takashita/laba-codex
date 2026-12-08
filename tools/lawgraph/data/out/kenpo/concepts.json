@@ -1,0 +1,595 @@
+{
+ "law": "jplaw:321CONSTITUTION",
+ "occurrences": [
+  {
+   "concept": "public-welfare",
+   "end": 31,
+   "id": "concept:public-welfare:jplaw:321CONSTITUTION/a12/p1:s2:26",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a12/p1",
+   "sentence": 2,
+   "start": 26,
+   "surface": "公共の福祉"
+  },
+  {
+   "concept": "public-welfare",
+   "end": 31,
+   "id": "concept:public-welfare:jplaw:321CONSTITUTION/a13/p1:s2:26",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a13/p1",
+   "sentence": 2,
+   "start": 26,
+   "surface": "公共の福祉"
+  },
+  {
+   "concept": "public-welfare",
+   "end": 9,
+   "id": "concept:public-welfare:jplaw:321CONSTITUTION/a22/p1:s1:4",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a22/p1",
+   "sentence": 1,
+   "start": 4,
+   "surface": "公共の福祉"
+  },
+  {
+   "concept": "public-welfare",
+   "end": 13,
+   "id": "concept:public-welfare:jplaw:321CONSTITUTION/a29/p2:s1:8",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a29/p2",
+   "sentence": 1,
+   "start": 8,
+   "surface": "公共の福祉"
+  },
+  {
+   "concept": "public-welfare-limit",
+   "end": 35,
+   "id": "concept:public-welfare-limit:jplaw:321CONSTITUTION/a12/p1:s2:26",
+   "kind": "limitation_clause",
+   "node": "jplaw:321CONSTITUTION/a12/p1",
+   "sentence": 2,
+   "start": 26,
+   "surface": "公共の福祉のために"
+  },
+  {
+   "concept": "public-welfare-limit",
+   "end": 38,
+   "id": "concept:public-welfare-limit:jplaw:321CONSTITUTION/a13/p1:s2:26",
+   "kind": "limitation_clause",
+   "node": "jplaw:321CONSTITUTION/a13/p1",
+   "sentence": 2,
+   "start": 26,
+   "surface": "公共の福祉に反しない限り"
+  },
+  {
+   "concept": "public-welfare-limit",
+   "end": 16,
+   "id": "concept:public-welfare-limit:jplaw:321CONSTITUTION/a22/p1:s1:4",
+   "kind": "limitation_clause",
+   "node": "jplaw:321CONSTITUTION/a22/p1",
+   "sentence": 1,
+   "start": 4,
+   "surface": "公共の福祉に反しない限り"
+  },
+  {
+   "concept": "public-welfare-limit",
+   "end": 21,
+   "id": "concept:public-welfare-limit:jplaw:321CONSTITUTION/a29/p2:s1:8",
+   "kind": "limitation_clause",
+   "node": "jplaw:321CONSTITUTION/a29/p2",
+   "sentence": 1,
+   "start": 8,
+   "surface": "公共の福祉に適合するやうに"
+  },
+  {
+   "concept": "conflict",
+   "end": 36,
+   "id": "concept:conflict:jplaw:321CONSTITUTION/a13/p1:s2:26",
+   "kind": "conflict_clause",
+   "node": "jplaw:321CONSTITUTION/a13/p1",
+   "object_resolution": "surface_only（表記のまま。概念との対応は L3 で人が確かめる）",
+   "object_surface": "公共の福祉",
+   "sentence": 2,
+   "start": 26,
+   "surface": "公共の福祉に反しない"
+  },
+  {
+   "concept": "conflict",
+   "end": 25,
+   "id": "concept:conflict:jplaw:321CONSTITUTION/a18/p1:s2:18",
+   "kind": "conflict_clause",
+   "node": "jplaw:321CONSTITUTION/a18/p1",
+   "object_resolution": "unresolved（指示語の先は自動では決めない）",
+   "object_surface": "その意",
+   "sentence": 2,
+   "start": 18,
+   "surface": "その意に反する"
+  },
+  {
+   "concept": "conflict",
+   "end": 14,
+   "id": "concept:conflict:jplaw:321CONSTITUTION/a22/p1:s1:4",
+   "kind": "conflict_clause",
+   "node": "jplaw:321CONSTITUTION/a22/p1",
+   "object_resolution": "surface_only（表記のまま。概念との対応は L3 で人が確かめる）",
+   "object_surface": "公共の福祉",
+   "sentence": 1,
+   "start": 4,
+   "surface": "公共の福祉に反しない"
+  },
+  {
+   "concept": "conflict",
+   "end": 25,
+   "id": "concept:conflict:jplaw:321CONSTITUTION/a98/p1:s1:17",
+   "kind": "conflict_clause",
+   "node": "jplaw:321CONSTITUTION/a98/p1",
+   "object_resolution": "unresolved（指示語の先は自動では決めない）",
+   "object_surface": "その条規",
+   "sentence": 1,
+   "start": 17,
+   "surface": "その条規に反する"
+  },
+  {
+   "concept": "conflict",
+   "end": 267,
+   "id": "concept:conflict:jplaw:321CONSTITUTION/preamble/p1:s1:261",
+   "kind": "conflict_clause",
+   "node": "jplaw:321CONSTITUTION/preamble/p1",
+   "object_resolution": "unresolved（指示語の先は自動では決めない）",
+   "object_surface": "これ",
+   "sentence": 1,
+   "start": 261,
+   "surface": "これに反する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 12,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a11/p1:s2:8",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a11/p1",
+   "sentence": 2,
+   "start": 8,
+   "surface": "保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 12,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a12/p1:s1:8",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a12/p1",
+   "sentence": 1,
+   "start": 8,
+   "surface": "保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 27,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a15/p3:s1:23",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a15/p3",
+   "sentence": 1,
+   "start": 23,
+   "surface": "保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 27,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a15/p4:s1:16",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a15/p4",
+   "sentence": 1,
+   "start": 16,
+   "surface": "これを侵してはならない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 22,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a19/p1:s1:11",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a19/p1",
+   "sentence": 1,
+   "start": 11,
+   "surface": "これを侵してはならない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 21,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a20/p1:s1:14",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a20/p1",
+   "sentence": 1,
+   "start": 14,
+   "surface": "これを保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 32,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a21/p1:s1:25",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a21/p1",
+   "sentence": 1,
+   "start": 25,
+   "surface": "これを保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 18,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a21/p2:s2:7",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a21/p2",
+   "sentence": 2,
+   "start": 7,
+   "surface": "これを侵してはならない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 28,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a22/p2:s1:23",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a22/p2",
+   "sentence": 1,
+   "start": 23,
+   "surface": "侵されない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 14,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a23/p1:s1:7",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a23/p1",
+   "sentence": 1,
+   "start": 7,
+   "surface": "これを保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 38,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a28/p1:s1:31",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a28/p1",
+   "sentence": 1,
+   "start": 31,
+   "surface": "これを保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 16,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a29/p1:s1:5",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a29/p1",
+   "sentence": 1,
+   "start": 5,
+   "surface": "これを侵してはならない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 104,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a35/p1:s1:99",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a35/p1",
+   "sentence": 1,
+   "start": 99,
+   "surface": "侵されない"
+  },
+  {
+   "concept": "guarantee",
+   "end": 30,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a82/p2:s2:26",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a82/p2",
+   "sentence": 2,
+   "start": 26,
+   "surface": "保障する"
+  },
+  {
+   "concept": "guarantee",
+   "end": 14,
+   "id": "concept:guarantee:jplaw:321CONSTITUTION/a97/p1:s1:10",
+   "kind": "guarantee",
+   "node": "jplaw:321CONSTITUTION/a97/p1",
+   "sentence": 1,
+   "start": 10,
+   "surface": "保障する"
+  },
+  {
+   "concept": "basic-human-rights",
+   "end": 13,
+   "id": "concept:basic-human-rights:jplaw:321CONSTITUTION/a11/p1:s1:8",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a11/p1",
+   "sentence": 1,
+   "start": 8,
+   "surface": "基本的人権"
+  },
+  {
+   "concept": "basic-human-rights",
+   "end": 17,
+   "id": "concept:basic-human-rights:jplaw:321CONSTITUTION/a11/p1:s2:12",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a11/p1",
+   "sentence": 2,
+   "start": 12,
+   "surface": "基本的人権"
+  },
+  {
+   "concept": "basic-human-rights",
+   "end": 19,
+   "id": "concept:basic-human-rights:jplaw:321CONSTITUTION/a97/p1:s1:14",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a97/p1",
+   "sentence": 1,
+   "start": 14,
+   "surface": "基本的人権"
+  },
+  {
+   "concept": "individual-respect",
+   "end": 14,
+   "id": "concept:individual-respect:jplaw:321CONSTITUTION/a13/p1:s1:7",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a13/p1",
+   "sentence": 1,
+   "start": 7,
+   "surface": "個人として尊重"
+  },
+  {
+   "concept": "pursuit-of-happiness",
+   "end": 20,
+   "id": "concept:pursuit-of-happiness:jplaw:321CONSTITUTION/a13/p1:s2:0",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a13/p1",
+   "sentence": 2,
+   "start": 0,
+   "surface": "生命、自由及び幸福追求に対する国民の権利"
+  },
+  {
+   "concept": "equality",
+   "end": 13,
+   "id": "concept:equality:jplaw:321CONSTITUTION/a14/p1:s1:7",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a14/p1",
+   "sentence": 1,
+   "start": 7,
+   "surface": "法の下に平等"
+  },
+  {
+   "concept": "freedom-of-expression",
+   "end": 23,
+   "id": "concept:freedom-of-expression:jplaw:321CONSTITUTION/a21/p1:s1:18",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a21/p1",
+   "sentence": 1,
+   "start": 18,
+   "surface": "表現の自由"
+  },
+  {
+   "concept": "censorship",
+   "end": 2,
+   "id": "concept:censorship:jplaw:321CONSTITUTION/a21/p2:s1:0",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a21/p2",
+   "sentence": 1,
+   "start": 0,
+   "surface": "検閲"
+  },
+  {
+   "concept": "minimum-living",
+   "end": 21,
+   "id": "concept:minimum-living:jplaw:321CONSTITUTION/a25/p1:s1:7",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a25/p1",
+   "sentence": 1,
+   "start": 7,
+   "surface": "健康で文化的な最低限度の生活"
+  },
+  {
+   "concept": "property-right",
+   "end": 10,
+   "id": "concept:property-right:jplaw:321CONSTITUTION/a24/p2:s1:7",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a24/p2",
+   "sentence": 1,
+   "start": 7,
+   "surface": "財産権"
+  },
+  {
+   "concept": "property-right",
+   "end": 3,
+   "id": "concept:property-right:jplaw:321CONSTITUTION/a29/p1:s1:0",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a29/p1",
+   "sentence": 1,
+   "start": 0,
+   "surface": "財産権"
+  },
+  {
+   "concept": "property-right",
+   "end": 3,
+   "id": "concept:property-right:jplaw:321CONSTITUTION/a29/p2:s1:0",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a29/p2",
+   "sentence": 1,
+   "start": 0,
+   "surface": "財産権"
+  },
+  {
+   "concept": "just-compensation",
+   "end": 11,
+   "id": "concept:just-compensation:jplaw:321CONSTITUTION/a29/p3:s1:6",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a29/p3",
+   "sentence": 1,
+   "start": 6,
+   "surface": "正当な補償"
+  },
+  {
+   "concept": "war-renunciation",
+   "end": 38,
+   "id": "concept:war-renunciation:jplaw:321CONSTITUTION/a9/p1:s1:29",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a9/p1",
+   "sentence": 1,
+   "start": 29,
+   "surface": "国権の発動たる戦争"
+  },
+  {
+   "concept": "war-renunciation",
+   "end": 54,
+   "id": "concept:war-renunciation:jplaw:321CONSTITUTION/a9/p1:s1:40",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a9/p1",
+   "sentence": 1,
+   "start": 40,
+   "surface": "武力による威嚇又は武力の行使"
+  },
+  {
+   "concept": "war-renunciation",
+   "end": 22,
+   "id": "concept:war-renunciation:jplaw:321CONSTITUTION/a9/p2:s1:20",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a9/p2",
+   "sentence": 1,
+   "start": 20,
+   "surface": "戦力"
+  },
+  {
+   "concept": "war-renunciation",
+   "end": 5,
+   "id": "concept:war-renunciation:jplaw:321CONSTITUTION/a9/p2:s2:0",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a9/p2",
+   "sentence": 2,
+   "start": 0,
+   "surface": "国の交戦権"
+  },
+  {
+   "concept": "supreme-law",
+   "end": 12,
+   "id": "concept:supreme-law:jplaw:321CONSTITUTION/a98/p1:s1:8",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a98/p1",
+   "sentence": 1,
+   "start": 8,
+   "surface": "最高法規"
+  },
+  {
+   "concept": "rule-of-statute",
+   "end": 12,
+   "id": "concept:rule-of-statute:jplaw:321CONSTITUTION/a31/p1:s1:4",
+   "kind": "concept",
+   "node": "jplaw:321CONSTITUTION/a31/p1",
+   "sentence": 1,
+   "start": 4,
+   "surface": "法律の定める手続"
+  }
+ ],
+ "revision": {
+  "amendment_law_id": "",
+  "amendment_law_num": "",
+  "enforced": "1947-05-03",
+  "revision_id": "321CONSTITUTION_19470503_000000000000000"
+ },
+ "schema": "lawgraph/concepts@0.1",
+ "terms": [
+  {
+   "id": "public-welfare",
+   "kind": "concept",
+   "note": "人権の制約の根拠として 12・13・22・29 条に出る語。意味（内在的制約か外在的制約か等）は本文からは決まらない＝L3/L4 で出典つきで足す",
+   "pattern": "公共の福祉",
+   "term": "公共の福祉"
+  },
+  {
+   "id": "public-welfare-limit",
+   "kind": "limitation_clause",
+   "note": "制約の書き方の型（13・22 条は「反しない限り」、29 条 2 項は「適合するやうに」、12 条は「のために…利用する責任」）",
+   "pattern": "公共の福祉(?:に反しない限り|に適合するやうに|のために)",
+   "term": "公共の福祉に反しない限り／適合するやうに／のために"
+  },
+  {
+   "id": "conflict",
+   "kind": "conflict_clause",
+   "note": "何に反するか（obj）は表記のまま持つ。「これ」「その条規」「その意」のような指示語の先は自動では決めない（不明）",
+   "pattern": "(?P<obj>[^、。「」（）]{1,12}?)に反(?:する|しない)",
+   "term": "〜に反する"
+  },
+  {
+   "id": "guarantee",
+   "kind": "guarantee",
+   "note": "権利の保障の書き方。保障の性質（自由権・社会権など）は決めない",
+   "pattern": "(?:これを保障する|保障する|これを侵してはならない|侵されない)",
+   "term": "保障する／侵してはならない／侵されない"
+  },
+  {
+   "id": "basic-human-rights",
+   "kind": "concept",
+   "pattern": "基本的人権",
+   "term": "基本的人権"
+  },
+  {
+   "id": "individual-respect",
+   "kind": "concept",
+   "pattern": "個人として尊重",
+   "term": "個人として尊重"
+  },
+  {
+   "id": "pursuit-of-happiness",
+   "kind": "concept",
+   "pattern": "生命、自由及び幸福追求に対する国民の権利",
+   "term": "生命、自由及び幸福追求に対する国民の権利"
+  },
+  {
+   "id": "equality",
+   "kind": "concept",
+   "pattern": "法の下に平等",
+   "term": "法の下に平等"
+  },
+  {
+   "id": "freedom-of-expression",
+   "kind": "concept",
+   "pattern": "表現の自由",
+   "term": "表現の自由"
+  },
+  {
+   "id": "censorship",
+   "kind": "concept",
+   "pattern": "検閲",
+   "term": "検閲"
+  },
+  {
+   "id": "minimum-living",
+   "kind": "concept",
+   "pattern": "健康で文化的な最低限度の生活",
+   "term": "健康で文化的な最低限度の生活"
+  },
+  {
+   "id": "property-right",
+   "kind": "concept",
+   "pattern": "財産権",
+   "term": "財産権"
+  },
+  {
+   "id": "just-compensation",
+   "kind": "concept",
+   "pattern": "正当な補償",
+   "term": "正当な補償"
+  },
+  {
+   "id": "war-renunciation",
+   "kind": "concept",
+   "pattern": "(?:国権の発動たる戦争|武力による威嚇又は武力の行使|戦力|国の交戦権)",
+   "term": "戦争の放棄・戦力・交戦権"
+  },
+  {
+   "id": "supreme-law",
+   "kind": "concept",
+   "pattern": "最高法規",
+   "term": "最高法規"
+  },
+  {
+   "id": "rule-of-statute",
+   "kind": "concept",
+   "note": "31 条（適正手続）。手続の内容の適正まで含むかは本文からは決まらない",
+   "pattern": "法律の定める手続",
+   "term": "法律の定める手続"
+  }
+ ]
+}
